@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
 import { speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
-import { getDestinationById } from '../demo';
+import { getGuideRoute } from '../demo';
 import { Button } from '../components/Button';
 import { TopBar } from '../components/TopBar';
 import './G5.css';
@@ -16,7 +16,7 @@ export interface G5Props {
 export function G5({ state, dispatch, onLongPressLogo }: G5Props) {
   const [saved,setSaved]=useState(true);
   useEffect(()=>{const t=window.setTimeout(()=>setSaved(false),4500);return()=>window.clearTimeout(t)},[]);
-  const dest = getDestinationById(state.guideDestinationId);
+  const dest = getGuideRoute(state.guideDestinationId,state.transitChoice);
 
   useEffect(() => {
     if (state.soundOn) {

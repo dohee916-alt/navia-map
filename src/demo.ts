@@ -178,3 +178,11 @@ export function getWarrantyEndLabel(
 ): string {
   return scenario === 'warranty_in' ? DEMO_DEVICE.warrantyEndIn : DEMO_DEVICE.warrantyEndOut;
 }
+
+/** Exhibition-only alternative transit scenario, not live timetable or routing data. */
+export function getGuideRoute(id:string,choice:'bus'|'subway'='bus'):GuideDestination {
+ const dest=getDestinationById(id);
+ if(choice!=='subway'||!dest.durationLabel.includes('대중교통'))return dest;
+ const total=dest.totalMinutes+5;
+ return {...dest,totalMinutes:total,durationLabel:'지하철 약 '+total+'분',steps:['가까운 지하철역으로 걸어가세요','목적지 방향 지하철에 탑승하세요','목적지 근처 역에서 내리세요',dest.name+'에 도착했어요'],visualSteps:[{action:'지하철역으로 걸어가세요',landmark:'역 입구를 확인하세요'},{action:'지하철에 탑승하세요',landmark:'목적지 방향 승강장'},{action:'지하철에서 내리세요',landmark:'출구를 확인하세요'},{action:'목적지가 보여요',landmark:dest.name}],remainingMinutes:[total,Math.max(3,total-4),3,1]};
+}

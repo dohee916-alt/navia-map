@@ -10,7 +10,7 @@ import {
 } from '../app/route';
 import { speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
-import { getDestinationById } from '../demo';
+import { getGuideRoute } from '../demo';
 import { Button } from '../components/Button';
 import { OpenMap } from '../components/OpenMap';
 import { TopBar } from '../components/TopBar';
@@ -23,7 +23,7 @@ export interface G3Props {
 }
 
 export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
-  const dest = getDestinationById(state.guideDestinationId);
+  const dest = getGuideRoute(state.guideDestinationId,state.transitChoice);
   const stepText = dest.steps[state.guideStep] ?? dest.steps[0];
   const visualStep = dest.visualSteps[state.guideStep] ?? dest.visualSteps[0];
   const remainingMin = dest.remainingMinutes[state.guideStep] ?? 1;

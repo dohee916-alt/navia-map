@@ -51,6 +51,7 @@ export interface FlowState {
   warrantyRenewed: boolean;
   guideDestinationId: string;
   guideStep: number;
+  transitChoice: 'bus' | 'subway';
   /** 길 안내 시작 때 방향 맞추기를 마쳤는지 */
   oriented: boolean;
   /** 안내 중 위 버튼(길 안내)을 눌러 '잘 가고 있어요' 확인을 요청한 횟수 */
@@ -84,7 +85,7 @@ export type FlowAction =
   | { type: 'FINISH_AS_RENEWAL' }
   | { type: 'SET_SCENARIO'; scenario: WarrantyScenario }
   | { type: 'SET_CHECK_MODE'; mode: CheckMode }
-  | { type: 'START_GUIDE' }
+  | { type: 'START_GUIDE'; transitChoice?: 'bus' | 'subway' }
   | { type: 'SET_ORIENTED' }
   | { type: 'NEXT_STEP' }
   | { type: 'OFF_ROUTE' }
@@ -137,6 +138,7 @@ export function createInitialState(search = ''): FlowState {
     warrantyRenewed: false,
     guideDestinationId: 'aramnuri',
     guideStep: validStep,
+    transitChoice: 'bus',
     oriented: params.get('orient') !== '1',
     confirmKey: 0,
     visitedPlaces: [],
@@ -349,6 +351,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case 'START_GUIDE': {
       return {
         ...state,
+        transitChoice: action.transitChoice ?? 'bus',
         screen: 'G3',
         history: [...state.history, state.screen],
         guideStep: 0,
