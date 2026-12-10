@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
+import { Phone, MessageCircle, Camera, Images, Clock, Settings, Globe, Contact, Wifi, BatteryFull, Signal, CloudSun, Search } from 'lucide-react';
 import { DemoPanel } from './DemoPanel';
 import { Toast } from './Toast';
 export interface PhoneFrameProps {
@@ -56,8 +57,8 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
       <div className="phone-frame">
         <main className="phone-viewport" key={state.screen}>
           {pair&&!opened?<div className="prelaunch-phone">
-            <div className="prelaunch-status"><span>10:00</span><span>▮▮▮　▰</span></div>
-            <div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{['☎','●','◉','✿','◷','⚙','◎','♙'][i]}</span><span>{name}</span></div>)}{installing&&<div className="prelaunch-app prelaunch-navia-app"><span className="prelaunch-app-icon prelaunch-navia-icon"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/></span><span>나비아</span></div>}</div><div className="prelaunch-dock"><span>☎</span><span>●</span><span>◎</span><span>◉</span></div>{installing&&<div className="prelaunch-opening" aria-hidden="true"/>}
+            <div className="prelaunch-status"><span>10:00</span><span className="prelaunch-system-icons"><Wifi size={13}/><Signal size={13}/><BatteryFull size={17}/></span></div>
+            <div className="prelaunch-weather"><CloudSun size={38} strokeWidth={1.5}/><span>오늘의 날씨</span></div><div className="prelaunch-search"><Search size={20}/><span>검색</span></div><div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{(()=>{const Icon=[Phone,MessageCircle,Camera,Images,Clock,Settings,Globe,Contact][i];return <Icon size={26} strokeWidth={1.8}/>})()}</span><span>{name}</span></div>)}{installing&&<div className="prelaunch-app prelaunch-navia-app"><span className="prelaunch-app-icon prelaunch-navia-icon"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/></span><span>나비아</span></div>}</div><div className="prelaunch-dock"><span><Phone size={26}/></span><span><MessageCircle size={26}/></span><span><Globe size={26}/></span><span><Camera size={26}/></span></div>{installing&&<div className="prelaunch-opening" aria-hidden="true"/>}
           </div>:children}
           <Toast message={state.toast} onDismiss={()=>dispatch({type:'CLEAR_TOAST'})}/>
         </main>
