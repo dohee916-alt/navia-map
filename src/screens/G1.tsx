@@ -3,6 +3,7 @@ import type { FlowAction, FlowState } from '../app/flow';
 import { afterSpeech, speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
 import { DEFAULT_DESTINATION, DEMO_SUPPORT, DEMO_NEARBY_PLACES } from '../demo';
+import { Cheonjiin } from '../components/Cheonjiin';
 import { Keyboard } from 'lucide-react';
 import { Button } from '../components/Button';
 import { ListeningRing } from '../components/ListeningRing';
@@ -119,7 +120,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
       <h1 className="screen-title">{typing?'어디로 가고 싶으세요?':COPY.g1.title}</h1>
 
       <div className="g1-center">
-        {typing?<div className="g1-text-entry"><form onSubmit={e=>{e.preventDefault();setSearched(true)}}><label htmlFor="destination-query">목적지</label><input id="destination-query" autoFocus value={query} onChange={e=>{setQuery(e.target.value);setSearched(false)}} placeholder="장소 이름을 입력해 주세요"/><button type="submit" className="g1-submit" disabled={!query.trim()}>찾기</button></form>{searched&&(matches.length?matches.map(p=><button className="g1-search-result" key={p.id} onClick={()=>{dispatch({type:'SELECT_DESTINATION',destinationId:p.id});dispatch({type:'NAVIGATE',to:'G2'})}}>{p.name}</button>):<p className="small-note">시연용 장소 목록에서 찾지 못했어요. 아람누리, 정발산, 아람미술관을 검색해 보세요.</p>)}</div>:<ListeningRing
+        {typing?<div className="g1-text-entry"><form onSubmit={e=>{e.preventDefault();setSearched(true)}}><label htmlFor="destination-query">목적지</label><input id="destination-query" inputMode="none" value={query} onChange={e=>{setQuery(e.target.value);setSearched(false)}} placeholder="장소 이름을 입력해 주세요"/><Cheonjiin value={query} onChange={v=>{setQuery(v);setSearched(false)}}/><button type="submit" className="g1-submit" disabled={!query.trim()}>찾기</button></form>{searched&&(matches.length?matches.map(p=><button className="g1-search-result" key={p.id} onClick={()=>{dispatch({type:'SELECT_DESTINATION',destinationId:p.id});dispatch({type:'NAVIGATE',to:'G2'})}}>{p.name}</button>):<p className="small-note">시연용 장소 목록에서 찾지 못했어요. 아람누리, 정발산, 아람미술관을 검색해 보세요.</p>)}</div>:<ListeningRing
           listening={phase === 'listening'}
           label={label}
           transcript={transcript}
