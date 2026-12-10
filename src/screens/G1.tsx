@@ -126,7 +126,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
         }}
       />
 
-      <p className="guide-eyebrow">{typing?"목적지 검색":"길 안내"}</p>
+      <div className="navia-title-space" aria-hidden="true"/>
       <h1 className="screen-title">{COPY.g1.title}</h1>
 
       <div className="g1-center">
