@@ -21,5 +21,5 @@
 .device-product-button.is-highlighted::before{background:none;border:0;inset:-6px;box-shadow:0 0 16px 3px #f0c49f88;mask-image:radial-gradient(ellipse,transparent 60%,black 82%);animation:navia-soft-glow 1.8s ease-in-out infinite}
 
 /* Registration checks share one horizontal anchor on the product, regardless of button shape. */
-.device-product-button--top .device-product-check{right:-16%;top:0}
+.device-product-button--top .device-product-check{right:0;top:12%}
 .device-product-button--bottom .device-product-check{right:-19.5652%;top:0}
