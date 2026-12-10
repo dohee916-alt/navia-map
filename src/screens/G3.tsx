@@ -30,6 +30,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
   const remainingMin = dest.remainingMinutes[state.guideStep] ?? 1;
   const realRoute = hasRealRoute(dest.id);
   const orienting = !state.oriented;
+  const [mapExpanded,setMapExpanded]=useState(false);
   const [wingVisible, setWingVisible] = useState(state.wingPinned);
 
   useEffect(() => {
@@ -120,7 +121,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
   const aligned = orientLeft < 4;
 
   return (
-    <div className="screen g3-screen">
+    <div className={`screen g3-screen ${orienting?'is-orienting':'is-guiding'}`}>
       <TopBar
         onLongPressLogo={onLongPressLogo}
         soundOn={state.soundOn}
@@ -170,10 +171,11 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
         {orienting ? null : realRoute ? (
           <div className="g3-map-section">
             <p>{COPY.g3.mapLabel}</p>
-            <OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute />
+            <button type="button" className="g3-map-open" aria-label="지도 확대" onClick={()=>setMapExpanded(true)}><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute /></button>
           </div>
         ) : null}
 
+        {!orienting&&<button className="g3-next-demo" onClick={()=>dispatch({type:'NEXT_STEP'})}>{state.guideStep===dest.steps.length-1?'도착하기':'다음 안내'}</button>}
         <Button
           variant="text"
           onClick={() => {
@@ -184,6 +186,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           {COPY.g3.stopBtn}
         </Button>
       </div>
+      {mapExpanded&&<div className="g3-map-modal" role="dialog" aria-modal="true" aria-label="현재 위치와 남은 길"><div className="g3-map-modal-header"><strong>현재 위치와 남은 길</strong><button onClick={()=>setMapExpanded(false)}>닫기</button></div><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute interactive/></div>}
     </div>
   );
 }

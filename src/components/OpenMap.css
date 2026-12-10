@@ -32,3 +32,5 @@
   color: var(--text-2);
   word-break: keep-all;
 }
+
+.open-map__attrib{font-size:12px;line-height:16px}

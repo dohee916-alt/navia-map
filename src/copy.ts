@@ -85,7 +85,7 @@ export const COPY = {
     title: '어디로 가 볼까요?',
     speakPrompt: '어디로 가 볼까요? 가고 싶은 곳을 말씀해 주세요.',
     idleLabel: '가고 싶은 곳을 말씀해 주세요',
-    listeningLabel: '듣고 있어요. 말씀해 주세요.',
+    listeningLabel: '듣고 있어요',
     heardSpeak: (dest: string) => `${dest}로 찾았어요`,
     favoritesBtn: '목적지 직접 고르기',
     favoritesToast: '자주 가는 곳 목록으로 넘어가요 · 프로토타입',

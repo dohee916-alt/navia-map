@@ -17,6 +17,7 @@ export interface OpenMapProps {
   stepIndex: number;
   destinationName: string;
   useRealRoute?: boolean;
+  interactive?: boolean;
 }
 
 export function getCssToken(name: string): string {
@@ -135,7 +136,7 @@ function getStepCoord(stepIndex: number): [number, number] {
   return pts[safe] ?? (routeData.coordinates[0] as [number, number]);
 }
 
-export function OpenMap({ stepIndex, destinationName, useRealRoute = true }: OpenMapProps) {
+export function OpenMap({ stepIndex, destinationName, useRealRoute = true, interactive = false }: OpenMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const loadedRef = useRef(false);
@@ -168,7 +169,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true }: Ope
       map = new MapLibreMap({
         container: containerRef.current,
         style: buildNabiaStyle(),
-        interactive: false,
+        interactive,
         attributionControl: false,
       });
     } catch {
@@ -306,7 +307,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true }: Ope
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fallback, useRealRoute, destinationName]);
+  }, [fallback, useRealRoute, destinationName,interactive]);
 
   useEffect(() => {
     const map = mapRef.current;
