@@ -1,16 +1,10 @@
-@font-face {
-  font-family: Arita Buri;
-  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105@1.1/Arita Buri-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
+
 .s1-screen{background:#00352f;color:#fff;justify-content:center;align-items:center;padding:0 24px;overflow:hidden!important;transition:opacity 300ms ease-out}
 .s1-screen.is-leaving{opacity:0}
 .s1-screen .s1-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;transform:translateY(-22px);width:100%;padding:0;min-height:0;flex:none}
 .s1-logo-btn{padding:0;border:0;background:transparent;display:flex;align-items:center;justify-content:center;min-height:56px;min-width:56px;animation:s1-logo-in 650ms ease-out both}
 .s1-logo{width:190px;height:auto}
-.s1-slogan{font-family:Arita Buri,'Arita Buri','Batang',serif;font-size:1.125rem;font-weight:400;line-height:1.5625rem;letter-spacing:-.015em;text-align:center;margin:0;color:#fff;white-space:pre}
+.s1-slogan{font-family:var(--font-brand);font-size:1.125rem;font-weight:500;line-height:1.5625rem;letter-spacing:-.015em;text-align:center;margin:0;color:#fff;white-space:pre}
 .s1-slogan-line{display:block}
 .s1-slogan-line>span{opacity:0;transition:opacity 110ms ease-out}
 .s1-slogan-line>span.is-typed{opacity:1}
