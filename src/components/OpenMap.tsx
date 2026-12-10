@@ -9,6 +9,7 @@ import {
 import maplibreWorkerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import routeData from '../data/route.json';
+import placesData from '../data/places.json';
 import { MiniMap } from './MiniMap';
 import './OpenMap.css';
 
@@ -139,23 +140,25 @@ function getStepCoord(stepIndex: number): [number, number] {
 }
 
 export function OpenMap({ stepIndex, destinationName, useRealRoute = true, interactive = false }: OpenMapProps) {
+  const knownPlace=placesData.places.find(p=>p.name===destinationName);
+  const geographic=useRealRoute||!!knownPlace;
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<MapLibreMap | null>(null);
   const loadedRef = useRef(false);
-  const [fallback, setFallback] = useState(!useRealRoute);
+  const [fallback, setFallback] = useState(!geographic);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    if (!useRealRoute) {
+    if (!geographic) {
       setFallback(true);
       return;
     }
     setFallback(false);
     setReady(false);
-  }, [useRealRoute]);
+  }, [geographic,destinationName]);
 
   useEffect(() => {
-    if (fallback || !useRealRoute || !containerRef.current) return;
+    if (fallback || !geographic || !containerRef.current) return;
 
     let cancelled = false;
     let pulseFrame=0;
@@ -200,10 +203,11 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
       loadedRef.current = true;
       window.clearTimeout(timeout);
 
-      const coords = routeData.coordinates as [number, number][];
+      const coords = useRealRoute ? routeData.coordinates as [number, number][] : [[placesData.center.lon,placesData.center.lat],[knownPlace!.lon,knownPlace!.lat]] as [number,number][];
       const destCoord = coords[coords.length - 1];
-      const currentCoord = getStepCoord(stepIndex);
+      const currentCoord = useRealRoute?getStepCoord(stepIndex):coords[0];
 
+      if(useRealRoute){
       map.addSource('nabia-route', {
         type: 'geojson',
         data: {
@@ -221,6 +225,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         paint: { 'line-color': routeColor, 'line-width': 10 },
       });
 
+      }
       map.addSource('nabia-landmarks', {
         type: 'geojson',
         data: {
@@ -231,8 +236,8 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
               properties: { label: routeData.origin.name, kind:'origin' },
               geometry: { type: 'Point', coordinates: coords[0] },
             },
-            {type:'Feature',properties:{label:'정발산역 앞',kind:'waypoint'},geometry:{type:'Point',coordinates:routeData.stepPoints[1] as [number,number]}},
-            {type:'Feature',properties:{label:'산책길 갈림길',kind:'waypoint'},geometry:{type:'Point',coordinates:routeData.stepPoints[2] as [number,number]}},
+            ...(useRealRoute?[{type:'Feature' as const,properties:{label:'정발산역 앞',kind:'waypoint'},geometry:{type:'Point' as const,coordinates:routeData.stepPoints[1] as [number,number]}},
+            {type:'Feature' as const,properties:{label:'산책길 갈림길',kind:'waypoint'},geometry:{type:'Point' as const,coordinates:routeData.stepPoints[2] as [number,number]}}]:[]),
             {
               type: 'Feature',
               properties: { label: destinationName, kind:'destination' },
@@ -299,7 +304,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         },
       });
 
-      const [minLon, minLat, maxLon, maxLat] = routeData.bounds as [number, number, number, number];
+      const [minLon, minLat, maxLon, maxLat] = useRealRoute?routeData.bounds as [number,number,number,number]:[Math.min(coords[0][0],destCoord[0]),Math.min(coords[0][1],destCoord[1]),Math.max(coords[0][0],destCoord[0]),Math.max(coords[0][1],destCoord[1])];
       map.fitBounds(
         [
           [minLon, minLat],
@@ -320,11 +325,11 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
       mapRef.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [fallback, useRealRoute, destinationName,interactive]);
+  }, [fallback, useRealRoute, geographic,destinationName,interactive]);
 
   useEffect(() => {
     const map = mapRef.current;
-    if (!map || !loadedRef.current) return;
+    if (!map || !loadedRef.current || !useRealRoute) return;
     const source = map.getSource('nabia-current') as GeoJSONSource | undefined;
     if (!source) return;
     source.setData({
@@ -332,10 +337,10 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
       properties: {},
       geometry: { type: 'Point', coordinates: getStepCoord(stepIndex) },
     });
-  }, [stepIndex]);
+  }, [stepIndex,useRealRoute]);
 
   if (fallback) {
-    return <MiniMap stepIndex={stepIndex} destinationName={destinationName} />;
+    return <MiniMap stepIndex={stepIndex} destinationName={destinationName} interactive={interactive} />;
   }
 
   return (
@@ -347,7 +352,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         role="img"
         aria-label={`현재 ${stepIndex + 1}단계 이동 중, 목적지 ${destinationName}`}
       />
-      <div className="open-map__attrib">© OpenStreetMap 기여자 · OpenMapTiles</div>
+      {!useRealRoute&&<div className="open-map__route-note">실제 경로 미확보 · 위치 표시</div>}<div className="open-map__attrib">© OpenStreetMap 기여자 · OpenMapTiles</div>
     </div>
   );
 }

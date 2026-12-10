@@ -70,3 +70,5 @@
 .mini-map__route{stroke:#1F504A;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mini-map__current{fill:#D97732;stroke:#fff;stroke-width:3}.mini-map__dest-dot{fill:#1F504A;stroke:#fff;stroke-width:3}.mini-map__pulse{fill:#F0C49F;opacity:.7}
 
 .mini-map__route{stroke-width:9}.mini-map__pulse{transform-box:fill-box;transform-origin:center;animation:mini-map-pulse 1.8s ease-in-out infinite}@keyframes mini-map-pulse{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.5);opacity:.3}}.mini-map__waypoint{fill:#E19154;stroke:white;stroke-width:2}
+
+.mini-map{position:relative}.mini-map__tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:4px}.mini-map__tools button{width:36px;height:36px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-size:22px}.mini-map__notice{position:absolute;bottom:5px;left:8px;font-size:11px;color:var(--text-2);background:var(--paper);padding:2px 4px}

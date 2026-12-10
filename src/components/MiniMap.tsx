@@ -1,8 +1,10 @@
+import {useState,useRef} from 'react';
 import './MiniMap.css';
 
 export interface MiniMapProps {
   stepIndex: number;
   destinationName?: string;
+  interactive?: boolean;
 }
 
 const WAYPOINTS = [
@@ -12,13 +14,14 @@ const WAYPOINTS = [
   { x: 256, y: 52 },
 ];
 
-export function MiniMap({ stepIndex, destinationName = '고양아람누리' }: MiniMapProps) {
+export function MiniMap({ stepIndex, destinationName = '고양아람누리',interactive=false }: MiniMapProps) {
+  const [zoom,setZoom]=useState(1);const [offset,setOffset]=useState({x:0,y:0});const drag=useRef<{x:number;y:number;ox:number;oy:number}|null>(null);
   const safeIndex = Math.max(0, Math.min(stepIndex, WAYPOINTS.length - 1));
   const current = WAYPOINTS[safeIndex];
 
   return (
     <div className="mini-map" role="img" aria-label={`현재 ${safeIndex + 1}단계 이동 중, 목적지 ${destinationName}`}>
-      <svg className="mini-map__svg" viewBox="0 0 312 200" width="312" height="200">
+      <svg className="mini-map__svg" viewBox="0 0 312 200" width="312" height="200" style={{touchAction:interactive?"none":"auto"}} onPointerDown={e=>{if(!interactive)return;drag.current={x:e.clientX,y:e.clientY,ox:offset.x,oy:offset.y};e.currentTarget.setPointerCapture(e.pointerId)}} onPointerMove={e=>{if(!drag.current)return;const d=drag.current;setOffset({x:d.ox+(e.clientX-d.x)*312/e.currentTarget.clientWidth,y:d.oy+(e.clientY-d.y)*200/e.currentTarget.clientHeight})}} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}}><g transform={`translate(${156+offset.x} ${100+offset.y}) scale(${zoom}) translate(-156 -100)`}>
         {/* Background */}
         <rect x="0" y="0" width="312" height="200" rx="14" className="mini-map__ground" />
 
@@ -51,7 +54,7 @@ export function MiniMap({ stepIndex, destinationName = '고양아람누리' }: M
         {/* Current position */}
         <circle cx={current.x} cy={current.y} r="13" className="mini-map__pulse" />
         <circle cx={current.x} cy={current.y} r="10" className="mini-map__current" />
-      </svg>
+      </g></svg>{interactive&&<div className="mini-map__tools"><button type="button" aria-label="확대" onClick={()=>setZoom(v=>Math.min(3,v+.25))}>+</button><button type="button" aria-label="축소" onClick={()=>setZoom(v=>Math.max(1,v-.25))}>−</button></div>}<span className="mini-map__notice">시연용 개략도</span>
     </div>
   );
 }
