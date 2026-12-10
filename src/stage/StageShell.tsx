@@ -614,7 +614,7 @@ export function StageShell({
     const memoryPart=async()=>{
       await say('마음에 드는 장소를 저장해 두고, 다음 외출에서 다시 찾아요.');
       dispatch({type:'DEMO_PLACE_VIEW',view:'results'});await beat(3000);
-      dispatch({type:'TOGGLE_SAVED_PLACE',id:'jeongbalsan'});await beat(2200);
+      if(!live.current.flow.savedPlaceIds.includes('jeongbalsan'))dispatch({type:'TOGGLE_SAVED_PLACE',id:'jeongbalsan'});await beat(2200);
       dispatch({type:'DEMO_PLACE_VIEW',view:'saved'});await beat(3000);
       dispatch({type:'SELECT_DESTINATION',destinationId:'jeongbalsan'});dispatch({type:'NAVIGATE',to:'G2'});await beat(2500);
       dispatch({type:'START_GUIDE'});dispatch({type:'SET_ORIENTED'});await beat(2200);

@@ -87,6 +87,7 @@ export type FlowAction =
   | { type: 'BACK' }
   | { type: 'DEMO_PLACE_VIEW'; view:'saved'|'visited'|'review'|'results' }
   | { type: 'CLOSE_DEMO_PLACE_VIEW' }
+  | { type:'OPEN_VISIT_REVIEW';visit:VisitedPlace }
   | { type: 'TOGGLE_SAVED_PLACE'; id:string }
   | { type: 'SAVE_VISIT_FEEDBACK'; feedback:VisitFeedback }
   | { type: 'PRESS_PHYSICAL_BUTTON'; position: 'top' | 'bottom' }
@@ -194,12 +195,13 @@ function appendTodayVisit(visited: VisitedPlace[], destinationId: string): Visit
 export function flowReducer(state: FlowState, action: FlowAction): FlowState {
   switch (action.type) {
     case 'DEMO_PLACE_VIEW': {const d=getDestinationById('aramnuri');const sample={id:'preview-visit',destinationId:d.id,name:d.name,date:'시연 예시'};return {...state,screen:action.view==='results'?'N1':'H1',history:[],guideActive:false,demoPlaceView:action.view,demoPlaceKey:(state.demoPlaceKey||0)+1,demoVisit:action.view==='review'?(state.visitedPlaces.find(v=>v.id&&v.destinationId&&!state.feedback.some(f=>f.visitId===v.id))||sample):null};}
+    case 'OPEN_VISIT_REVIEW':return {...state,demoPlaceView:'review',demoVisit:action.visit,demoPlaceKey:state.demoPlaceKey+1};
     case 'CLOSE_DEMO_PLACE_VIEW':return {...state,demoPlaceView:null,demoVisit:null};
     case 'TOGGLE_SAVED_PLACE': return {...state,savedPlaceIds:state.savedPlaceIds.includes(action.id)?state.savedPlaceIds.filter(id=>id!==action.id):[...state.savedPlaceIds,action.id]};
     case 'SAVE_VISIT_FEEDBACK': return action.feedback.visitId==='preview-visit'?state:{...state,feedback:[...state.feedback.filter(v=>v.visitId!==action.feedback.visitId),action.feedback]};
     case 'SET_PREVIEW_ORIGIN': return {...state,previewOrigin:action.origin};
     case 'END_GUIDE': return {...state,guideActive:false,screen:'H1',history:[],previewOrigin:''};
-    case 'GO_HOME': return state.homeAddress ? {...state,guideActive:false,guideDestinationId:'home',guideStep:0,previewOrigin:'',screen:'G2',history:['H1']} : {...state,screen:'S3',homeSetupReturn:true,history:['H1']};
+    case 'GO_HOME': return state.homeAddress ? {...state,guideActive:false,guideDestinationId:'home',guideStep:0,previewOrigin:'',homeSetupReturn:false,screen:'G2',history:['H1']} : {...state,screen:'S3',homeSetupReturn:true,history:['H1']};
     case 'SET_HOME_ADDRESS': return {...state,homeAddress:action.address};
     case 'JUMP_TO_SCREEN': {
       const previous: Partial<Record<ScreenId, ScreenId>> = {
