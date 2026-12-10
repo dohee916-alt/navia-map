@@ -1,66 +1,11 @@
-.top-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 56px;
-  padding: var(--sp-3) 0 var(--sp-2);
-  gap: var(--sp-2);
-}
-
-.top-bar__left,
-.top-bar__right {
-  display: flex;
-  align-items: center;
-}
-
-.top-bar__back,
-.top-bar__sound,
-.top-bar__logo-btn,
-.top-bar__secret-btn {
-  min-width: 56px;
-  min-height: 56px;
-  padding: 0 var(--sp-2);
-  margin: 0 calc(var(--sp-2) * -1);
-  background: transparent;
-  border: 0;
-  border-radius: var(--radius-btn);
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-2);
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
-  font-weight: 500;
-  color: var(--text);
-}
-
-.top-bar__secret-btn {
-  width: 56px;
-  height: 56px;
-  padding: 0;
-}
-
-.top-bar__back:hover,
-.top-bar__sound:hover {
-  background-color: var(--sunken);
-}
-
-.top-bar__sound {
-  margin: 0 calc(var(--sp-2) * -1) 0 0;
-  color: var(--text-2);
-}
-
-.top-bar__symbol {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-}
-
-.top-bar__sound[aria-label="설정"]{width:56px;min-width:56px;padding:0;justify-content:center;gap:0;margin:0 -8px 0 0}
-
-.h1-screen .top-bar__logo-btn{margin-left:-3px;justify-content:center;padding:0;width:56px}.h1-screen .top-bar__settings,.h1-screen .top-bar__sound[aria-label="설정"]{margin-right:-14px}
-
-.screen .top-bar{padding:8px 0 4px;min-height:68px;flex-shrink:0}.top-bar__back{width:56px;justify-content:flex-start;padding-left:8px;gap:0}.navia-map-overlay header{height:68px;min-height:68px;padding:8px 0 4px}.navia-map-overlay header button{top:8px;left:-8px;width:56px;display:flex;justify-content:flex-start;padding-left:8px}.navia-map-overlay header button svg{width:22px;height:22px}
-
-.screen > .top-bar{height:68px;min-height:68px;max-height:68px;box-sizing:border-box;padding:8px 0 4px!important;flex-shrink:0;align-items:center}.screen > .top-bar .top-bar__back{height:56px;min-height:56px;display:flex;align-items:center}
-
-.screen > .top-bar{position:relative}.screen > .top-bar .top-bar__back{position:relative;width:56px;height:56px;padding:0;justify-content:center;margin-left:-17px;border-radius:50%;gap:0}.top-bar__title{position:absolute;left:56px;right:56px;top:8px;height:56px;display:grid;place-items:center;font-size:18px;font-weight:600;line-height:24px;margin:0;pointer-events:none;text-align:center}.screen .navia-map-overlay header button{justify-content:center!important;padding:0!important;left:-17px!important;border-radius:50%}.navia-map-overlay header button:hover{background:var(--sunken)}
+.top-bar{position:relative;display:flex;align-items:center;justify-content:space-between;height:var(--topbar-height);min-height:var(--topbar-height);max-height:var(--topbar-height);padding:8px 0 4px;gap:8px;flex-shrink:0}
+.top-bar__left,.top-bar__right{display:flex;align-items:center}
+.top-bar__back,.top-bar__sound,.top-bar__logo-btn,.top-bar__secret-btn{width:56px;height:56px;min-width:56px;min-height:56px;padding:0;margin:0 -8px;background:transparent;border:0;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;gap:0;color:var(--text);font-size:var(--fs-small);line-height:var(--lh-small);font-weight:500}
+.top-bar__back{margin-left:var(--back-offset);position:relative}
+.top-bar__sound{color:var(--text-2);margin:0 -8px 0 0}
+.top-bar__back:hover,.top-bar__sound:hover{background:var(--sunken)}
+.top-bar__symbol{width:36px;height:36px;object-fit:contain}
+.top-bar__title{position:absolute;left:56px;right:56px;top:8px;height:56px;display:grid;place-items:center;font-size:18px;font-weight:600;line-height:24px;margin:0;pointer-events:none;text-align:center}
+.h1-screen .top-bar__logo-btn{width:65px;min-width:65px;margin-left:0;justify-content:flex-start}
+.h1-screen .top-bar__symbol{width:58px;height:48px;object-fit:contain;object-position:left center}
+.h1-screen .top-bar__sound[aria-label="설정"]{margin-right:-14px}

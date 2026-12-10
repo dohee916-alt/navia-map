@@ -314,7 +314,7 @@ img {
 .rear-attach-target{top:25%;width:130px;height:210px;background:none;border:0;border-radius:0}
 .rear-attach-target img{width:100%;height:100%;object-fit:contain;opacity:.2;filter:brightness(1.18);pointer-events:none}
 .rear-loose-device{width:130px;right:-70px;bottom:30px;filter:drop-shadow(0 0 12px #f0c49f) drop-shadow(0 0 19px #f0c49f88);animation:navia-edge-glow 1.8s ease-in-out infinite}
-.rear-caption{bottom:-25px;font-family:Arita Buri,serif;color:var(--text)}
+
 }
 .phone-viewport:has(.prelaunch-phone){background:#dce8e3}
 .prelaunch-phone{position:relative;justify-content:flex-start;gap:0;background:linear-gradient(155deg,#e7eee9,#b6cdc5);padding:18px 20px}
@@ -363,45 +363,5 @@ img {
 .prelaunch-phone{background:radial-gradient(ellipse 110% 52% at 95% -5%,#c8d4c9 0%,#839b96 98%,transparent 100%),radial-gradient(ellipse 145% 68% at 20% 76%,#dbe2d3 0%,#aabeb1 55%,#617b76 99%);color:#fff;padding:0 20px;overflow:hidden}
 .prelaunch-status{color:#fff;z-index:2}.prelaunch-system-icons{display:flex;align-items:center;gap:3px}.prelaunch-weather{margin-top:115px;display:flex;flex-direction:column;align-items:center;gap:9px;color:#fff;font-size:15px;text-shadow:0 1px 4px #384c4860}.prelaunch-search{margin-top:64px;width:100%;height:43px;display:flex;align-items:center;gap:12px;border-radius:999px;background:#ffffffe0;color:#52635d;padding:0 16px;font-size:14px}.prelaunch-phone .prelaunch-home-icons{margin-top:24px;gap:20px 10px}.prelaunch-app{color:#fff;text-shadow:0 1px 3px #31433f88}.prelaunch-app-icon{border-radius:17px;color:white;background:#6d91c5}.prelaunch-app-icon.app-icon-0,.prelaunch-dock span:nth-child(1){background:#43ae70;color:white}.prelaunch-app-icon.app-icon-1,.prelaunch-dock span:nth-child(2){background:#5295e5;color:white}.prelaunch-app-icon.app-icon-2,.prelaunch-dock span:nth-child(4){background:#e46b81;color:white}.prelaunch-app-icon.app-icon-3{background:#dc5d9d}.prelaunch-app-icon.app-icon-4{background:#333c47}.prelaunch-app-icon.app-icon-5{background:#87929c}.prelaunch-app-icon.app-icon-6,.prelaunch-dock span:nth-child(3){background:#746de0;color:white}.prelaunch-app-icon.app-icon-7{background:#e6a064}.prelaunch-phone .prelaunch-dock{background:transparent;bottom:36px;padding:0}.prelaunch-dock span{border-radius:17px}.prelaunch-phone::after{content:'';position:absolute;bottom:10px;left:34%;width:32%;height:4px;border-radius:99px;background:#ffffffb0}.prelaunch-navia-icon{background:#00352f}.prelaunch-opening{animation-name:navia-icon-open-oneui}@keyframes navia-icon-open-oneui{0%{opacity:0;clip-path:inset(61% 79% 32% 6% round 15px)}1%{opacity:1}100%{opacity:1;clip-path:inset(0)}}
 
-/* Single bottom anchor for all regular two-button footers; scroll content above, never the actions. */
-.phone-viewport > .screen:has(> .screen-actions > .nabia-btn:nth-child(2):last-child):not(:has(.cheonjiin)){position:relative;min-height:0;max-height:100%;height:100%;flex:1 1 0;overflow:hidden;padding-bottom:164px!important}
-.phone-viewport > .screen:has(> .screen-actions > .nabia-btn:nth-child(2):last-child):not(:has(.cheonjiin)) > .screen-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.phone-viewport > .screen:has(> .screen-actions > .nabia-btn:nth-child(2):last-child):not(:has(.cheonjiin)) > .screen-actions{position:absolute;bottom:24px;left:24px;right:24px;margin:0!important;padding:0!important;gap:12px!important;display:flex;flex-direction:column}
-.phone-viewport > .screen > .screen-actions:has(> .nabia-btn:nth-child(2):last-child) > .nabia-btn{height:64px;min-height:64px;flex-shrink:0}
-
-.screen.as-screen{min-height:0;overflow:hidden;position:relative;word-break:normal;overflow-wrap:break-word}
-.screen.as-screen > .screen-title{flex-shrink:0;text-align:center;margin:16px 0 20px;min-height:32px;font-size:var(--fs-title);line-height:var(--lh-title);word-break:normal;overflow-wrap:break-word;text-wrap:balance}
-.screen.as-screen > .screen-desc{text-align:center;word-break:normal;margin:0 0 12px}
-.screen.as-screen > .screen-body{flex:1 1 0!important;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding:12px 12px 16px 0;margin-right:-12px;scrollbar-width:thin;scrollbar-color:#8aa39b transparent}
-.screen.as-screen > .screen-body > *{flex-shrink:0;min-width:0;max-width:100%}
-.screen.as-screen .info-panel{padding:20px 18px;gap:8px}
-.screen.as-screen .info-panel__value{font-size:18px;line-height:1.45;font-weight:600;word-break:normal;overflow-wrap:break-word;text-align:center}
-.screen.as-screen .info-panel__note,.screen.as-screen .screen-body > .small-note,.screen.as-screen .a7-intro,.screen.as-screen .a7-pickup p{font-size:16px;line-height:1.5;word-break:normal;overflow-wrap:break-word;text-align:center;margin:0}
-.screen.as-screen .info-panel__label{text-align:center}
-.screen.as-screen .screen-actions{flex-shrink:0;display:flex;flex-direction:column;gap:12px;margin-top:auto;padding:8px 0 0}
-.screen.as-screen .screen-actions .call-link{order:-1;min-height:44px;padding:0;justify-content:center}
-.screen.as-screen .screen-actions .nabia-btn:not(.nabia-btn--text){min-height:64px}
-.screen.as-screen .screen-actions .small-note{font-size:15px;line-height:1.45;text-align:center;word-break:normal}
-.screen.as-1 > .screen-body{justify-content:safe center;gap:16px;padding-bottom:36px}
-.screen.as-1 .choice-row{min-height:64px}
-.screen.as-8 .step-tracker{align-self:center;width:max-content;max-width:100%;margin:8px 0 12px}
-.screen.as-8 .step-tracker__body{min-width:0}
-.screen.as-8 .step-tracker__label{font-size:18px;line-height:26px;word-break:normal}
-.screen.as-8 .step-tracker__date{font-size:15px;line-height:22px}
-.screen.as-9 .a9-center{flex:1 1 auto;min-height:0;justify-content:center;gap:16px}
-.screen.as-9 .a9-center .screen-title{margin:0;text-align:center}
-.screen.as-9 .a9-center .small-note{word-break:normal;text-align:center}
-.screen.h2-screen{overflow-y:auto;scrollbar-width:thin}
 
 .rear-caption{font-family:var(--font-sans);font-size:15px;font-weight:500;line-height:1.5;bottom:-25px;color:var(--text);white-space:normal;overflow-wrap:break-word}.rear-stage{font-family:var(--font-sans)}
-
-/* Common service action rail: identical 24px outer inset and 64px action height. */
-.screen.as-screen{height:100%;max-height:100%;min-height:0;padding:0 24px 24px!important;flex:1 1 0!important;overflow:hidden!important}.screen.as-screen>.screen-body{margin-right:-12px;padding-right:12px;width:auto;max-width:none;flex:1 1 0!important;min-height:0}.screen.as-screen>.screen-actions{position:static!important;inset:auto!important;width:100%;max-width:100%;margin:0!important;padding:8px 0 0!important;gap:12px!important;flex:0 0 auto;align-items:stretch}.screen.as-screen>.screen-actions>.nabia-btn:not(.nabia-btn--text){width:100%;height:64px;min-height:64px;flex-shrink:0;margin:0;box-sizing:border-box}.screen.as-screen>.screen-actions>.call-link{width:100%;height:44px;min-height:44px;flex-shrink:0;margin:0}.screen.as-screen .info-panel__value,.screen.as-screen .info-panel__note,.screen.as-screen .screen-body>.small-note,.screen.as-screen .a7-intro,.screen.as-screen .a7-pickup p{word-break:normal;line-break:strict;overflow-wrap:anywhere;text-justify:inter-character}.screen.as-6 .info-panel__value,.screen.as-6 .a6-account,.screen.as-6 .a6-account__sub,.screen.as-6 .info-panel__note{text-align:center!important;word-break:normal}.screen.as-screen .screen-body>.info-panel{width:100%;max-width:100%}.screen.as-screen .screen-body .small-note{max-width:100%}.screen.as-screen .screen-actions .nabia-btn{max-width:100%}
-/* Override the earlier two-action absolute rule for service pages with varying footers. */
-.phone-viewport>.screen.as-screen:has(>.screen-actions>.nabia-btn:nth-child(2):last-child):not(:has(.cheonjiin)){padding-bottom:24px!important}.phone-viewport>.screen.as-screen:has(>.screen-actions>.nabia-btn:nth-child(2):last-child):not(:has(.cheonjiin))>.screen-actions{position:static!important;inset:auto!important;padding:8px 0 0!important;margin:0!important}
-
-/* Authored Korean phrase breaks, centered without stretched word spacing. */
-.screen.as-screen .info-panel__value,.screen.as-screen .info-panel__note,.screen.as-screen .screen-body>.small-note,.screen.as-screen .a7-intro,.screen.as-screen .a7-pickup p{white-space:pre-line;text-align:center!important;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;text-justify:auto}
-
-/* New screen controls follow the same phone layout contract. */
-.screen.memory-screen{height:100%;min-height:0;max-height:100%;overflow:hidden!important}.screen.memory-screen>.screen-body{flex:1 1 0!important;min-height:0}.screen.memory-screen>.screen-actions>.nabia-btn{height:64px;min-height:64px}.screen.memory-screen> .small-note{text-align:center;margin:8px 0 0;font-size:14px}.screen.g2-screen .g2-origin-form input:focus-visible{outline:none}

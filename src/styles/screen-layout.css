@@ -1,0 +1,47 @@
+/* Canonical geometry: fixed chrome, scrollable body, flex action rail. */
+.phone-viewport > .screen:has(> .screen-actions):not(:has(.cheonjiin)):not(.kit-screen){
+  position:relative;flex:1 1 0;min-height:0;max-height:100%;height:100%;
+  padding:0 var(--screen-inset) var(--screen-bottom);overflow:hidden;
+}
+.phone-viewport > .screen:has(> .screen-actions):not(:has(.cheonjiin)):not(.kit-screen) > .screen-body{
+  flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  margin-right:calc(-1 * var(--scroll-gutter));padding-right:var(--scroll-gutter);
+  scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent;
+}
+.phone-viewport > .screen > .screen-body > *{min-width:0;flex-shrink:0}
+.phone-viewport > .screen:has(> .screen-actions):not(:has(.cheonjiin)):not(.kit-screen) > .screen-actions{
+  position:static;inset:auto;width:100%;max-width:100%;margin-top:auto;padding:8px 0 0;
+  flex:0 0 auto;display:flex;flex-direction:column;gap:var(--action-gap);align-items:stretch;
+}
+.phone-viewport > .screen > .screen-actions > .nabia-btn:not(.nabia-btn--text){width:100%;min-height:var(--action-height);flex-shrink:0;margin:0}
+.phone-viewport > .screen > .screen-actions > .call-link{width:100%;min-height:44px;padding:0;margin:0;flex-shrink:0}
+.screen.as-screen > .screen-title{flex-shrink:0;text-align:center;margin:16px 0 20px;min-height:32px;font-size:var(--fs-title);line-height:var(--lh-title);word-break:keep-all;text-wrap:balance}
+.screen.as-screen > .screen-desc{text-align:center;word-break:keep-all;margin:0 0 12px}
+.phone-viewport > .screen.as-screen > .screen-body{display:flex;flex-direction:column;justify-content:safe center;gap:16px;padding-top:12px;padding-bottom:16px}
+.screen.as-screen .info-panel{padding:20px 18px;gap:8px;width:100%;max-width:100%}
+.screen.as-screen .info-panel__value{font-size:18px;line-height:1.45;font-weight:600}
+.screen.as-screen .info-panel__note,.screen.as-screen .screen-body>.small-note,.screen.as-screen .a7-intro,.screen.as-screen .a7-pickup p{font-size:16px;line-height:1.5;margin:0}
+.screen.as-screen .info-panel__label,.screen.as-screen .info-panel__value,.screen.as-screen .info-panel__note,.screen.as-screen .screen-body>.small-note,.screen.as-screen .a7-intro,.screen.as-screen .a7-pickup p{white-space:pre-line;text-align:center;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance}
+.screen.as-screen .screen-actions .small-note{font-size:15px;line-height:1.45;text-align:center;word-break:keep-all}
+.phone-viewport > .screen.as-1 > .screen-body{padding-bottom:36px}
+.screen.as-1 .choice-row{min-height:64px}
+.screen.as-8 .step-tracker{align-self:center;width:max-content;max-width:100%;margin:8px 0 12px}
+.screen.as-8 .step-tracker__body{min-width:0}
+.screen.as-8 .step-tracker__label{font-size:18px;line-height:26px;word-break:keep-all}
+.screen.as-8 .step-tracker__date{font-size:15px;line-height:22px}
+.screen.as-9 .a9-center{flex:1 1 auto;min-height:0;justify-content:center;gap:16px;overflow-y:auto}
+.screen.as-9 .a9-center .screen-title{margin:0;text-align:center}
+.screen.as-9 .a9-center .small-note{text-align:center;word-break:keep-all}
+.screen.h2-screen{overflow-y:auto;scrollbar-width:thin}
+.screen.memory-screen>.small-note{text-align:center;margin:8px 0 0;font-size:14px}
+.navia-title-space{height:44px;flex:0 0 44px}
+.screen .navia-map-overlay{position:absolute;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column;padding:0 var(--screen-inset) var(--screen-bottom);gap:16px}
+.screen .navia-map-overlay header{position:relative;display:grid;place-items:center;height:var(--topbar-height);min-height:var(--topbar-height);padding:8px 0 4px;margin:0;flex-shrink:0}
+.screen .navia-map-overlay header button{position:absolute;left:var(--back-offset);top:8px;height:56px;width:56px;border:0;background:transparent;color:var(--text);display:grid;place-items:center;padding:0;border-radius:50%}
+.screen .navia-map-overlay header button:hover{background:var(--sunken)}
+.screen .navia-map-overlay header button svg{width:22px;height:22px}
+.screen .navia-map-overlay header strong{display:grid;place-items:center;height:56px;font-size:18px;line-height:24px;font-weight:600;margin:0;padding:0 48px;text-align:center}
+.screen .navia-map-overlay .open-map{flex:1;min-height:0}
+.screen .navia-map-overlay .open-map__canvas{height:auto;flex:1;min-height:250px}
+.screen .navia-map-overlay .mini-map{display:flex;flex:1;align-items:center;height:auto}
+.screen .navia-map-overlay .mini-map__svg{width:100%;height:auto;max-height:none}

@@ -57,6 +57,16 @@
   --sp-6: 32px;
   --sp-7: 40px;
 
+  /* Canonical screen geometry */
+  --screen-inset:24px;
+  --screen-bottom:24px;
+  --action-height:64px;
+  --action-gap:12px;
+  --topbar-height:68px;
+  --back-offset:-17px;
+  --scroll-gutter:12px;
+  --scroll-thumb:#8aa39b;
+
   /* Layout & Radius */
   --viewport-w: 360px;
   --viewport-h: 780px;

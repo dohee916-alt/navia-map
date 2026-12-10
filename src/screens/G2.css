@@ -1,24 +1,29 @@
-.g2-screen{position:relative;padding-bottom:24px}.g2-screen .screen-title{height:auto;min-height:40px;margin:0 0 12px}.g2-screen .screen-body{gap:16px;padding:0;flex:1 1 auto;min-height:0}.g2-trip{display:flex;flex-direction:column;gap:6px;background:var(--mint);border-radius:18px;padding:18px;text-align:center}.g2-trip strong{font-size:22px;line-height:30px;color:var(--text)}.g2-trip span{font-size:16px;line-height:23px;color:var(--text-2)}.g2-overview{display:flex;flex-direction:column;gap:6px}.g2-map-heading{display:flex;align-items:center;justify-content:space-between;color:var(--text-2);font-size:16px}.g2-map-heading button{display:flex;align-items:center;gap:5px;background:none;border:0;min-height:40px;color:var(--text);font:inherit}.g2-map-preview{cursor:zoom-in}.g2-screen .open-map__canvas{height:146px}.g2-screen .screen-actions{padding-top:12px;flex-shrink:0;gap:12px}.navia-map-overlay{position:absolute;inset:0;z-index:50;background:var(--paper);display:flex;flex-direction:column;padding:16px 20px 24px;gap:16px}.navia-map-overlay header{display:flex;align-items:center;gap:24px;min-height:56px}.navia-map-overlay header button{display:flex;align-items:center;gap:6px;min-height:56px;border:0;background:transparent;font:inherit;color:var(--text)}.navia-map-overlay .open-map{flex:1;min-height:0}.navia-map-overlay .open-map__canvas{height:auto;flex:1;min-height:250px}.navia-map-overlay .mini-map{height:auto;flex:1}.navia-map-overlay .mini-map__svg{height:100%;max-height:none!important}
-.navia-map-overlay header{position:relative;display:flex;justify-content:center;align-items:center;min-height:56px;gap:0}.navia-map-overlay header button{position:absolute;left:0;top:0;width:48px;height:56px;padding:0;display:grid;place-items:center}.navia-map-overlay header strong{text-align:center;font-size:18px;line-height:25px;padding:0 48px;font-weight:600}
-
-.g2-map-preview .mini-map__svg{display:block;width:100%;height:146px}.g2-screen .g2-trip{margin-top:0}.navia-map-overlay .mini-map{display:flex;flex:1;align-items:center}.navia-map-overlay .mini-map__svg{width:100%;height:auto;max-height:none}
-.g2-transit-options{display:flex;flex-direction:column;gap:8px}.g2-transit-options h2{font-size:16px;margin:0;font-weight:600}.g2-transit-options button{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:16px}.g2-transit-options button[aria-pressed=true]{border:2px solid var(--text);background:var(--mint)}.g2-transit-options button span{font-size:14px;color:var(--text-2)}.g2-screen:has(.g2-transit-options) .g2-map-preview .open-map__canvas,.g2-screen:has(.g2-transit-options) .g2-map-preview .mini-map__svg{height:90px}.g2-screen:has(.g2-transit-options) .screen-body{overflow-y:auto;min-height:0;mask-image:linear-gradient(to bottom,#000 calc(100% - 8px),transparent)}
-
-.g2-screen .screen-title{margin:16px 0 20px;min-height:36px}.g2-screen .screen-body{gap:16px}.g2-screen .g2-map-preview .open-map__canvas,.g2-screen .g2-map-preview .mini-map__svg{height:224px;max-height:224px}.g2-screen:has(.g2-transit-options) .g2-map-preview .open-map__canvas,.g2-screen:has(.g2-transit-options) .g2-map-preview .mini-map__svg{height:120px;max-height:120px}.g2-map-preview{cursor:default}
-
-.screen .navia-map-overlay{padding:0 24px 24px;gap:16px}.screen .navia-map-overlay header{position:relative;display:grid;place-items:center;height:68px;min-height:68px;box-sizing:border-box;padding:8px 0 4px;margin:0;flex-shrink:0}.screen .navia-map-overlay header button{position:absolute;left:-8px;top:8px;height:56px;width:56px;display:flex;align-items:center;justify-content:flex-start;padding:0 8px}.screen .navia-map-overlay header strong{display:flex;align-items:center;justify-content:center;height:56px;line-height:24px;margin:0;padding:0 48px;text-align:center}
-
-/* Keep transit selection from changing layout geometry. */
-.g2-transit-options button,.g2-transit-options button[aria-pressed=true]{box-sizing:border-box;border-width:2px;min-height:60px;flex-shrink:0}
-.g2-transit-options button:not([aria-pressed=true]){border-color:var(--line)}
-.g2-screen:has(.g2-transit-options) .g2-trip{min-height:92px;flex-shrink:0;justify-content:center;padding:12px}
+/* Content only: shared header, footer and scroll geometry in screen-layout.css. */
+.g2-screen .screen-title{text-align:center;margin:16px 0 20px;min-height:36px}
+.phone-viewport>.screen.g2-screen>.screen-body{padding-top:2px;padding-bottom:16px;gap:14px}
+.g2-trip{display:flex;flex-direction:column;justify-content:center;gap:6px;background:var(--mint);border-radius:18px;padding:14px 16px;text-align:center}
+.g2-trip>strong{font-size:20px;line-height:28px;color:var(--text)}
+.g2-trip span{font-size:16px;line-height:23px;color:var(--text-2);word-break:keep-all}
+.g2-origin{display:flex;justify-content:center;align-items:center;gap:6px;min-height:36px}
+.g2-origin-change{border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;min-height:44px;min-width:44px;padding:0 4px;line-height:20px;text-decoration:underline;text-underline-offset:3px}
+.g2-origin-form{display:flex;flex-direction:column;gap:10px;padding:14px 0 0;border-top:1px solid var(--line)}
+.g2-origin-form label{font-size:18px;font-weight:600;line-height:26px;text-align:center}
+.g2-origin-form input{width:100%;min-width:0;min-height:52px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--text);font:inherit;font-size:18px;line-height:26px}
+.g2-origin-form input:focus{outline:2px solid var(--mint-strong);outline-offset:-2px}
+.g2-origin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g2-origin-actions button{min-height:48px;border-radius:var(--radius-btn);border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:15px;font-weight:600;line-height:20px;padding:6px 8px;word-break:keep-all}
+.g2-origin-actions button[type=submit]{background:var(--deep);color:var(--on-dark);border-color:var(--deep)}
+.g2-origin-actions button:disabled{opacity:.5}
+.g2-transit-options{display:flex;flex-direction:column;gap:8px}
+.g2-transit-options h2{font-size:16px;margin:0;font-weight:600}
+.g2-transit-options button{min-height:60px;flex-shrink:0;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:10px 14px;text-align:left;display:flex;flex-direction:column;gap:3px;font-size:16px}
+.g2-transit-options button[aria-pressed=true]{border-color:var(--text);background:var(--mint)}
+.g2-transit-options button span{font-size:14px;color:var(--text-2)}
+.g2-screen:has(.g2-transit-options) .g2-trip{min-height:92px;padding:12px}
 .g2-screen:has(.g2-transit-options) .g2-trip strong{font-size:19px;line-height:26px}
-.g2-screen:has(.g2-transit-options) .screen-body{flex:1 1 0!important;min-height:0;overflow-y:auto;scrollbar-width:none;padding-bottom:12px;gap:10px}
-.g2-screen:has(.g2-transit-options) .g2-overview{flex-shrink:0}
-.g2-screen > .screen-actions{bottom:24px!important;left:24px!important;right:24px!important;margin:0!important;padding:0!important;position:absolute;gap:12px!important;background:var(--paper);z-index:2}
-.g2-screen > .screen-actions > .nabia-btn{height:64px;min-height:64px;flex-shrink:0}
-
-.g2-origin{display:flex;justify-content:center;align-items:center;gap:10px}.g2-origin button,.g2-origin-form button{border:0;background:transparent;color:var(--text);font:inherit;text-decoration:underline;min-height:36px}.g2-origin-form{display:flex;flex-direction:column;gap:8px}.g2-origin-form input{border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;min-height:48px;color:var(--text)}
-
-/* Route confirmation: one body column with a separate scrollbar gutter and stable footer. */
-.screen.g2-screen>.screen-body{flex:1 1 0!important;min-height:0;overflow-y:auto;overflow-x:hidden;margin-right:-12px;padding:2px 12px 16px 0;gap:14px;scrollbar-width:thin;scrollbar-color:#8aa39b transparent;mask-image:none}.screen.g2-screen>.screen-body>*{flex-shrink:0;min-width:0}.g2-screen .g2-trip{padding:14px 16px;gap:6px;min-height:0}.g2-trip>strong{font-size:20px;line-height:28px}.g2-origin{gap:6px;min-height:36px}.g2-origin .g2-origin-change{font-size:15px;min-height:44px;min-width:44px;padding:0 4px;text-underline-offset:3px;line-height:20px}.g2-origin-form{padding:14px 0 0;gap:10px;border-top:1px solid var(--line)}.g2-origin-form label{font-size:18px;font-weight:600;line-height:26px;text-align:center}.g2-origin-form input{width:100%;min-width:0;max-width:100%;min-height:52px;background:var(--card);font-size:18px;line-height:26px;outline:none;box-shadow:none}.g2-origin-form input:focus{border:2px solid var(--mint-strong);padding:11px}.g2-origin-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g2-origin-form .g2-origin-actions button{min-height:48px;border-radius:999px;border:1px solid var(--line);background:var(--card);text-decoration:none;font-size:15px;font-weight:600;line-height:20px;padding:6px 8px;word-break:keep-all}.g2-origin-form .g2-origin-actions button[type=submit]{background:var(--deep);color:var(--on-dark);border-color:var(--deep)}.g2-origin-form .g2-origin-actions button:disabled{opacity:.5}.g2-screen.is-editing-origin>.screen-body{justify-content:flex-start}.g2-screen .g2-map-heading button{font-size:15px;min-height:44px;white-space:nowrap}.g2-screen .g2-map-heading{font-weight:500}.g2-screen .g2-trip>span{word-break:keep-all}.g2-screen .screen-body>.small-note{text-align:center;line-height:1.5;word-break:keep-all}
+.g2-overview{display:flex;flex-direction:column;gap:6px}
+.g2-map-heading{display:flex;align-items:center;justify-content:space-between;color:var(--text-2);font-size:16px;font-weight:500}
+.g2-map-heading button{display:flex;align-items:center;gap:5px;background:none;border:0;min-height:44px;color:var(--text);font:inherit;font-size:15px;white-space:nowrap}
+.g2-map-preview .open-map__canvas,.g2-map-preview .mini-map__svg{width:100%;height:224px;max-height:224px}
+.g2-screen:has(.g2-transit-options) .g2-map-preview .open-map__canvas,.g2-screen:has(.g2-transit-options) .g2-map-preview .mini-map__svg{height:120px;max-height:120px}
+.g2-screen .screen-body>.small-note{text-align:center;line-height:1.5;word-break:keep-all}
