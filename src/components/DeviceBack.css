@@ -15,3 +15,5 @@
 .device-product-button--bottom{top:75%;width:69%;height:34%;border-radius:28% 28% 48% 48%}
 .device-product-button.is-highlighted::before{inset:0;border:2px solid #ffead2;border-radius:inherit;background:transparent;box-shadow:none;filter:drop-shadow(0 0 4px #ffdfb6) drop-shadow(0 0 8px #efad78);animation:navia-edge-glow 1.6s ease-in-out infinite;pointer-events:none}
 @keyframes navia-edge-glow{0%,100%{opacity:.65}50%{opacity:1}}
+
+.device-product-button.is-highlighted::before{border:0;filter:none;box-shadow:none;background:radial-gradient(ellipse,transparent 40%,#f9c29c70 65%,transparent 78%);inset:-10px;animation:navia-edge-glow 1.7s ease-in-out infinite}.device-product-button:disabled{opacity:1;pointer-events:none}.device-product-button:disabled.is-highlighted::before{opacity:1}

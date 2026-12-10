@@ -27,7 +27,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   },[]);
   useEffect(()=>{
     const stage=stageRef.current;if(!stage||captureMode)return;
-    const fit=()=>{const scale=Math.min(1,Math.max(.1,(stage.clientWidth-24)/(pair?774:376)),Math.max(.1,(stage.clientHeight-56)/796));stage.style.setProperty('--preview-scale',String(scale))};
+    const fit=()=>{const scale=Math.min(pair?.88:1,Math.max(.1,(stage.clientWidth-24)/(pair?910:376)),Math.max(.1,(stage.clientHeight-100)/796));stage.style.setProperty('--preview-scale',String(scale))};
     fit();const observer=new ResizeObserver(fit);observer.observe(stage);return ()=>observer.disconnect();
   },[captureMode,pair]);
   useEffect(()=>{if(state.screen!=='S1'){setOpened(true);setAttached(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}},[state.screen]);
@@ -56,22 +56,22 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
       <div className="phone-frame">
         <main className="phone-viewport" key={state.screen}>
           {pair&&!opened?<div className="prelaunch-phone">
-            <div className="prelaunch-clock">10:00</div>
-            {installing?<div className="prelaunch-install"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2.svg`} alt=""/><strong>나비아</strong><span>나비아를 여는 중…</span><div className="prelaunch-progress"/></div>:<div className="prelaunch-message"><strong>{attached?'나비 버튼을 눌러 주세요':'나비아를 붙여 주세요'}</strong><span>{attached?'나비아가 열려요.':'오른쪽 기기를 휴대폰 뒤에 부착해 보세요.'}</span></div>}
+            <div className="prelaunch-status"><span>10:00</span><span>▮▮▮　▰</span></div>
+            {installing?<div className="prelaunch-install"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2.svg`} alt=""/><strong>나비아</strong><span>나비아를 여는 중…</span><div className="prelaunch-progress"/></div>:<><div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{['☎','●','◉','✿','◷','⚙','◎','♙'][i]}</span><span>{name}</span></div>)}</div><div className="prelaunch-dock"><span>☎</span><span>●</span><span>◎</span><span>◉</span></div></>}
           </div>:children}
           <Toast message={state.toast} onDismiss={()=>dispatch({type:'CLEAR_TOAST'})}/>
         </main>
       </div>
       {pair&&<div className="rear-stage">
-        <div className="rear-case" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();setAttached(true)}}>
+        <div className="rear-case" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='navia')setAttached(true)}}>
           <img className="rear-case-image" src={`${import.meta.env.BASE_URL}products/${attached?'navia-attached':'navia-case'}.png`} alt="민트색 다이어리 케이스 뒷면"/>
-          {!attached?<button className="rear-attach-target" aria-label="나비아 부착 위치" onClick={()=>setAttached(true)}><span>+</span></button>:<>
+          {!attached?<button className="rear-attach-target" aria-label="나비아 부착 위치" onClick={()=>setAttached(true)}><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt=""/></button>:<>
             <button className={`rear-hotspot rear-hotspot--top${active==='top'||active==='both'?' is-highlighted':''}`} aria-label="나비 버튼 · 길 안내" onClick={()=>press('top')}/>
             <button className={`rear-hotspot rear-hotspot--bottom${active==='bottom'||active==='both'?' is-highlighted':''}`} aria-label="돋보기 버튼 · 장소 탐색" onClick={()=>press('bottom')}/>
           </>}
         </div>
         {!attached?<button className="rear-loose-device" draggable onDragStart={e=>e.dataTransfer.setData('text/plain','navia')} onClick={()=>setAttached(true)} aria-label="나비아 기기 부착"><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt="나비아 기기"/></button>:null}
-        <p className="rear-caption">{!attached?'기기를 끌어 붙이거나 눌러서 부착':!opened?'나비 버튼을 눌러 앱 열기':'휴대폰 뒷면 · 실제 버튼 조작'}</p>
+        <p className="rear-caption">{!attached?'나비아를 휴대폰 뒤에 붙여 보세요':!opened?'나비 버튼을 눌러 앱 열기':'휴대폰 뒷면 · 실제 버튼 조작'}</p>
       </div>}
     </div>
     {!captureMode&&sheetOpen&&<DemoPanel state={state} dispatch={panelDispatch} variant="sheet" onClose={onCloseSheet}/>}

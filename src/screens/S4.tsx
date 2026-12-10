@@ -16,12 +16,12 @@ export function S4({ dispatch, onLongPressLogo }: S4Props) {
       <TopBar onLongPressLogo={onLongPressLogo} />
 
       <div className="s4-center">
-        <img className="s4-symbol" src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt="" />
+        <div className="s4-symbol-motion" aria-hidden="true"><img className="s4-na" src={`${import.meta.env.BASE_URL}logos/navia-symbol-na.svg`} alt=""/><span className="s4-wing-flight"><img className="s4-wing" src={`${import.meta.env.BASE_URL}logos/navia-symbol-wing.svg`} alt=""/></span></div>
         <h1 className="screen-title">{COPY.s4.title}</h1>
-        <p className="small-note">{COPY.s4.nextHint}</p>
+        <p className="small-note">이제 폰 뒤 버튼을 눌러 길 안내와<br/>장소 탐색을 시작할 수 있어요.</p>
         
-        <p className="small-note">{COPY.s4.warrantyLine(DEMO_DEVICE.warrantyEndIn)}</p>
-        <p className="small-note">{COPY.s4.serialLine(DEMO_DEVICE.serial)}</p>
+        <p className="small-note">고장 나면 {DEMO_DEVICE.warrantyEndIn}까지<br/>무료로 바꿔 드려요.</p>
+        <p className="s4-serial">기기 번호 <span aria-hidden="true">|</span> {DEMO_DEVICE.serial}</p>
       </div>
 
       <div className="screen-actions">

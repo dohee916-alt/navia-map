@@ -73,11 +73,11 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
           highlight={highlight}
           checkedTop={state.setupTopDone}
           checkedBottom={state.setupBottomDone}
-          onPressTop={() => dispatch({ type: 'PRESS_PHYSICAL_BUTTON', position: 'top' })}
-          onPressBottom={state.setupTopDone ? () => dispatch({ type: 'PRESS_PHYSICAL_BUTTON', position: 'bottom' }) : undefined}
+          onPressTop={undefined}
+          onPressBottom={undefined}
         />
 
-        <div className="s2-role-explanation">{bothDone ? '길 안내와 장소 탐색을 시작할 수 있어요.' : state.setupTopDone && !readyForBottom ? COPY.s2.topRole(BUTTON_ROLES.top) : state.setupTopDone ? '주변의 가볼 만한 곳을 찾아주는 버튼이에요.' : '가고 싶은 곳까지 안내해 주는 버튼이에요.'}</div>
+        <div className="s2-role-explanation">{bothDone ? '길 안내와 장소 탐색을 시작할 수 있어요.' : state.setupTopDone && !readyForBottom ? COPY.s2.topRole(BUTTON_ROLES.top) : state.setupTopDone ? '주변의 가볼 만한 곳을\n찾아주는 버튼이에요.' : '가고 싶은 곳까지\n안내해 주는 버튼이에요.'}</div>
       </div>
 
       <div className="screen-actions">

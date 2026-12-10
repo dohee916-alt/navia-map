@@ -12,7 +12,7 @@ export interface S3Props {
 
 export function S3({ dispatch, onLongPressLogo }: S3Props) {
   return (
-    <div className="screen">
+    <div className="screen s3-screen">
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{COPY.s3.title}</h1>

@@ -22,13 +22,15 @@
 }
 
 .nabia-btn:disabled {
-  opacity: 0.5;
+  opacity: 1;
+  background-color: var(--peach);
+  color: #6b6258;
   cursor: not-allowed;
 }
 
 .nabia-btn--primary {
   background-color: var(--orange-btn);
-  color: var(--on-dark);
+  color: #173d38;
   font-weight: 700;
 }
 

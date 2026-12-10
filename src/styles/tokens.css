@@ -14,11 +14,11 @@
   /* Accent */
   --mint: #DBEBE8;
   --mint-strong: #8DC7BA;
-  --orange-btn: #B25B20;
-  --orange-btn-pressed: #964B19;
+  --orange-btn: #E19154;
+  --orange-btn-pressed: #F0C49F;
   --orange: #E19154;
   --orange-text: #A3541F;
-  --peach: #F9C29C;
+  --peach: #F0C49F;
   --deep: #0C3530;
 
   /* Demo panel only (visually separate neutral gray) */
@@ -56,7 +56,7 @@
   /* Layout & Radius */
   --viewport-w: 360px;
   --viewport-h: 780px;
-  --radius-btn: 14px;
+  --radius-btn: 999px;
   --radius-panel: 14px;
   --radius-frame: 32px;
 

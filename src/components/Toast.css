@@ -1,9 +1,11 @@
 .nabia-toast {
-  position: sticky;
-  bottom: var(--sp-4);
-  margin: 0 var(--sp-5) var(--sp-4);
+  position: absolute;
+  bottom: 168px;
+  left: var(--sp-5);
+  right: var(--sp-5);
+  margin: 0;
   padding: var(--sp-3) var(--sp-4);
-  border-radius: var(--radius-panel);
+  border-radius: 24px;
   background-color: var(--deep);
   color: var(--on-dark);
   font-size: var(--fs-small);
