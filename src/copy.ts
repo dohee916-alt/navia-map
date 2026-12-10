@@ -173,15 +173,15 @@ export const COPY = {
   a4: {
     freeTitle: '무료로 바꿔 드려요',
     paidTitle: '9,900원에 새 기기로 바꿔 드려요',
-    reasonFree: (date: string) => `${date}까지 무료 교체 기간이에요`,
-    reasonRenewed: '새 기기를 받은 날부터 1년간 무료 교체 기간이에요',
+    reasonFree: (date: string) => `${date}까지\n무료 교체 기간이에요`,
+    reasonRenewed: '새 기기를 받은 날부터\n1년간 무료로 교체해 드려요',
     reasonExpired: (date: string) =>
-      `무료 교체 기간(${date})이 지났어요 · 새 기기 값의 절반이에요`,
+      `${date}에 무료 교체 기간이 끝났어요.\n새 기기 값의 절반에 교체해 드려요.`,
     reasonBroken:
-      '떨어뜨려 깨진 경우는 무료 기간이어도 9,900원이에요 · 새 기기 값의 절반이에요',
+      '파손 시 무료 기간에도 교체비가 있어요.\n새 기기 값의 절반인 9,900원이에요.',
     reasonLost:
-      '잃어버리신 경우는 무료 기간이어도 9,900원이에요 · 새 기기 값의 절반이에요',
-    commonNote: '새 기기는 받은 날부터 다시 1년 무료예요',
+      '분실 시 무료 기간에도 교체비가 있어요.\n새 기기 값의 절반인 9,900원이에요.',
+    commonNote: '새 기기를 받은 날부터\n다시 1년간 무료로 교체해 드려요',
     freeBtn: '무료로 바꾸기',
     paidBtn: '다음',
   },
