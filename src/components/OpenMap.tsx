@@ -29,7 +29,7 @@ export function buildNabiaStyle(): StyleSpecification {
   const card = getCssToken('--card');
   const line = getCssToken('--line');
   const mint = getCssToken('--mint');
-  const text = getCssToken('--text');
+
   const text2 = getCssToken('--text-2');
 
   return {
