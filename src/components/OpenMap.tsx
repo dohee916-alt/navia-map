@@ -121,9 +121,10 @@ export function buildNabiaStyle(): StyleSpecification {
           'text-allow-overlap': false,
         },
         paint: {
-          'text-color': text,
+          'text-color': text2,
           'text-halo-color': card,
-          'text-halo-width': 2,
+          'text-halo-width': 1,
+          'text-opacity': 0.72,
         },
       },
     ],
@@ -158,8 +159,8 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
     let cancelled = false;
     loadedRef.current = false;
 
-    const mintStrong = getCssToken('--mint-strong');
-    const orange = getCssToken('--orange');
+    const routeColor = '#1F504A';
+    const orange = '#D97732';
     const peach = getCssToken('--peach');
     const text = getCssToken('--text');
     const card = getCssToken('--card');
@@ -208,12 +209,13 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
           geometry: { type: 'LineString', coordinates: coords },
         },
       });
+      map.addLayer({id:'nabia-route-outline',type:'line',source:'nabia-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FFFFFF','line-width':12}});
       map.addLayer({
         id: 'nabia-route-line',
         type: 'line',
         source: 'nabia-route',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': mintStrong, 'line-width': 6 },
+        paint: { 'line-color': routeColor, 'line-width': 8 },
       });
 
       map.addSource('nabia-landmarks', {
@@ -223,12 +225,12 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
           features: [
             {
               type: 'Feature',
-              properties: { label: routeData.origin.name },
+              properties: { label: routeData.origin.name, kind:'origin' },
               geometry: { type: 'Point', coordinates: coords[0] },
             },
             {
               type: 'Feature',
-              properties: { label: destinationName },
+              properties: { label: destinationName, kind:'destination' },
               geometry: { type: 'Point', coordinates: destCoord },
             },
           ],
@@ -239,12 +241,13 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         type: 'circle',
         source: 'nabia-landmarks',
         paint: {
-          'circle-radius': 6,
-          'circle-color': text,
+          'circle-radius': ['case',['==',['get','kind'],'destination'],11,5],
+          'circle-color': ['case',['==',['get','kind'],'destination'],routeColor,'#879C96'],
           'circle-stroke-color': card,
-          'circle-stroke-width': 2,
+          'circle-stroke-width': 3,
         },
       });
+      map.addLayer({id:'nabia-dest-center',type:'circle',source:'nabia-landmarks',filter:['==',['get','kind'],'destination'],paint:{'circle-radius':3,'circle-color':'#FFFFFF'}});
       map.addLayer({
         id: 'nabia-landmark-labels',
         type: 'symbol',
@@ -253,7 +256,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
           'text-font': ['Noto Sans Bold'],
           'text-field': ['get', 'label'],
           'text-size': 13,
-          'text-offset': [0, -1.2],
+          'text-offset': [0, -1.7],
           'text-allow-overlap': true,
         },
         paint: {
@@ -275,17 +278,17 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         id: 'nabia-current-halo',
         type: 'circle',
         source: 'nabia-current',
-        paint: { 'circle-radius': 12, 'circle-color': peach, 'circle-opacity': 0.75 },
+        paint: { 'circle-radius': 17, 'circle-color': peach, 'circle-opacity': 0.6 },
       });
       map.addLayer({
         id: 'nabia-current-dot',
         type: 'circle',
         source: 'nabia-current',
         paint: {
-          'circle-radius': 7,
+          'circle-radius': 10,
           'circle-color': orange,
           'circle-stroke-color': card,
-          'circle-stroke-width': 2.5,
+          'circle-stroke-width': 3.5,
         },
       });
 

@@ -72,7 +72,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
           {COPY.g2.otherBtn}
         </Button>
       </div>
-      {expanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="이동 경로"><header><button type="button" onClick={()=>setExpanded(false)}><ArrowLeft size={22}/> 뒤로</button><strong>이동 경로</strong></header><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute interactive/></div>}
+      {expanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="이동 경로"><header><button type="button" aria-label="뒤로" onClick={()=>setExpanded(false)}><ArrowLeft size={24}/></button><strong>이동 경로</strong></header><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute interactive/></div>}
     </div>
   );
 }

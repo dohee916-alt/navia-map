@@ -66,3 +66,5 @@
   stroke-width: 2.5;
   transition: cx var(--dur-base) var(--ease-out), cy var(--dur-base) var(--ease-out);
 }
+
+.mini-map__route{stroke:#1F504A;stroke-width:7;stroke-linecap:round;stroke-linejoin:round}.mini-map__current{fill:#D97732;stroke:#fff;stroke-width:3}.mini-map__dest-dot{fill:#1F504A;stroke:#fff;stroke-width:3}.mini-map__pulse{fill:#F0C49F;opacity:.7}

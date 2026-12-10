@@ -150,13 +150,11 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       ) : (
         <>
           <p className="g3-progress">
-            {COPY.g3.progress(state.guideStep + 1, dest.steps.length, remainingMin)}
+            남은 시간 {remainingMin}분
           </p>
 
           <div className="g3-direction" aria-hidden="true"><TurnIcon size={112} strokeWidth={2.5}/></div>
-          <p className="g3-step">{visualStep.action}</p>
-          <p className="g3-landmark">{visualStep.landmark}</p>
-          {realRoute ? <p className="g3-turn">{COPY.g3.segment(turn, segmentMeters(state.guideStep))}</p> : null}
+          <p className="g3-step">{realRoute?(turn==='straight'?`약 ${segmentMeters(state.guideStep)}m 직진하세요`:turn==='right'?'오른쪽으로 돌아가세요':'왼쪽으로 돌아가세요'):visualStep.action}</p><p className="g3-landmark">{realRoute&&state.guideStep===0?'정발산역 앞까지 큰길을 따라가세요':visualStep.landmark}</p>{realRoute&&turn!=='straight'&&<p className="g3-turn">돌아선 뒤 약 {segmentMeters(state.guideStep)}m 이동</p>}
         </>
       )}
 
@@ -172,6 +170,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           </div>
         ) : null}
 
+        {!orienting&&<button type="button" className="g3-next-demo" onClick={()=>dispatch({type:'NEXT_STEP'})}>{state.guideStep===dest.steps.length-1?'도착하기':'다음 안내'}</button>}
         <Button
           variant="text"
           onClick={() => {
@@ -182,7 +181,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           {COPY.g3.stopBtn}
         </Button>
       </div>
-      {mapExpanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="현재 위치와 남은 길"><header><button type="button" onClick={()=>setMapExpanded(false)}><ArrowLeft size={22}/> 뒤로</button><strong>현재 위치와 남은 길</strong></header><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute interactive/></div>}
+      {mapExpanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="현재 위치와 남은 길"><header><button type="button" aria-label="뒤로" onClick={()=>setMapExpanded(false)}><ArrowLeft size={24}/></button><strong>현재 위치와 남은 길</strong></header><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute interactive/></div>}
     </div>
   );
 }

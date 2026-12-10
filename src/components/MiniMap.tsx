@@ -45,11 +45,11 @@ export function MiniMap({ stepIndex, destinationName = '고양아람누리' }: M
         <text x="290" y="38" textAnchor="end" className="mini-map__dest">{destinationName}</text>
 
         {/* Destination pin */}
-        <circle cx="256" cy="52" r="7" className="mini-map__dest-dot" />
+        <circle cx="256" cy="52" r="10" className="mini-map__dest-dot" /><circle cx="256" cy="52" r="2.5" fill="white"/>
 
         {/* Current position */}
         <circle cx={current.x} cy={current.y} r="13" className="mini-map__pulse" />
-        <circle cx={current.x} cy={current.y} r="7" className="mini-map__current" />
+        <circle cx={current.x} cy={current.y} r="10" className="mini-map__current" />
       </svg>
     </div>
   );
