@@ -1,8 +1,7 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
 import { DemoPanel } from './DemoPanel';
 import { Toast } from './Toast';
-
 export interface PhoneFrameProps {
   state: FlowState;
   dispatch: React.Dispatch<FlowAction>;
@@ -11,54 +10,70 @@ export interface PhoneFrameProps {
   sheetOpen: boolean;
   onCloseSheet: () => void;
   children: ReactNode;
+  initialAppRequested?: boolean;
 }
-
-export function PhoneFrame({
-  state,
-  dispatch,
-  captureMode,
-  captureFull = false,
-  sheetOpen,
-  onCloseSheet,
-  children,
-}: PhoneFrameProps) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage || captureMode) return;
-    const fit = () => {
-      const scale = Math.min(1, Math.max(0.1, (stage.clientWidth - 48) / 376), Math.max(0.1, (stage.clientHeight - 48) / 796));
-      stage.style.setProperty('--preview-scale', String(scale));
-    };
-    fit();
-    window.addEventListener('resize', fit);
-    const observer = new ResizeObserver(fit);
-    observer.observe(stage);
-    return () => { observer.disconnect(); window.removeEventListener('resize', fit); };
-  }, [captureMode]);
-  const shellClass = [
-    'app-shell',
-    captureMode ? 'capture-mode' : '',
-    captureMode && captureFull ? 'capture-full' : '',
-  ]
-    .filter(Boolean)
-    .join(' ');
-
-  return (
-    <div className={shellClass}>
-      {!captureMode ? <DemoPanel state={state} dispatch={dispatch} variant="sidebar" /> : null}
-      <div className="preview-stage" ref={stageRef}>
+export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOpen,onCloseSheet,children,initialAppRequested=false}:PhoneFrameProps){
+  const stageRef=useRef<HTMLDivElement>(null);
+  const [wide,setWide]=useState(()=>window.innerWidth>=1100);
+  const [attached,setAttached]=useState(()=>captureMode||initialAppRequested||window.innerWidth<1100);
+  const [opened,setOpened]=useState(()=>captureMode||initialAppRequested||window.innerWidth<1100);
+  const [installing,setInstalling]=useState(false);
+  const installTimer=useRef<number|null>(null);
+  const pair=wide&&!captureMode;
+  useEffect(()=>{
+    const resize=()=>setWide(window.innerWidth>=1100);
+    window.addEventListener('resize',resize);
+    return ()=>window.removeEventListener('resize',resize);
+  },[]);
+  useEffect(()=>{
+    const stage=stageRef.current;if(!stage||captureMode)return;
+    const fit=()=>{const scale=Math.min(1,Math.max(.1,(stage.clientWidth-32)/(pair?774:376)),Math.max(.1,(stage.clientHeight-56)/796));stage.style.setProperty('--preview-scale',String(scale))};
+    fit();const observer=new ResizeObserver(fit);observer.observe(stage);return ()=>observer.disconnect();
+  },[captureMode,pair]);
+  useEffect(()=>{if(state.screen!=='S1'){setOpened(true);setAttached(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}},[state.screen]);
+  useEffect(()=>()=>{if(installTimer.current!==null)window.clearTimeout(installTimer.current)},[]);
+  const press=(position:'top'|'bottom')=>{
+    if(!attached)return;
+    if(!opened){
+      if(position!=='top'||installing)return;
+      setInstalling(true);
+      dispatch({type:'RESET',initialScreen:'S1'});
+      installTimer.current=window.setTimeout(()=>{setInstalling(false);setOpened(true);installTimer.current=null},850);
+      return;
+    }
+    dispatch({type:'PRESS_PHYSICAL_BUTTON',position});
+  };
+  const panelDispatch:React.Dispatch<FlowAction>=action=>{
+    if(action.type==='JUMP_TO_SCREEN'||action.type==='OPEN_APP_ICON'){setAttached(true);setOpened(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
+    if(action.type==='RESET'&&pair){setAttached(false);setOpened(false);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
+    dispatch(action);
+  };
+  const active=state.screen==='S2'||state.screen==='A9'?(state.setupTopDone?(state.setupBottomDone?'none':'bottom'):'top'):state.screen==='A2'?'both':!opened&&attached?'top':'none';
+  const shellClass=['app-shell',captureMode?'capture-mode':'',captureMode&&captureFull?'capture-full':'',pair?'dual-preview':''].filter(Boolean).join(' ');
+  return <div className={shellClass}>
+    {!captureMode&&<DemoPanel state={state} dispatch={panelDispatch} variant="sidebar"/>}
+    <div className="preview-stage" ref={stageRef}>
       <div className="phone-frame">
         <main className="phone-viewport" key={state.screen}>
-          {children}
-          <Toast message={state.toast} onDismiss={() => dispatch({ type: 'CLEAR_TOAST' })} />
+          {pair&&!opened?<div className="prelaunch-phone">
+            <div className="prelaunch-clock">10:00</div>
+            {installing?<div className="prelaunch-install"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2.svg`} alt=""/><strong>나비아</strong><span>나비아를 여는 중…</span><div className="prelaunch-progress"/></div>:<div className="prelaunch-message"><strong>{attached?'나비 버튼을 눌러 주세요':'나비아를 붙여 주세요'}</strong><span>{attached?'나비아가 열려요.':'오른쪽 기기를 휴대폰 뒤에 부착해 보세요.'}</span></div>}
+          </div>:children}
+          <Toast message={state.toast} onDismiss={()=>dispatch({type:'CLEAR_TOAST'})}/>
         </main>
       </div>
-
-      </div>
-      {!captureMode && sheetOpen ? (
-        <DemoPanel state={state} dispatch={dispatch} variant="sheet" onClose={onCloseSheet} />
-      ) : null}
+      {pair&&<div className="rear-stage">
+        <div className="rear-case" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();setAttached(true)}}>
+          <img className="rear-case-image" src={`${import.meta.env.BASE_URL}products/${attached?'navia-attached':'navia-case'}.png`} alt="민트색 다이어리 케이스 뒷면"/>
+          {!attached?<button className="rear-attach-target" aria-label="나비아 부착 위치" onClick={()=>setAttached(true)}><span>+</span></button>:<>
+            <button className={`rear-hotspot rear-hotspot--top${active==='top'||active==='both'?' is-highlighted':''}`} aria-label="나비 버튼 · 길 안내" onClick={()=>press('top')}/>
+            <button className={`rear-hotspot rear-hotspot--bottom${active==='bottom'||active==='both'?' is-highlighted':''}`} aria-label="돋보기 버튼 · 장소 탐색" onClick={()=>press('bottom')}/>
+          </>}
+        </div>
+        {!attached?<button className="rear-loose-device" draggable onDragStart={e=>e.dataTransfer.setData('text/plain','navia')} onClick={()=>setAttached(true)} aria-label="나비아 기기 부착"><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt="나비아 기기"/></button>:null}
+        <p className="rear-caption">{!attached?'기기를 끌어 붙이거나 눌러서 부착':!opened?'나비 버튼을 눌러 앱 열기':'휴대폰 뒷면 · 실제 버튼 조작'}</p>
+      </div>}
     </div>
-  );
+    {!captureMode&&sheetOpen&&<DemoPanel state={state} dispatch={panelDispatch} variant="sheet" onClose={onCloseSheet}/>}
+  </div>;
 }

@@ -1,1 +1,10 @@
-.device-back{display:flex;flex-direction:column;align-items:center;width:100%;gap:4px}.device-back__photo{width:232px;max-width:100%;position:relative;aspect-ratio:502/670}.device-back__photo>img{width:100%;height:100%;object-fit:contain}.device-hotspot{position:absolute;left:60%;width:48px;height:36px;transform:translate(-50%,-50%);border:2px solid transparent;background:transparent;color:white;display:grid;place-items:center;border-radius:50%;padding:0;cursor:pointer}.device-hotspot--top{top:20.5%}.device-hotspot--bottom{top:32%}.device-hotspot.is-highlighted{border-color:var(--peach);box-shadow:0 0 0 4px #f9c19b55;animation:navia-pulse 1.6s ease-in-out infinite}.device-hotspot.is-checked{border-color:var(--mint-strong);background:#0d5149bb}.device-hotspot:disabled{cursor:default}.device-back__legend{display:flex;flex-direction:column;align-items:center;font-size:var(--fs-small);line-height:var(--lh-small);gap:3px;color:var(--text-2)}.device-back__legend button{border:0;background:none;min-height:56px;font:inherit;color:inherit}.device-back__legend .is-checked{color:var(--text);font-weight:700}@keyframes navia-pulse{50%{box-shadow:0 0 0 7px #f9c19b66}}
+.device-back{display:flex;align-items:center;justify-content:center;width:100%;padding:16px 0}
+.device-back__product{position:relative;width:160px;max-width:100%;aspect-ratio:117/185;isolation:isolate}
+.device-back__product>img{width:100%;height:100%;object-fit:contain}
+.device-product-button{position:absolute;left:50%;transform:translate(-50%,-50%);width:80%;height:43%;border:0;border-radius:50%;padding:0;background:transparent;display:grid;place-items:center;cursor:pointer}
+.device-product-button--top{top:30%}
+.device-product-button--bottom{top:75%;height:36%}
+.device-product-button.is-highlighted::before{content:'';position:absolute;inset:0;border:2px solid var(--peach);border-radius:50%;box-shadow:0 0 0 10px #f9c29c30,0 0 25px 10px #f9c29c55;animation:device-aura 1.8s ease-in-out infinite}
+.device-product-button:disabled{cursor:default}
+.device-product-check{position:absolute;right:-8px;top:0;background:var(--text);color:white;width:28px;height:28px;border:2px solid var(--paper);border-radius:50%;display:grid;place-items:center}
+@keyframes device-aura{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.1);opacity:1}}

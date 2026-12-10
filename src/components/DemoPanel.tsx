@@ -87,6 +87,7 @@ export function DemoPanel({ state, dispatch, variant, onClose }: DemoPanelProps)
       <details className="demo-panel__tools">
         <summary>시연 조절 · 버튼과 상태</summary>
         <div className="demo-panel__tool-row">
+          <button type="button" onClick={()=>dispatch({type:'RESET',initialScreen:'S1'})}>처음부터</button>
           <button type="button" onClick={() => dispatch({ type: 'PRESS_PHYSICAL_BUTTON', position: 'top' })}>위 버튼</button>
           <button type="button" onClick={() => dispatch({ type: 'PRESS_PHYSICAL_BUTTON', position: 'bottom' })}>아래 버튼</button>
           <button type="button" onClick={() => dispatch({ type: 'OPEN_APP_ICON' })}>홈</button>

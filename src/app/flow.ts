@@ -179,8 +179,8 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         asActive: ['A7', 'A8', 'A9'].includes(action.to),
         asStep: action.to === 'A8' ? 1 : action.to === 'A9' ? 3 : 0,
         a9Registered: false,
-        setupTopDone: action.to === 'A9' ? false : state.setupTopDone,
-        setupBottomDone: action.to === 'A9' ? false : state.setupBottomDone,
+        setupTopDone: action.to === 'A9' || action.to === 'S2' ? false : state.setupTopDone,
+        setupBottomDone: action.to === 'A9' || action.to === 'S2' ? false : state.setupBottomDone,
         guideStep: 0,
         oriented: action.to === 'G3' || action.to === 'G4' || action.to === 'G5',
         toast: null,
@@ -210,7 +210,9 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     }
 
     case 'PRESS_PHYSICAL_BUTTON': {
+      if (state.screen === 'S1') return state;
       if (state.screen === 'S2') {
+        if (action.position === 'bottom' && !state.setupTopDone) return state;
         if (action.position === 'top') {
           return { ...state, setupTopDone: true };
         }

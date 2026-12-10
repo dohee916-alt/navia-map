@@ -125,6 +125,7 @@ export function App() {
       dispatch={dispatch}
       captureMode={captureMode}
       captureFull={captureFull}
+      initialAppRequested={initialAppRequested}
       sheetOpen={sheetOpen}
       onCloseSheet={() => setSheetOpen(false)}
     >

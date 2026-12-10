@@ -5,7 +5,6 @@ import { COPY } from '../copy';
 import { BUTTON_ROLES } from '../demo';
 import { Button } from '../components/Button';
 import { DeviceBack } from '../components/DeviceBack';
-import { InfoPanel } from '../components/InfoPanel';
 import { TopBar } from '../components/TopBar';
 import './S2.css';
 
@@ -47,11 +46,7 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
 
   const bothDone = state.setupTopDone && state.setupBottomDone;
 
-  const title = bothDone
-    ? COPY.s2.titleDone
-    : state.setupTopDone && readyForBottom
-      ? COPY.s2.titleBottom
-      : COPY.s2.titleTop;
+  const title = bothDone ? COPY.s2.titleDone : state.setupTopDone && !readyForBottom ? '나비 버튼이 연결됐어요' : state.setupTopDone ? COPY.s2.titleBottom : COPY.s2.titleTop;
 
   const highlight: 'top' | 'bottom' | 'none' = bothDone
     ? 'none'
@@ -64,7 +59,7 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
   return (
     <div className="screen s2-screen">
       <TopBar
-        onBack={() => dispatch({ type: 'BACK' })}
+        onBack={() => dispatch({ type: 'JUMP_TO_SCREEN', to: 'S1' })}
         onLongPressLogo={onLongPressLogo}
         soundOn={state.soundOn}
         soundBlocked={state.soundBlocked}
@@ -74,8 +69,8 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
         }}
       />
 
+      <p className="s2-progress">버튼 연결 · {Number(state.setupTopDone)+Number(state.setupBottomDone)}/2</p>
       <h1 className="screen-title">{title}</h1>
-      {!state.setupTopDone && <p className="small-note">{COPY.s2.tapHint}</p>}
 
       <div className="screen-body">
         <DeviceBack
@@ -83,25 +78,10 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
           checkedTop={state.setupTopDone}
           checkedBottom={state.setupBottomDone}
           onPressTop={() => dispatch({ type: 'PRESS_PHYSICAL_BUTTON', position: 'top' })}
-          onPressBottom={() => dispatch({ type: 'PRESS_PHYSICAL_BUTTON', position: 'bottom' })}
+          onPressBottom={state.setupTopDone ? () => dispatch({ type: 'PRESS_PHYSICAL_BUTTON', position: 'bottom' }) : undefined}
         />
 
-        {state.setupTopDone || state.setupBottomDone ? (
-          <InfoPanel
-            value={
-              state.setupTopDone
-                ? COPY.s2.topRole(BUTTON_ROLES.top)
-                : COPY.s2.bottomRole(BUTTON_ROLES.bottom)
-            }
-            note={
-              state.setupTopDone && state.setupBottomDone
-                ? COPY.s2.bottomRole(BUTTON_ROLES.bottom)
-                : undefined
-            }
-          />
-        ) : (
-          <p className="small-note s2-hint demo-only-hint">화면 속 기기 버튼으로 시연할 수 있어요.</p>
-        )}
+        <div className="s2-role-explanation">{bothDone ? '길 안내와 장소 탐색을 시작할 수 있어요.' : state.setupTopDone && !readyForBottom ? COPY.s2.topRole(BUTTON_ROLES.top) : state.setupTopDone ? '주변의 가볼 만한 곳을 찾아주는 버튼이에요.' : '가고 싶은 곳까지 안내해 주는 버튼이에요.'}</div>
       </div>
 
       <div className="screen-actions">
