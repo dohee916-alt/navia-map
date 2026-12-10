@@ -157,6 +157,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
     if (fallback || !useRealRoute || !containerRef.current) return;
 
     let cancelled = false;
+    let pulseFrame=0;
     loadedRef.current = false;
 
     const routeColor = '#1F504A';
@@ -209,13 +210,13 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
           geometry: { type: 'LineString', coordinates: coords },
         },
       });
-      map.addLayer({id:'nabia-route-outline',type:'line',source:'nabia-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FFFFFF','line-width':12}});
+      map.addLayer({id:'nabia-route-outline',type:'line',source:'nabia-route',layout:{'line-cap':'round','line-join':'round'},paint:{'line-color':'#FFFFFF','line-width':15}});
       map.addLayer({
         id: 'nabia-route-line',
         type: 'line',
         source: 'nabia-route',
         layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': routeColor, 'line-width': 8 },
+        paint: { 'line-color': routeColor, 'line-width': 10 },
       });
 
       map.addSource('nabia-landmarks', {
@@ -228,6 +229,8 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
               properties: { label: routeData.origin.name, kind:'origin' },
               geometry: { type: 'Point', coordinates: coords[0] },
             },
+            {type:'Feature',properties:{label:'정발산역 앞',kind:'waypoint'},geometry:{type:'Point',coordinates:routeData.stepPoints[1] as [number,number]}},
+            {type:'Feature',properties:{label:'산책길 갈림길',kind:'waypoint'},geometry:{type:'Point',coordinates:routeData.stepPoints[2] as [number,number]}},
             {
               type: 'Feature',
               properties: { label: destinationName, kind:'destination' },
@@ -241,8 +244,8 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         type: 'circle',
         source: 'nabia-landmarks',
         paint: {
-          'circle-radius': ['case',['==',['get','kind'],'destination'],11,5],
-          'circle-color': ['case',['==',['get','kind'],'destination'],routeColor,'#879C96'],
+          'circle-radius': ['match',['get','kind'],'destination',13,'waypoint',8,5],
+          'circle-color': ['match',['get','kind'],'destination',routeColor,'waypoint','#E19154','#879C96'],
           'circle-stroke-color': card,
           'circle-stroke-width': 3,
         },
@@ -255,14 +258,14 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         layout: {
           'text-font': ['Noto Sans Bold'],
           'text-field': ['get', 'label'],
-          'text-size': 13,
+          'text-size': 14,
           'text-offset': [0, -1.7],
           'text-allow-overlap': true,
         },
         paint: {
           'text-color': text,
           'text-halo-color': card,
-          'text-halo-width': 2,
+          'text-halo-width': 3,
         },
       });
 
@@ -301,11 +304,13 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         { padding: { top: 28, bottom: 24, left: 28, right: 28 }, animate: false },
       );
       setReady(true);
+      const pulse=(now:number)=>{if(cancelled)return;const u=(Math.sin(now/400)+1)/2;map.setPaintProperty('nabia-current-halo','circle-radius',15+u*7);map.setPaintProperty('nabia-current-halo','circle-opacity',.65-u*.35);pulseFrame=requestAnimationFrame(pulse)};if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)pulseFrame=requestAnimationFrame(pulse);
     });
 
     return () => {
       cancelled = true;
       window.clearTimeout(timeout);
+      cancelAnimationFrame(pulseFrame);
       map.remove();
       mapRef.current = null;
     };

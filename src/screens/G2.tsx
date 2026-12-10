@@ -19,6 +19,8 @@ export interface G2Props {
 export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
   const [expanded,setExpanded]=useState(false);
   const dest = getDestinationById(state.guideDestinationId);
+  const transit=dest.durationLabel.includes('대중교통');
+  const [routeChoice,setRouteChoice]=useState(0);
 
   useEffect(() => {
     if (state.soundOn) {
@@ -56,6 +58,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
 
       <div className="screen-body">
         <div className="g2-trip"><strong>{dest.durationLabel} · {dest.distanceLabel}</strong><span>{COPY.g2.startNote(DEMO_USER.homeShort)}</span></div>
+        {transit&&<div className="g2-transit-options"><h2>이동 방법 선택</h2>{[{label:"버스 이용",detail:"도보 + 버스 · 환승 없음",time:dest.totalMinutes},{label:"지하철 이용",detail:"도보 + 지하철 · 환승 없음",time:dest.totalMinutes+5}].map((r,i)=><button type="button" key={r.label} aria-pressed={routeChoice===i} onClick={()=>setRouteChoice(i)}><strong>{r.label} · {r.time}분</strong><span>{r.detail}</span></button>)}<p className="small-note">시연용 이동 방법 · 지하철 안내는 준비 중</p></div>}
         <div className="g2-overview">
           <div className="g2-map-heading"><span>이동 경로</span>{<button type="button" onClick={()=>setExpanded(true)} aria-label="지도 확대"><Maximize2 size={18}/> 크게 보기</button>}</div>
           {(
@@ -65,11 +68,11 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
       </div>
 
       <div className="screen-actions">
-        <Button variant="primary" onClick={() => dispatch({ type: 'START_GUIDE' })}>
-          {COPY.g2.goBtn}
+        <Button variant="primary" disabled={transit&&routeChoice===1} onClick={() => dispatch({ type: 'START_GUIDE' })}>
+          {transit?"이 경로로 출발하기":"출발하기"}
         </Button>
         <Button variant="secondary" onClick={handleOtherPlace}>
-          {COPY.g2.otherBtn}
+          {state.history[state.history.length-1]==='N1'?'다른 장소 살펴보기':'목적지 다시 찾기'}
         </Button>
       </div>
       {expanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="이동 경로"><header><button type="button" aria-label="뒤로" onClick={()=>setExpanded(false)}><ArrowLeft size={24}/></button><strong>이동 경로</strong></header><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute={hasRealRoute(dest.id)} interactive/></div>}

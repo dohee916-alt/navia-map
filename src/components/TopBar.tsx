@@ -46,9 +46,8 @@ export function TopBar({
     <header className="top-bar">
       <div className="top-bar__left">
         {onBack ? (
-          <button type="button" className="top-bar__back" onClick={onBack}>
+          <button type="button" className="top-bar__back" aria-label={COPY.common.back} onClick={onBack}>
             <ArrowLeft size={22} strokeWidth={2} aria-hidden="true" />
-            <span>{COPY.common.back}</span>
           </button>
         ) : showLogo ? (
           <button
