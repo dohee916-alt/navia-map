@@ -3,8 +3,7 @@ import type { FlowAction, FlowState } from '../app/flow';
 import { afterSpeech, speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
 import { DEFAULT_DESTINATION, DEMO_SUPPORT, DEMO_NEARBY_PLACES } from '../demo';
-import { Cheonjiin } from '../components/Cheonjiin';
-import { Keyboard } from 'lucide-react';
+import { Keyboard, Mic, Send } from 'lucide-react';
 import { Button } from '../components/Button';
 import { ListeningRing } from '../components/ListeningRing';
 import { TopBar } from '../components/TopBar';
@@ -20,8 +19,7 @@ export interface G1Props {
 export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
   const [typing,setTyping]=useState(false);
   const [query,setQuery]=useState('');
-  const [searched,setSearched]=useState(false);
-  const matches=[DEFAULT_DESTINATION,...DEMO_NEARBY_PLACES.map(p=>p.destination)].filter(p=>p.name.includes(query.trim()) || (p.id==='aramnuri'&&query.includes('아람누리')));
+  const [reply,setReply]=useState('');
   const [phase, setPhase] = useState<'idle' | 'listening' | 'heard'>('idle');
   // 시작·이동은 안내 음성이 끝난 뒤에 한다(말을 끊지 않게)
   const startTimerRef = useRef<(() => void) | null>(null);
@@ -100,6 +98,14 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.g1DemoTrigger]);
 
+  const sendRequest = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!query.trim()) return;
+    const dest=[DEFAULT_DESTINATION,...DEMO_NEARBY_PLACES.map(p=>p.destination)].find(p=>query.includes(p.name)||(p.id==='aramnuri'&&query.includes('아람누리')));
+    if (!dest) {setReply('어느 곳으로 가고 싶으신가요? 장소 이름을 함께 알려 주세요.');return;}
+    dispatch({type:'SELECT_DESTINATION',destinationId:dest.id});
+    dispatch({type:'NAVIGATE',to:'G2'});
+  };
   const label = phase === 'heard' ? '이렇게 들었어요' : phase === 'listening' ? '말씀해 주세요' : COPY.g1.idleLabel;
   const transcript = phase === 'heard' ? DEMO_SUPPORT.speechSample : undefined;
 
@@ -117,10 +123,10 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
       />
 
       <p className="guide-eyebrow">길 안내</p>
-      <h1 className="screen-title">{typing?'어디로 가고 싶으세요?':COPY.g1.title}</h1>
+      <h1 className="screen-title">{COPY.g1.title}</h1>
 
       <div className="g1-center">
-        {typing?<div className="g1-text-entry"><form onSubmit={e=>{e.preventDefault();setSearched(true)}}><label htmlFor="destination-query">목적지</label><input id="destination-query" inputMode="none" value={query} onChange={e=>{setQuery(e.target.value);setSearched(false)}} placeholder="장소 이름을 입력해 주세요"/><Cheonjiin value={query} onChange={v=>{setQuery(v);setSearched(false)}}/><button type="submit" className="g1-submit" disabled={!query.trim()}>찾기</button></form>{searched&&(matches.length?matches.map(p=><button className="g1-search-result" key={p.id} onClick={()=>{dispatch({type:'SELECT_DESTINATION',destinationId:p.id});dispatch({type:'NAVIGATE',to:'G2'})}}>{p.name}</button>):<p className="small-note">시연용 장소 목록에서 찾지 못했어요. 아람누리, 정발산, 아람미술관을 검색해 보세요.</p>)}</div>:<ListeningRing
+        {typing?<div className="g1-text-entry"><p className="g1-assistant-prompt">말로 하기 어려우시면<br/>글로 편하게 알려 주세요.</p><form onSubmit={sendRequest}><label className="g1-message-label" htmlFor="navia-message">나비아에게 이야기하기</label><div className="g1-message-field"><textarea id="navia-message" rows={3} autoFocus inputMode="text" value={query} onChange={e=>{setQuery(e.target.value);setReply('')}} placeholder="하고 싶은 말을 입력해 주세요"/><button type="submit" aria-label="보내기" disabled={!query.trim()}><Send size={23}/></button></div></form>{reply&&<p className="small-note" role="status">{reply}</p>}</div>:<ListeningRing
           listening={phase === 'listening'}
           label={label}
           transcript={transcript}
@@ -129,11 +135,12 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
       </div>
 
       <div className="screen-actions">
+        {!typing&&<Button variant="primary" onClick={()=>{clearTimers();stopSpeech();dispatch({type:'NAVIGATE',to:'N1'})}}>가볼 만한 곳 추천받기</Button>}
         <Button
           variant="secondary"
           onClick={() => {clearTimers();stopSpeech();startedRef.current=false;setPhase('idle');setTyping(v=>!v);}}
         >
-          <Keyboard size={22}/>{typing?'음성으로 말하기':'직접 입력하기'}
+          {typing?<Mic size={22}/>:<Keyboard size={22}/>} {typing?'음성으로 말하기':'글로 이야기하기'}
         </Button>
       </div>
     </div>
