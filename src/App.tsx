@@ -61,6 +61,7 @@ export function App() {
         return {...base,...saved,...memory,registered:base.registered,homeAddress:base.homeAddress,soundOn:base.soundOn,screen:'G3',toast:null,wingPinned:false,demoPlaceView:null,demoVisit:null};
       }
       if(base.registered&&!initialAppRequested)base.screen='H1';
+      if(!base.registered&&params.has('b'))base.screen='S1';
     }catch{/* storage unavailable */}
     return base;
   });

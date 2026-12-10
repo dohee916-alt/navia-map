@@ -8,7 +8,7 @@ import {
   segmentMeters,
   turnAtStep,
 } from '../app/route';
-import { speak, stopSpeech } from '../app/speech';
+import { speak, stopSpeech, afterSpeech } from '../app/speech';
 import { COPY } from '../copy';
 import { getGuideRoute } from '../demo';
 import { Button } from '../components/Button';
@@ -24,10 +24,10 @@ export interface G3Props {
 
 export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
   const dest = getGuideRoute(state.guideDestinationId,state.transitChoice);
-  const stepText = dest.steps[state.guideStep] ?? dest.steps[0];
+  const realRoute = state.currentPlace==='마두역'&&hasRealRoute(dest.id);
+  const stepText = realRoute||dest.id==='home' ? (dest.steps[state.guideStep] ?? dest.steps[0]) : (dest.durationLabel.includes('대중교통')||state.transitChoice==='subway') ? '시연 안내예요. '+(dest.steps[state.guideStep]??dest.steps[0]) : ['출발 위치를 확인해 주세요','목적지 방향을 확인해 주세요','목적지 주변을 확인해 주세요','목적지에 도착했어요'][state.guideStep];
   const visualStep = dest.visualSteps[state.guideStep] ?? dest.visualSteps[0];
   const remainingMin = dest.remainingMinutes[state.guideStep] ?? 1;
-  const realRoute = state.currentPlace==='마두역'&&hasRealRoute(dest.id);
   const orienting = !state.oriented;
   const [mapExpanded,setMapExpanded]=useState(false);
   const [wingVisible, setWingVisible] = useState(state.wingPinned);
@@ -59,6 +59,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       });
     }
     let raf = 0;
+    let cancelFinish: (()=>void)|undefined;
     const t0 = performance.now();
     const tick = (now: number) => {
       const u = Math.min(1, (now - t0) / ORIENT_MS);
@@ -68,13 +69,13 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
         raf = requestAnimationFrame(tick);
       } else {
         // 앞 안내가 끝까지 나온 뒤 '좋아요'를 말하고, 그 말도 끝나면 첫 안내로 넘어간다
-        if (state.soundOn) speak(COPY.g3.orientDoneSpeak, { queue: true });
-        dispatch({ type: 'SET_ORIENTED' });
+        cancelFinish=afterSpeech(0,()=>{if(state.soundOn)speak(COPY.g3.orientDoneSpeak);cancelFinish=afterSpeech(500,()=>dispatch({type:'SET_ORIENTED'}));});
       }
     };
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
+      cancelFinish?.();
       stopSpeech();
     };
     // 방향 맞추기는 안내를 시작할 때 한 번
@@ -149,11 +150,11 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       ) : (
         <>
           <p className="g3-progress">
-            {dest.id==='home'?'귀가 경로 시연':`남은 시간 ${remainingMin}분`}
+            {state.rerouteCount>0?'경로 복귀 시연':!realRoute?'길 안내 시연':`남은 시간 ${remainingMin}분`}
           </p>
 
           <div className="g3-direction" aria-hidden="true"><TurnIcon size={112} strokeWidth={2.5}/></div>
-          <p className="g3-step">{realRoute?(turn==='straight'?`약 ${walkMinutes}분 걸어가세요`:turn==='right'?'오른쪽으로 돌아가세요':'왼쪽으로 돌아가세요'):visualStep.action}</p><p className="g3-landmark">{realRoute&&state.guideStep===0?'정발산역 앞까지 큰길을 따라가세요':!realRoute&&/약 \d+m 이동/.test(visualStep.landmark)?`걸어서 약 ${walkMinutes}분`:visualStep.landmark}</p>{realRoute&&turn!=='straight'&&<p className="g3-turn">돌아선 뒤 걸어서 약 {walkMinutes}분</p>}
+          <p className="g3-step">{realRoute?(turn==='straight'?`약 ${walkMinutes}분 걸어가세요`:turn==='right'?'오른쪽으로 돌아가세요':'왼쪽으로 돌아가세요'):!realRoute&&dest.id!=='home'&&!dest.durationLabel.includes('대중교통')&&state.transitChoice!=='subway'?stepText:visualStep.action}</p><p className="g3-landmark">{realRoute&&state.guideStep===0?'정발산역 앞까지 큰길을 따라가세요':!realRoute?'실제 경로 미확보':visualStep.landmark}</p>{realRoute&&turn!=='straight'&&<p className="g3-turn">돌아선 뒤 걸어서 약 {walkMinutes}분</p>}
         </>
       )}
 
