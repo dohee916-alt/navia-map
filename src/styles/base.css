@@ -314,7 +314,7 @@ img {
 .rear-attach-target{top:25%;width:130px;height:210px;background:none;border:0;border-radius:0}
 .rear-attach-target img{width:100%;height:100%;object-fit:contain;opacity:.2;filter:brightness(1.18);pointer-events:none}
 .rear-loose-device{width:130px;right:-70px;bottom:30px;filter:drop-shadow(0 0 12px #f0c49f) drop-shadow(0 0 19px #f0c49f88);animation:navia-edge-glow 1.8s ease-in-out infinite}
-.rear-caption{bottom:-25px;font-family:MaruBuri,serif;color:var(--text)}
+.rear-caption{bottom:-25px;font-family:Arita Buri,serif;color:var(--text)}
 }
 .phone-viewport:has(.prelaunch-phone){background:#dce8e3}
 .prelaunch-phone{position:relative;justify-content:flex-start;gap:0;background:linear-gradient(155deg,#e7eee9,#b6cdc5);padding:18px 20px}
@@ -402,3 +402,6 @@ img {
 
 /* Authored Korean phrase breaks, centered without stretched word spacing. */
 .screen.as-screen .info-panel__value,.screen.as-screen .info-panel__note,.screen.as-screen .screen-body>.small-note,.screen.as-screen .a7-intro,.screen.as-screen .a7-pickup p{white-space:pre-line;text-align:center!important;word-break:keep-all;overflow-wrap:break-word;text-wrap:balance;text-justify:auto}
+
+/* New screen controls follow the same phone layout contract. */
+.screen.memory-screen{height:100%;min-height:0;max-height:100%;overflow:hidden!important}.screen.memory-screen>.screen-body{flex:1 1 0!important;min-height:0}.screen.memory-screen>.screen-actions>.nabia-btn{height:64px;min-height:64px}.screen.memory-screen> .small-note{text-align:center;margin:8px 0 0;font-size:14px}.screen.g2-screen .g2-origin-form input:focus-visible{outline:none}

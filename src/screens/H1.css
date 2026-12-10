@@ -1,6 +1,6 @@
 .h1-screen{padding-bottom:24px}
 .h1-screen .top-bar{padding:8px 0 4px}
-.h1-greeting{font-family:MaruBuri,Pretendard,serif;font-size:29px;font-weight:400;line-height:1.42;letter-spacing:-.04em;color:var(--text);margin:24px 0 32px;word-break:keep-all}
+.h1-greeting{font-family:Arita Buri,Pretendard,serif;font-size:29px;font-weight:400;line-height:1.42;letter-spacing:-.04em;color:var(--text);margin:24px 0 32px;word-break:keep-all}
 .h1-outings{display:flex;flex-direction:column;gap:12px}
 .h1-outing{display:flex;align-items:center;gap:14px;width:100%;border:0;border-radius:26px;min-height:112px;padding:18px 16px;text-align:left;transition:opacity .2s}
 .h1-outing:active{opacity:.82}
@@ -31,3 +31,6 @@
 
 /* Center the entire home-return control inside the new scroll wrapper. */
 .h1-scroll-content > .h1-home-link{width:100%;display:flex;justify-content:center;align-items:center;margin-left:0;margin-right:0;text-align:center;padding:0;gap:12px}
+
+.h1-greeting{font-family:var(--font-brand);font-weight:600;letter-spacing:-.025em}
+.memory-screen .memory-title{margin:16px 0 24px;line-height:1.4}.memory-screen .memory-review{padding:8px 12px 20px 0;margin-right:-12px;gap:14px;scrollbar-width:thin;scrollbar-color:#8aa39b transparent}.memory-review h2{font-weight:600;margin:12px 0 0;text-align:center;word-break:keep-all}.memory-review .memory-ratings button{font-size:16px;min-height:100px;justify-content:center}.memory-review .memory-tags{justify-content:center;gap:8px}.memory-review .memory-tags button{font-size:16px;line-height:1.4}.memory-review .small-note{text-align:center}.memory-review textarea{min-height:88px;line-height:1.45}.memory-review:not(:has(.memory-tags)){justify-content:center;padding-bottom:40px}
