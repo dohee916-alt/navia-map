@@ -13,9 +13,9 @@ export interface A7Props {
   onLongPressLogo: () => void;
 }
 
-export function A7({ dispatch, onLongPressLogo }: A7Props) {
+export function A7({ state, dispatch, onLongPressLogo }: A7Props) {
   const [confirmed,setConfirmed]=useState(false);
-  const [address,setAddress]=useState(DEMO_USER.address);
+  const [address,setAddress]=useState(state.homeAddress || DEMO_USER.address);
   return (
     <div className="screen a7-screen">
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />

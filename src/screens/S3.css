@@ -1,0 +1,16 @@
+.s3-screen{position:relative;padding-bottom:24px}
+.s3-screen .top-bar{padding:8px 0 4px}
+.s3-progress{margin:16px 0 8px;text-align:center;font-size:var(--fs-meta);line-height:var(--lh-meta);font-weight:600;color:var(--text-2)}
+.s3-screen .screen-title{text-align:center;margin:0;min-height:64px;display:grid;place-items:center;flex-shrink:0}
+.s3-body{flex:1;justify-content:center;gap:16px;padding:12px 0}
+.s3-screen .screen-desc,.s3-explanation{text-align:center;word-break:keep-all;font-size:var(--fs-body);line-height:var(--lh-body);color:var(--text-2);margin:0}
+.s3-location-symbol{align-self:center;display:grid;place-items:center;width:136px;height:136px;background:var(--mint);border-radius:50%;color:var(--text);margin:0 0 16px}
+.s3-screen .info-panel{padding:20px 18px}
+.s3-address-label{font-size:var(--fs-small);font-weight:600;color:var(--text)}
+.s3-address-input{width:100%;resize:none;min-height:100px;padding:16px;border:1px solid var(--line);border-radius:16px;background:white;color:var(--text);font:inherit;font-size:var(--fs-body);line-height:var(--lh-body)}
+.s3-screen .screen-actions{flex-shrink:0;margin-top:auto}
+.s3-permission-overlay{position:absolute;inset:0;z-index:30;background:#0006;display:grid;place-items:center;padding:20px}
+.s3-permission-dialog{background:#fff;border-radius:24px;width:100%;padding:24px 16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#202423;gap:12px;box-shadow:0 8px 32px #0002}
+.s3-permission-dialog strong{font-size:18px;line-height:25px;word-break:keep-all}
+.s3-permission-dialog p{font-size:14px;line-height:20px;margin:0 0 8px;color:#555;word-break:keep-all}
+.s3-permission-dialog button{border:0;border-top:1px solid #eee;background:transparent;width:100%;min-height:48px;color:#1f504a;font:inherit;font-size:16px;font-weight:600}

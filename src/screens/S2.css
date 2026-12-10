@@ -7,3 +7,5 @@
 .s2-screen .screen-actions{flex-shrink:0;margin-top:auto}
 
 .s2-role-explanation{white-space:pre-line}
+
+.s2-progress,.s2-screen .screen-title{text-align:center}

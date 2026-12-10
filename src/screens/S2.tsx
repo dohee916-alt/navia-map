@@ -1,8 +1,7 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
-import { afterSpeech, speak, stopSpeech } from '../app/speech';
+import { speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
-import { BUTTON_ROLES } from '../demo';
 import { Button } from '../components/Button';
 import { DeviceBack } from '../components/DeviceBack';
 import { TopBar } from '../components/TopBar';
@@ -15,42 +14,15 @@ export interface S2Props {
 }
 
 export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
-  const [readyForBottom, setReadyForBottom] = useState(state.setupBottomDone);
-
-  useEffect(() => {
-    if (!state.setupTopDone) {
-      setReadyForBottom(false);
-      return;
-    }
-    if (state.setupBottomDone) {
-      setReadyForBottom(true);
-      return;
-    }
-    // 위 버튼 역할 안내가 끝까지 나온 뒤 아래 버튼 차례로 넘어간다
-    return afterSpeech(1000, () => setReadyForBottom(true));
-  }, [state.setupTopDone, state.setupBottomDone]);
-
+  const bothDone = state.setupTopDone && state.setupBottomDone;
+  const title = bothDone ? COPY.s2.titleDone : state.setupTopDone ? COPY.s2.titleBottom : COPY.s2.titleTop;
+  const highlight: 'top' | 'bottom' | 'none' = bothDone ? 'none' : state.setupTopDone ? 'bottom' : 'top';
+  const description = bothDone ? '길 안내와 장소 탐색을\n시작할 수 있어요.' : state.setupTopDone ? '주변의 가볼 만한 곳을\n찾아주는 버튼이에요.' : '가고 싶은 곳까지\n안내해 주는 버튼이에요.';
   useEffect(() => {
     if (!state.soundOn) return;
-    if (state.setupBottomDone && state.setupTopDone) {
-      speak(COPY.s2.titleDone);
-    } else if (state.setupTopDone && !readyForBottom) {
-      speak(COPY.s2.topRole(BUTTON_ROLES.top));
-    } else if (state.setupTopDone && readyForBottom) {
-      speak(COPY.s2.titleBottom);
-    } else {
-      speak(COPY.s2.titleTop);
-    }
+    speak(title + '. ' + description.replace(/\n/g, ' '));
     return () => stopSpeech();
-  }, [readyForBottom, state.setupBottomDone, state.setupTopDone, state.soundOn]);
-
-  const bothDone = state.setupTopDone && state.setupBottomDone;
-
-  const title = bothDone ? COPY.s2.titleDone : state.setupTopDone && !readyForBottom ? '나비 버튼이 연결됐어요' : state.setupTopDone ? COPY.s2.titleBottom : COPY.s2.titleTop;
-
-  const highlight: 'top' | 'bottom' | 'none' = bothDone
-    ? 'none'
-    : state.setupTopDone ? 'bottom' : 'top';
+  }, [title, description, state.soundOn]);
 
   return (
     <div className="screen s2-screen">
@@ -77,7 +49,7 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
           onPressBottom={undefined}
         />
 
-        <div className="s2-role-explanation">{bothDone ? '길 안내와 장소 탐색을 시작할 수 있어요.' : state.setupTopDone && !readyForBottom ? COPY.s2.topRole(BUTTON_ROLES.top) : state.setupTopDone ? '주변의 가볼 만한 곳을\n찾아주는 버튼이에요.' : '가고 싶은 곳까지\n안내해 주는 버튼이에요.'}</div>
+        <div className="s2-role-explanation">{description}</div>
       </div>
 
       <div className="screen-actions">

@@ -40,6 +40,7 @@ const VALID_SCREENS = new Set<ScreenId>([
 
 export interface FlowState {
   screen: ScreenId;
+  homeAddress: string;
   history: ScreenId[];
   scenario: WarrantyScenario;
   checkMode: CheckMode;
@@ -73,6 +74,7 @@ export type FlowAction =
   | { type: 'BACK' }
   | { type: 'PRESS_PHYSICAL_BUTTON'; position: 'top' | 'bottom' }
   | { type: 'OPEN_APP_ICON' }
+  | { type: 'SET_HOME_ADDRESS'; address: string }
   | { type: 'START_SETUP' }
   | { type: 'COMPLETE_A2_TIMEOUT' }
   | { type: 'CANCEL_AS' }
@@ -124,6 +126,7 @@ export function createInitialState(search = ''): FlowState {
 
   return {
     screen: getInitialScreenFromSearch(search),
+    homeAddress: '',
     history: [],
     scenario: scenarioParam === 'warranty_out' ? 'warranty_out' : 'warranty_in',
     checkMode: checkParam === 'ng' ? 'ng' : 'ok',
@@ -159,6 +162,7 @@ function appendTodayVisit(visited: VisitedPlace[], destinationId: string): Visit
 
 export function flowReducer(state: FlowState, action: FlowAction): FlowState {
   switch (action.type) {
+    case 'SET_HOME_ADDRESS': return {...state,homeAddress:action.address};
     case 'JUMP_TO_SCREEN': {
       const previous: Partial<Record<ScreenId, ScreenId>> = {
         S2: 'S1', S3: 'S2', S4: 'S3', G1: 'H1', G2: 'G1',
@@ -210,7 +214,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     }
 
     case 'PRESS_PHYSICAL_BUTTON': {
-      if (state.screen === 'S1') return state;
+      if (state.screen === 'S1' || state.screen === 'S3') return state;
       if (state.screen === 'S2') {
         if (action.position === 'bottom' && !state.setupTopDone) return state;
         if (action.position === 'top') {

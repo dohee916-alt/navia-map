@@ -50,7 +50,7 @@ export function App() {
       case 'S2':
         return <S2 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'S3':
-        return <S3 dispatch={dispatch} onLongPressLogo={openSheet} />;
+        return <S3 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'S4':
         return <S4 dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'H1':
