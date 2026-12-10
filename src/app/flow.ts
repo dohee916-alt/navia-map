@@ -256,6 +256,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     }
 
     case 'START_SETUP': {
+      if (state.screen !== 'S1') return state;
       return {
         ...state,
         screen: 'S2',

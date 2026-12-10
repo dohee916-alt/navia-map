@@ -506,8 +506,7 @@ export function StageShell({
       await beat(2200);
       pressDevice('top');
       await waitFor(() => live.current.appOpen && live.current.screen === 'S1', 3000);
-      await beat(2200);
-      dispatch({ type: 'START_SETUP' });
+      await waitFor(() => live.current.screen === 'S2', 8000);
       await beat(1800);
       pressDevice('top');
       await beat(1600);

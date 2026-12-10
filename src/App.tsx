@@ -46,7 +46,7 @@ export function App() {
   const renderScreen = () => {
     switch (state.screen) {
       case 'S1':
-        return <S1 dispatch={dispatch} onLongPressLogo={openSheet} />;
+        return <S1 dispatch={dispatch} onLongPressLogo={openSheet} captureMode={captureMode} stageMode={stageMode} />;
       case 'S2':
         return <S2 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'S3':
