@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUp, CornerUpLeft, CornerUpRight, Volume2 } from 'lucide-react';
+import { ArrowUp, CornerUpLeft, CornerUpRight, Volume2, ArrowLeft, Maximize2 } from 'lucide-react';
 import type { FlowAction, FlowState } from '../app/flow';
 import {
   ORIENT_MS,
@@ -14,7 +14,6 @@ import { getDestinationById } from '../demo';
 import { Button } from '../components/Button';
 import { OpenMap } from '../components/OpenMap';
 import { TopBar } from '../components/TopBar';
-import { WingMoment } from '../components/WingMoment';
 import './G3.css';
 
 export interface G3Props {
@@ -43,7 +42,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       return;
     }
     setWingVisible(true);
-    const timer = window.setTimeout(() => setWingVisible(false), 2000);
+    const timer = window.setTimeout(() => setWingVisible(false), 5000);
     return () => window.clearTimeout(timer);
   }, [state.wingKey, state.wingPinned]);
 
@@ -158,24 +157,21 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           <p className="g3-step">{visualStep.action}</p>
           <p className="g3-landmark">{visualStep.landmark}</p>
           {realRoute ? <p className="g3-turn">{COPY.g3.segment(turn, segmentMeters(state.guideStep))}</p> : null}
-          {wingVisible && <div className="g3-wing-slot"><WingMoment visible={wingVisible} triggerKey={state.wingKey}/></div>}
         </>
       )}
 
       <div className="g3-controls">
         <Button variant="secondary" onClick={handleReplay}>
-          <Volume2 size={22} strokeWidth={2} aria-hidden="true" />
-          <span>{COPY.g3.replayBtn}</span>
+          {wingVisible&&!orienting?<span key={state.wingKey} className="g3-confirm-label" role="status"><img src={`${import.meta.env.BASE_URL}logos/nabia-wing.svg`} alt=""/><span>잘 가고 있어요</span></span>:<><Volume2 size={22} strokeWidth={2} aria-hidden="true" /><span>{COPY.g3.replayBtn}</span></>}
         </Button>
 
         {orienting ? null : realRoute ? (
           <div className="g3-map-section">
-            <p>{COPY.g3.mapLabel}</p>
+            <div className="g3-map-heading"><span>{COPY.g3.mapLabel}</span><Maximize2 size={16}/></div>
             <button type="button" className="g3-map-open" aria-label="지도 확대" onClick={()=>setMapExpanded(true)}><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute /></button>
           </div>
         ) : null}
 
-        {!orienting&&<button className="g3-next-demo" onClick={()=>dispatch({type:'NEXT_STEP'})}>{state.guideStep===dest.steps.length-1?'도착하기':'다음 안내'}</button>}
         <Button
           variant="text"
           onClick={() => {
@@ -186,7 +182,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           {COPY.g3.stopBtn}
         </Button>
       </div>
-      {mapExpanded&&<div className="g3-map-modal" role="dialog" aria-modal="true" aria-label="현재 위치와 남은 길"><div className="g3-map-modal-header"><strong>현재 위치와 남은 길</strong><button onClick={()=>setMapExpanded(false)}>닫기</button></div><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute interactive/></div>}
+      {mapExpanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="현재 위치와 남은 길"><header><button type="button" onClick={()=>setMapExpanded(false)}><ArrowLeft size={22}/> 뒤로</button><strong>현재 위치와 남은 길</strong></header><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute interactive/></div>}
     </div>
   );
 }

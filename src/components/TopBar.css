@@ -56,3 +56,5 @@
 }
 
 .top-bar__sound[aria-label="설정"]{width:56px;min-width:56px;padding:0;justify-content:center;gap:0;margin:0 -8px 0 0}
+
+.h1-screen .top-bar__logo-btn{margin-left:-3px;justify-content:center;padding:0;width:56px}.h1-screen .top-bar__settings,.h1-screen .top-bar__sound[aria-label="설정"]{margin-right:-14px}

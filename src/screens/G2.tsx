@@ -1,11 +1,11 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
 import { speak, stopSpeech } from '../app/speech';
 import { hasRealRoute } from '../app/route';
 import { COPY } from '../copy';
 import { DEMO_USER, getDestinationById } from '../demo';
 import { Button } from '../components/Button';
-import { InfoPanel } from '../components/InfoPanel';
+import { Maximize2, ArrowLeft } from 'lucide-react';
 import { OpenMap } from '../components/OpenMap';
 import { TopBar } from '../components/TopBar';
 import './G2.css';
@@ -17,6 +17,7 @@ export interface G2Props {
 }
 
 export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
+  const [expanded,setExpanded]=useState(false);
   const dest = getDestinationById(state.guideDestinationId);
 
   useEffect(() => {
@@ -54,16 +55,11 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
       <h1 className="screen-title">{COPY.g2.title(dest.destinationWithParticle)}</h1>
 
       <div className="screen-body">
-        <InfoPanel
-          label={dest.name}
-          value={`${dest.durationLabel} · ${dest.distanceLabel}`}
-          note={COPY.g2.startNote(DEMO_USER.homeShort)}
-        />
+        <div className="g2-trip"><strong>{dest.durationLabel} · {dest.distanceLabel}</strong><span>{COPY.g2.startNote(DEMO_USER.homeShort)}</span></div>
         <div className="g2-overview">
-          <h2>{COPY.g2.overviewTitle}</h2>
-          <p>도보로 이동하는 경로예요.</p>
+          <div className="g2-map-heading"><span>이동 경로</span>{hasRealRoute(dest.id)&&<button type="button" onClick={()=>setExpanded(true)} aria-label="지도 확대"><Maximize2 size={18}/> 크게 보기</button>}</div>
           {hasRealRoute(dest.id) ? (
-            <OpenMap stepIndex={0} destinationName={dest.name} useRealRoute />
+            <div className="g2-map-preview" onClick={()=>setExpanded(true)}><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute /></div>
           ) : null}
         </div>
       </div>
@@ -76,6 +72,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
           {COPY.g2.otherBtn}
         </Button>
       </div>
+      {expanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="이동 경로"><header><button type="button" onClick={()=>setExpanded(false)}><ArrowLeft size={22}/> 뒤로</button><strong>이동 경로</strong></header><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute interactive/></div>}
     </div>
   );
 }
