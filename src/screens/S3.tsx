@@ -30,7 +30,7 @@ export function S3({state, dispatch, onLongPressLogo}: S3Props) {
     if(phase==='confirm'){setPhase('intro');return;}
     dispatch({type:'BACK'});
   };
-  return <div className="screen s3-screen">
+  return <div className={`screen s3-screen s3-${phase}`}>
     <TopBar onBack={back} onLongPressLogo={onLongPressLogo}/>
     <p className="s3-progress">집 주소 등록</p>
     <h1 className="screen-title">{phase==='intro'?'위치 정보를 사용해도 될까요?':phase==='confirm'?'지금 계신 곳이 집인가요?':'집 주소를 알려 주세요'}</h1>

@@ -47,7 +47,7 @@ export function G5({ state, dispatch, onLongPressLogo }: G5Props) {
 
       <div className="screen-actions">
         <Button variant="primary" onClick={() => dispatch({ type: 'OPEN_APP_ICON' })}>
-          {COPY.g5.doneBtn}
+          오늘의 외출 마치기
         </Button>
       </div>
     </div>

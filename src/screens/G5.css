@@ -43,3 +43,4 @@
 .g5-screen{background:#00352f;color:white}.g5-symbol{width:100px;height:auto;margin:0 auto 24px}.g5-screen .screen-title,.g5-screen .g5-place,.g5-screen .g5-duration,.g5-screen .small-note,.g5-screen .top-bar__sound{color:#fff}.phone-viewport:has(.g5-screen){background:#00352f}
 
 .g5-center{justify-content:flex-start;padding:72px 0 0;gap:12px}.g5-symbol-motion{transform:translateX(19px);margin:0 0 12px}.g5-center .screen-title{margin:16px 0 0}.g5-screen .g5-place{font-size:18px;line-height:26px;font-weight:400;word-break:keep-all}.g5-screen .g5-duration{font-size:15px;line-height:22px;color:#c1d8d2;margin:0}.g5-save-slot{height:44px;margin-top:18px}.g5-save-note{font-size:14px;color:#dbece5;opacity:0;transform:translateY(4px);transition:opacity .7s,transform .7s;margin:0}.g5-save-note.is-visible{opacity:1;transform:translateY(0)}
+.g5-screen .g5-center{flex:1 1 auto;justify-content:center;padding:0 0 24px}.g5-screen .screen-actions{margin-top:auto;flex-shrink:0}

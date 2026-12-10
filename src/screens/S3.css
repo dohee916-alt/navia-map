@@ -21,3 +21,5 @@
 .s3-permission-dialog{gap:12px}
 .s3-permission-dialog button{display:flex;align-items:center;justify-content:center;height:48px;min-height:48px;padding:0 8px;line-height:22px;flex:none}
 .s3-permission-dialog button+button{margin-top:-12px}
+
+.s3-intro .s3-body,.s3-confirm .s3-body{justify-content:center;padding:0 0 24px;gap:20px}.s3-intro .s3-location-symbol{margin:0}.s3-intro .s3-explanation{word-break:normal;line-height:1.5}

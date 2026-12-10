@@ -45,3 +45,5 @@
 .n1-screen .n1-detail-facts{padding:2px 0 8px}
 .n1-screen .n1-detail-info{padding-top:14px}
 .n1-screen .n1-detail-info dl div{padding:10px 0}
+
+.g4-screen .n1-loading-body h1{font-family:var(--font-sans);font-size:20px;line-height:1.4;font-weight:650}.screen.n1-screen .n1-detail-body{padding-right:12px;margin-right:-12px;scrollbar-width:thin;scrollbar-color:#8aa39b transparent;mask-image:none}.screen.n1-screen .n1-detail-body > *{flex-shrink:0}.screen.n1-screen .n1-detail-body .n1-detail-hero{border-radius:24px}

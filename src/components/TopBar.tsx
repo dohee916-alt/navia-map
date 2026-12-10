@@ -4,6 +4,7 @@ import { COPY } from '../copy';
 import './TopBar.css';
 
 export interface TopBarProps {
+  title?: string;
   onBack?: () => void;
   onSettings?: () => void;
   showLogo?: boolean;
@@ -14,6 +15,7 @@ export interface TopBarProps {
 }
 
 export function TopBar({
+  title,
   onBack,
   onSettings,
   showLogo = false,
@@ -76,6 +78,7 @@ export function TopBar({
         )}
       </div>
 
+      {title&&<h1 className="top-bar__title">{title}</h1>}
       <div className="top-bar__right">
         {onSettings && <button type="button" className="top-bar__sound" onClick={onSettings} aria-label="설정"><Settings size={24} strokeWidth={1.7}/></button>}
         {onToggleSound !== undefined && soundOn !== undefined ? (
