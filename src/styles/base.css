@@ -349,3 +349,12 @@ img {
 
 /* Galaxy S-series Infinity-O front camera; retain the existing logical viewport. */
 @media(min-width:768px){.app-shell:not(.capture-mode) .phone-frame::before{width:12px;height:12px;top:17px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#27343b 0%,#10151a 38%,#08090a 70%);box-shadow:0 0 0 1px #101010;z-index:12}.app-shell:not(.capture-mode) .phone-frame{border-radius:35px}.app-shell:not(.capture-mode) .phone-viewport{border-radius:27px}}
+
+/* Galaxy status indicators sit alongside the centered punch-hole, not below it. */
+@media(min-width:768px){
+.app-shell:not(.capture-mode) .phone-viewport:has(.prelaunch-phone){padding-top:0}
+.prelaunch-phone{padding-top:0}
+.prelaunch-status{position:absolute;top:8px;left:24px;right:24px;width:auto;height:24px;align-items:center;line-height:18px}
+.prelaunch-home-icons{margin-top:116px}
+.prelaunch-opening{inset:0}
+}
