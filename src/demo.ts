@@ -24,6 +24,7 @@ export interface NearbyPlace {
   name: string;
   walkLabel: string;
   reason: string;
+  mode?: '도보' | '대중교통';
   destination: GuideDestination;
 }
 
@@ -138,6 +139,9 @@ export const DEMO_NEARBY_PLACES: NearbyPlace[] = [
   },
 ];
 
+const mockPlaces: [string,string,'도보'|'대중교통',number,string][] = [
+['local-cafe','동네 카페','도보',5,'차 한 잔 마시며 쉬어갈 수 있어요'],['local-park','동네 작은 공원','도보',7,'가볍게 산책하기 좋아요'],['local-library','동네 도서관','도보',10,'조용히 책을 읽을 수 있어요'],['lake','일산호수공원','도보',28,'호숫가를 따라 산책해 보세요'],['culture','문화 전시 공간','도보',22,'전시를 둘러볼 수 있어요'],['transit-market','동네 전통시장','대중교통',7,'시장 구경을 즐겨 보세요'],['transit-garden','작은 정원','대중교통',9,'꽃을 보며 쉬어갈 수 있어요'],['transit-museum','문화센터','대중교통',10,'문화 프로그램을 둘러보세요'],['transit-lake','호수공원','대중교통',16,'호숫가에서 여유를 즐겨 보세요'],['transit-mall','쇼핑 거리','대중교통',19,'구경하고 쉬어갈 곳이 있어요'],['transit-art','전시관','대중교통',20,'작품을 감상해 보세요'],['transit-park','수변 산책공원','대중교통',26,'넓은 산책길이 있어요'],['transit-book','복합문화공간','대중교통',29,'책과 전시를 함께 즐겨 보세요']];
+for(const [id,name,mode,totalMinutes,reason] of mockPlaces){const durationLabel=mode+' '+totalMinutes+'분';DEMO_NEARBY_PLACES.push({id,name,mode,walkLabel:durationLabel,reason,destination:{id,name,destinationWithParticle:name+'(으)로',durationLabel,distanceLabel:'예시 경로',totalMinutes,steps:['시연용 출발 단계','시연용 이동 단계','시연용 도착 준비','시연용 도착 단계'],visualSteps:[{action:'출발 준비',landmark:'시연용 이동 경로'},{action:'이동 중',landmark:'시연용 이동 경로'},{action:'도착 준비',landmark:'시연용 이동 경로'},{action:'목적지 도착',landmark:name}],remainingMinutes:[totalMinutes,Math.ceil(totalMinutes/2),3,1]}})}
 export const DEMO_SUPPORT = {
   phone: '1600-0000',
   bankAccount: '예시은행 000-000000-00',

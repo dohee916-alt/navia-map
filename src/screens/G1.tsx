@@ -104,7 +104,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
     e?.preventDefault();
     if (!query.trim()) return;
     const dest=[DEFAULT_DESTINATION,...DEMO_NEARBY_PLACES.map(p=>p.destination)].find(p=>query.includes(p.name)||(p.id==='aramnuri'&&query.includes('아람누리')));
-    if (!dest) {setReply('어느 곳으로 가고 싶으신가요? 장소 이름을 함께 알려 주세요.');return;}
+    if (!dest) {setReply('일치하는 장소를 찾지 못했어요. 아람누리, 정발산 둘레길, 아람미술관을 입력해 보세요.');return;}
     dispatch({type:'SELECT_DESTINATION',destinationId:dest.id});
     dispatch({type:'NAVIGATE',to:'G2'});
   };
@@ -124,11 +124,11 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
         }}
       />
 
-      <p className="guide-eyebrow">길 안내</p>
+      <p className="guide-eyebrow">{typing?"목적지 검색":"길 안내"}</p>
       <h1 className="screen-title">{COPY.g1.title}</h1>
 
       <div className="g1-center">
-        {typing?<div className="g1-text-entry"><p className="g1-assistant-prompt">말로 하기 어려우시면<br/>글로 편하게 알려 주세요.</p><form onSubmit={sendRequest}><label className="g1-message-label" htmlFor="navia-message">나비아에게 이야기하기</label><div className="g1-message-field"><textarea id="navia-message" rows={3} autoFocus inputMode="text" onFocus={()=>setKeyboard(true)} value={query} onChange={e=>{setQuery(e.target.value);setReply('')}} placeholder="하고 싶은 말을 입력해 주세요"/><button type="submit" aria-label="보내기" disabled={!query.trim()}><Send size={23}/></button></div></form>{reply&&<p className="small-note" role="status">{reply}</p>}</div>:<ListeningRing
+        {typing?<div className="g1-text-entry"><form onSubmit={sendRequest}><div className="g1-message-field"><textarea id="navia-message" aria-label="목적지" rows={1} autoFocus inputMode="text" onFocus={()=>setKeyboard(true)} value={query} onChange={e=>{setQuery(e.target.value);setReply('')}} placeholder="장소 이름을 입력해 주세요"/></div><button className="navia-send" type="submit" aria-label="보내기" disabled={!query.trim()}><Send size={23}/></button></form>{reply&&<p className="small-note" role="status">{reply}</p>}</div>:<ListeningRing
           listening={phase === 'listening'}
           label={label}
           transcript={transcript}
@@ -142,7 +142,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
           variant="secondary"
           onClick={() => {clearTimers();stopSpeech();startedRef.current=false;setPhase('idle');setKeyboard(true);setTyping(v=>!v);}}
         >
-          {typing?<Mic size={22}/>:<Keyboard size={22}/>} {typing?'음성으로 말하기':'글로 이야기하기'}
+          {typing?<Mic size={22}/>:<Keyboard size={22}/>} {typing?'음성으로 말하기':'목적지 직접 입력하기'}
         </Button>
       </div>
       {typing&&keyboard&&<Cheonjiin value={query} onChange={v=>{setQuery(v);setReply('')}} onClose={()=>setKeyboard(false)} onSubmit={()=>sendRequest()}/>}

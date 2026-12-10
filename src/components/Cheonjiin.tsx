@@ -1,4 +1,4 @@
-import {useState,useRef} from 'react';
+import {useState,useRef,useEffect} from 'react';
 import {Delete, ChevronDown, ArrowRight, Space, Mic, Settings, Smile} from 'lucide-react';
 import './Cheonjiin.css';
 const L=Array.from('ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ');
@@ -11,6 +11,7 @@ const empty=(done=''):S=>({done,l:'',v:'',t:''});
 function render(s:S){const v=vowels[s.v];return s.done+(s.l&&v&&L.includes(s.l)&&T.includes(s.t)?String.fromCharCode(44032+(L.indexOf(s.l)*21+V.indexOf(v))*28+T.indexOf(s.t)):s.l+(v||s.v)+s.t)}
 export function Cheonjiin({value,onChange,onClose,onSubmit}:{value:string;onChange:(v:string)=>void;onClose:()=>void;onSubmit?:()=>void}){
  const [s,setS]=useState<S>(()=>empty(value));const [numeric,setNumeric]=useState(false);const last=useRef({key:'',time:0});
+ useEffect(()=>{if(render(s)!==value){setS(empty(value));last.current={key:'',time:0}}},[value,s]);
  const update=(n:S)=>{setS(n);onChange(render(n))};
  const key=(k:string)=>{
  let n={...s};if(render(n)!==value)n=empty(value);
@@ -31,8 +32,8 @@ export function Cheonjiin({value,onChange,onClose,onSubmit}:{value:string;onChan
  };
  const keys=numeric?['1','2','3','4','5','6','7','8','9','0']:['ㅣ','ㆍ','ㅡ',...groups];
  const charKey=(k:string)=><button type="button" key={k} onClick={()=>key(k)}>{k==='ㆍ'?'·':Array.from(k).slice(0,2).join(' ')}</button>;
- const commit=()=>{update(empty(render(s)));last.current={key:'',time:0}};
- return <div className="cheonjiin" aria-label="시연용 삼성 천지인 키보드">
+ const commit=()=>{update(empty(value));last.current={key:'',time:0}};
+ return <div className="cheonjiin" onMouseDown={e=>{if(e.target instanceof Element && e.target.closest("button"))e.preventDefault()}} aria-label="시연용 삼성 천지인 키보드">
  <div className="cheonjiin-toolbar" aria-hidden="true"><Smile size={19}/><span>GIF</span><Settings size={19}/><Mic size={19}/></div>
  <div className="cheonjiin-keys">
  {keys.slice(0,3).map(charKey)}<button type="button" className="cheonjiin-util" aria-label="지우기" onClick={()=>key('delete')}><Delete size={23}/></button>
