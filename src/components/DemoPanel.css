@@ -45,3 +45,5 @@
  .demo-panel--sidebar .demo-panel__header{flex-shrink:0;}
  .demo-panel--sidebar .demo-panel__flow{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior:contain;}
 }
+
+.demo-panel__brand{display:block;width:98px;height:auto;object-fit:contain;margin:0 0 18px}.demo-panel__intro{max-width:240px;word-break:keep-all}.demo-panel__header>div{min-width:0}@media(min-width:768px){.demo-panel--sidebar .demo-panel__header{padding-left:8px}.demo-panel--sidebar .demo-panel__flow{padding-left:8px}.demo-panel--sidebar .demo-panel__section h3{margin-left:30px}.demo-panel--sidebar .demo-panel__tools{padding-left:8px}.demo-panel--sidebar .demo-panel__brand{width:94px;margin-bottom:16px}}

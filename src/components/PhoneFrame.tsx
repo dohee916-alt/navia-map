@@ -75,7 +75,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
         </div>
         {!attached?<button className="rear-loose-device" draggable onDragStart={e=>e.dataTransfer.setData('text/plain','navia')} onClick={()=>setAttached(true)} aria-label="나비아 기기 부착"><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt="나비아 기기"/></button>:null}
         {opened&&<button type="button" onClick={()=>{setSleeping(v=>!v);if(sleeping)dispatch({type:"OPEN_APP_ICON"})}} style={{background:"transparent",border:"1px solid #b8c8c2",borderRadius:20,padding:"8px 16px",color:"#1f504a",cursor:"pointer"}}>{sleeping?"화면 켜기":"화면 끄기"}</button>}
-        <p className="rear-caption">{!attached?'나비아를 휴대폰 뒤에 붙여 보세요':!opened?'나비 버튼을 눌러 앱 열기':'휴대폰 뒷면 · 실제 버튼 조작'}</p>
+        <p className="rear-caption">{!attached?'기기를 휴대폰 뒷면에 부착해 보세요':!opened?'나비 버튼을 눌러 앱을 열어 보세요':'나비 버튼 · 길 안내 / 돋보기 버튼 · 장소 탐색'}</p>
       </div>}
     </div>
     {!captureMode&&sheetOpen&&<DemoPanel state={state} dispatch={panelDispatch} variant="sheet" onClose={onCloseSheet}/>}

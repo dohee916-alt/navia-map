@@ -392,3 +392,5 @@ img {
 .screen.as-9 .a9-center .screen-title{margin:0;text-align:center}
 .screen.as-9 .a9-center .small-note{word-break:normal;text-align:center}
 .screen.h2-screen{overflow-y:auto;scrollbar-width:thin}
+
+.rear-caption{font-family:var(--font-sans);font-size:15px;font-weight:500;line-height:1.5;bottom:-25px;color:var(--text);white-space:normal;overflow-wrap:break-word}.rear-stage{font-family:var(--font-sans)}
