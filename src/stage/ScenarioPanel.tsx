@@ -9,7 +9,7 @@ import {
 } from '../app/speech';
 import { COPY } from '../copy';
 
-export type ScenarioKind = 'setup' | 'guide' | 'walking' | 'as' | 'all';
+export type ScenarioKind = 'setup' | 'guide' | 'walking' | 'as' | 'memory' | 'all';
 
 export interface ScenarioDef {
   kind: ScenarioKind;
@@ -39,6 +39,7 @@ export const SCENARIOS: ScenarioDef[] = [
     secs: 50,
   },
   { kind: 'as', title: '고장 났을 때', desc: '점검 → 무료 교체 → 방문 수거', secs: 30 },
+  {kind:'memory',title:'장소 기록과 다시 떠나기',desc:'추천 → 저장 → 방문 → 평가 → 맞춤 추천',secs:50},
 ];
 
 export interface ScenarioPanelProps {

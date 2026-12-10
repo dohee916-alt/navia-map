@@ -62,6 +62,9 @@ export interface FlowState {
   confirmKey: number;
   visitedPlaces: VisitedPlace[];
   savedPlaceIds: string[];
+  demoPlaceView: 'saved'|'visited'|'review'|'results'|null;
+  demoPlaceKey: number;
+  demoVisit: VisitedPlace|null;
   feedback: VisitFeedback[];
   soundOn: boolean;
   soundBlocked: boolean;
@@ -79,6 +82,8 @@ export type FlowAction =
   | { type: 'NAVIGATE'; to: ScreenId; pushHistory?: boolean }
   | { type: 'JUMP_TO_SCREEN'; to: ScreenId }
   | { type: 'BACK' }
+  | { type: 'DEMO_PLACE_VIEW'; view:'saved'|'visited'|'review'|'results' }
+  | { type: 'CLOSE_DEMO_PLACE_VIEW' }
   | { type: 'TOGGLE_SAVED_PLACE'; id:string }
   | { type: 'SAVE_VISIT_FEEDBACK'; feedback:VisitFeedback }
   | { type: 'PRESS_PHYSICAL_BUTTON'; position: 'top' | 'bottom' }
@@ -157,6 +162,9 @@ export function createInitialState(search = ''): FlowState {
     confirmKey: 0,
     visitedPlaces: [],
     savedPlaceIds: [],
+    demoPlaceView:null,
+    demoPlaceKey:0,
+    demoVisit:null,
     feedback: [],
     soundOn: true,
     soundBlocked: false,
@@ -179,8 +187,10 @@ function appendTodayVisit(visited: VisitedPlace[], destinationId: string): Visit
 
 export function flowReducer(state: FlowState, action: FlowAction): FlowState {
   switch (action.type) {
+    case 'DEMO_PLACE_VIEW': {const d=getDestinationById('aramnuri');const sample={id:'preview-visit',destinationId:d.id,name:d.name,date:'시연 예시'};return {...state,screen:action.view==='results'?'N1':'H1',history:[],guideActive:false,demoPlaceView:action.view,demoPlaceKey:(state.demoPlaceKey||0)+1,demoVisit:action.view==='review'?(state.visitedPlaces.find(v=>v.id&&v.destinationId&&!state.feedback.some(f=>f.visitId===v.id))||sample):null};}
+    case 'CLOSE_DEMO_PLACE_VIEW':return {...state,demoPlaceView:null,demoVisit:null};
     case 'TOGGLE_SAVED_PLACE': return {...state,savedPlaceIds:state.savedPlaceIds.includes(action.id)?state.savedPlaceIds.filter(id=>id!==action.id):[...state.savedPlaceIds,action.id]};
-    case 'SAVE_VISIT_FEEDBACK': return {...state,feedback:[...state.feedback.filter(v=>v.visitId!==action.feedback.visitId),action.feedback]};
+    case 'SAVE_VISIT_FEEDBACK': return action.feedback.visitId==='preview-visit'?state:{...state,feedback:[...state.feedback.filter(v=>v.visitId!==action.feedback.visitId),action.feedback]};
     case 'SET_PREVIEW_ORIGIN': return {...state,previewOrigin:action.origin};
     case 'END_GUIDE': return {...state,guideActive:false,screen:'H1',history:[],previewOrigin:''};
     case 'GO_HOME': return state.homeAddress ? {...state,guideActive:false,guideDestinationId:'home',guideStep:0,previewOrigin:'',screen:'G2',history:['H1']} : {...state,screen:'S3',history:['H1']};
@@ -197,6 +207,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: action.to,
+        demoPlaceView:null,demoVisit:null,
         history: parent ? [parent] : [],
         scenario: paid ? 'warranty_out' : state.scenario,
         checkResult: ['A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'].includes(action.to)
@@ -221,6 +232,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: action.to,
+        demoPlaceView:null,demoVisit:null,
         history: nextHistory,
       };
     }
@@ -274,6 +286,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: target,
+        demoPlaceView:null,demoVisit:null,
         history: state.screen === target ? state.history : [...state.history, state.screen],
         guideStep: target === 'G1' ? 0 : state.guideStep,
       };
@@ -284,6 +297,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: 'H1',
+        demoPlaceView:null,demoVisit:null,
         history: [],
       };
     }

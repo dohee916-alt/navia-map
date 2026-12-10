@@ -18,8 +18,10 @@ export function H1({ state, dispatch, onLongPressLogo }: H1Props) {
   const scrollRef=useRef<HTMLDivElement>(null);
   const [fade,setFade]=useState({top:false,bottom:false});
   useEffect(()=>{const el=scrollRef.current;if(!el)return;const update=()=>setFade({top:el.scrollTop>2,bottom:el.scrollTop+el.clientHeight<el.scrollHeight-2});update();el.addEventListener('scroll',update,{passive:true});const ro=new ResizeObserver(update);ro.observe(el);if(el.firstElementChild)ro.observe(el.firstElementChild);return()=>{el.removeEventListener('scroll',update);ro.disconnect()}},[tab,review,state.savedPlaceIds.length,state.visitedPlaces.length]);
+  useEffect(()=>{if(state.demoPlaceView==='review')setReview(state.demoVisit);else if(state.demoPlaceView==='saved'||state.demoPlaceView==='visited'){setReview(null);setTab(state.demoPlaceView);requestAnimationFrame(()=>document.getElementById('h1-trips-title')?.scrollIntoView({block:'start',behavior:'smooth'}))}else setReview(null)},[state.demoPlaceKey,state.demoPlaceView,state.demoVisit]);
+  const closeReview=()=>{setReview(null);dispatch({type:'CLOSE_DEMO_PLACE_VIEW'})};
   const pending=state.visitedPlaces.find(v=>v.id&&v.destinationId&&!state.feedback.some(x=>x.visitId===v.id));
-  if(review)return <div className="screen memory-screen"><TopBar onBack={()=>setReview(null)} onLongPressLogo={onLongPressLogo}/><VisitFeedback visit={review} onClose={()=>setReview(null)} onSave={feedback=>{dispatch({type:'SAVE_VISIT_FEEDBACK',feedback});setReview(null);dispatch({type:'SHOW_TOAST',message:'소중한 경험을 기록했어요'})}}/></div>;
+  if(review)return <div className="screen memory-screen"><TopBar onBack={closeReview} onLongPressLogo={onLongPressLogo}/><VisitFeedback visit={review} onClose={closeReview} onSave={feedback=>{dispatch({type:'SAVE_VISIT_FEEDBACK',feedback});closeReview();dispatch({type:'SHOW_TOAST',message:feedback.visitId==='preview-visit'?'시연 평가를 완료했어요':'소중한 경험을 기록했어요'})}}/></div>;
   return (
     <div className="screen h1-screen">
       <TopBar showLogo onLongPressLogo={onLongPressLogo} onSettings={()=>dispatch({type:'NAVIGATE',to:'H2'})}/>

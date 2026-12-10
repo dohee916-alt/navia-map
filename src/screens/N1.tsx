@@ -21,6 +21,7 @@ export function N1({state,dispatch,onLongPressLogo}:N1Props){
  useEffect(()=>{sessionStorage.removeItem('navia-return-results');sessionStorage.removeItem('navia-open-saved')},[]);
  const pool=DEMO_NEARBY_PLACES.filter(p=>(p.mode||'도보')===mode&&p.destination.totalMinutes<=minutes).sort((a,b)=>Number((b.name+b.reason).includes(interest))-Number((a.name+a.reason).includes(interest))||preferenceScore(b,DEMO_NEARBY_PLACES,state.savedPlaceIds,state.feedback)-preferenceScore(a,DEMO_NEARBY_PLACES,state.savedPlaceIds,state.feedback)||a.destination.totalMinutes-b.destination.totalMinutes);
  const places=pool.length?Array.from({length:Math.min(3,pool.length)},(_,i)=>pool[(round*3+i)%pool.length]):[];
+ useEffect(()=>{if(state.demoPlaceView==='results'){setDetail(null);setMode('도보');setMinutes(30);setRound(0);setInterest('');setPhase('results');setKeyboard(false)}},[state.demoPlaceKey,state.demoPlaceView]);
  const find=()=>{setKeyboard(false);setPhase('loading')};
  useEffect(()=>{if(phase!=='loading')return;const t=window.setTimeout(()=>setPhase('results'),1800);return()=>window.clearTimeout(t)},[phase,round]);
  useEffect(()=>{if(phase==='chat')endRef.current?.scrollIntoView({block:'nearest',behavior:'smooth'})},[messages,phase,keyboard]);

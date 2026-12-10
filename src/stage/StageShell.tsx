@@ -611,6 +611,20 @@ export function StageShell({
       await beat(3000);
     };
 
+    const memoryPart=async()=>{
+      await say('마음에 드는 장소를 저장해 두고, 다음 외출에서 다시 찾아요.');
+      dispatch({type:'DEMO_PLACE_VIEW',view:'results'});await beat(3000);
+      dispatch({type:'TOGGLE_SAVED_PLACE',id:'jeongbalsan'});await beat(2200);
+      dispatch({type:'DEMO_PLACE_VIEW',view:'saved'});await beat(3000);
+      dispatch({type:'SELECT_DESTINATION',destinationId:'jeongbalsan'});dispatch({type:'NAVIGATE',to:'G2'});await beat(2500);
+      dispatch({type:'START_GUIDE'});dispatch({type:'SET_ORIENTED'});await beat(2200);
+      for(let i=0;i<4;i++){dispatch({type:'NEXT_STEP'});await beat(900)}
+      await beat(2000);dispatch({type:'OPEN_APP_ICON'});await say('방문을 마친 뒤, 다음 이용에서 지난 경험을 기록해요.');await beat(2600);
+      dispatch({type:'DEMO_PLACE_VIEW',view:'review'});await beat(2500);
+      const visit=live.current.flow.visitedPlaces.find(v=>v.destinationId==='jeongbalsan');
+      if(visit?.id){dispatch({type:'SAVE_VISIT_FEEDBACK',feedback:{visitId:visit.id,destinationId:'jeongbalsan',rating:'good',tags:['걷기 편했어요','쉬기 좋았어요'],question:'산책 중 앉아 쉴 곳이 있었나요?',answer:'yes',note:'',recordedAt:Date.now()}})}
+      dispatch({type:'CLOSE_DEMO_PLACE_VIEW'});await beat(2000);await say('방문 만족도를 반영해 다음 장소 추천 순서가 달라져요.');dispatch({type:'DEMO_PLACE_VIEW',view:'results'});await beat(5000);
+    };
     try {
       if (kind === 'setup' || kind === 'all') {
         resetAll();
@@ -638,6 +652,8 @@ export function StageShell({
         await wait(1200);
         await asPart();
       }
+      if(kind==='memory'){prepare({registered:true,attached:true,appOpen:true,screen:'app'});await wait(900);}
+      if(kind==='memory'||kind==='all')await memoryPart();
       if (kind === 'all') {
         detachDevice();
         await wait(3200);
@@ -687,6 +703,7 @@ export function StageShell({
       case '2':
       case '3':
       case '4':
+      case '5':
         e.preventDefault();
         void runScenario(SCENARIOS[Number(e.key) - 1].kind);
         break;

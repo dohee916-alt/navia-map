@@ -8,7 +8,8 @@ export interface DemoPanelProps {
   onClose?: () => void;
 }
 
-const FLOW: { title: string; screens: { id: ScreenId; name: string; detail: string }[] }[] = [
+type PanelId=ScreenId|'M1'|'M2'|'M3'|'M4';
+const FLOW: { title: string; screens: { id: PanelId; name: string; detail: string }[] }[] = [
   { title: '처음 사용', screens: [
     { id: 'S1', name: '시작', detail: '앱 실행과 브랜드 인트로' },
     { id: 'S2', name: '버튼 연결', detail: '나비·돋보기 버튼 등록' },
@@ -26,6 +27,12 @@ const FLOW: { title: string; screens: { id: ScreenId; name: string; detail: stri
   { title: '장소 탐색', screens: [
     { id: 'N1', name: '장소 추천', detail: '이동 조건 · AI 대화 · 장소 정보' },
   ] },
+  { title: '장소 기록과 반복 이용', screens: [
+    {id:'M1',name:'저장한 곳',detail:'관심 장소 목록과 다시 방문'},
+    {id:'M2',name:'다녀온 곳',detail:'방문 기록과 경험 평가'},
+    {id:'M3',name:'방문 경험 평가',detail:'만족도 · 방문 편의 · 의견'},
+    {id:'M4',name:'맞춤 장소 추천',detail:'저장 및 평가를 반영한 추천'},
+  ] },
   { title: '설정과 기기 교체', screens: [
     { id: 'H2', name: '설정', detail: '기기 정보 · 음성 안내 · 집 주소' },
     { id: 'A1', name: '교체 및 점검', detail: '고장·파손·분실 유형 선택' },
@@ -41,11 +48,13 @@ const FLOW: { title: string; screens: { id: ScreenId; name: string; detail: stri
 ];
 
 export function DemoPanel({ state, dispatch, variant, onClose }: DemoPanelProps) {
-  const jump = (id: ScreenId) => {
-    dispatch({ type: 'JUMP_TO_SCREEN', to: id });
+  const jump = (id: PanelId) => {
+    if(id==='M1'||id==='M2'||id==='M3'||id==='M4')dispatch({type:'DEMO_PLACE_VIEW',view:id==='M1'?'saved':id==='M2'?'visited':id==='M3'?'review':'results'});
+    else dispatch({ type: 'JUMP_TO_SCREEN', to: id });
     if (variant === 'sheet') onClose?.();
   };
 
+  const active=state.demoPlaceView==='saved'?'M1':state.demoPlaceView==='visited'?'M2':state.demoPlaceView==='review'?'M3':state.demoPlaceView==='results'?'M4':state.screen;
   return (
     <aside className={`demo-panel demo-panel--${variant}`} aria-label="나비아 화면 흐름">
       <div className="demo-panel__header">
@@ -68,8 +77,8 @@ export function DemoPanel({ state, dispatch, variant, onClose }: DemoPanelProps)
                 <li key={id}>
                   <button
                     type="button"
-                    className={`demo-panel__step${state.screen === id ? ' is-active' : ''}`}
-                    aria-current={state.screen === id ? 'step' : undefined}
+                    className={`demo-panel__step${active === id ? ' is-active' : ''}`}
+                    aria-current={active === id ? 'step' : undefined}
                     onClick={() => jump(id)}
                   >
                     <span className="demo-panel__dot" aria-hidden="true" />
