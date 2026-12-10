@@ -1,5 +1,5 @@
 .s3-screen{position:relative;padding-bottom:24px}
-.s3-screen .top-bar{padding:8px 0 4px}
+
 .s3-progress{margin:16px 0 8px;text-align:center;font-size:var(--fs-meta);line-height:var(--lh-meta);font-weight:600;color:var(--text-2)}
 .s3-screen .screen-title{text-align:center;margin:0;min-height:64px;display:grid;place-items:center;flex-shrink:0}
 .s3-body{flex:1;justify-content:center;gap:16px;padding:12px 0}
