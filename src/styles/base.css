@@ -324,3 +324,17 @@ img {
 .prelaunch-app-icon,.prelaunch-dock span{display:grid;place-items:center;width:54px;height:54px;border-radius:15px;background:#f9f7f2;color:#1f504a;font-size:26px}
 .prelaunch-dock{position:absolute;bottom:24px;left:16px;right:16px;display:flex;justify-content:space-around;background:#ffffff60;border-radius:24px;padding:12px}
 .prelaunch-install{margin:auto}
+
+/* Use the same device image and coordinate system before and after attachment. */
+@media(min-width:768px){
+.rear-mounted-device,.rear-attach-target{position:absolute;left:69%;top:25%;width:136px;height:auto;aspect-ratio:117/185;transform:translate(-50%,-50%);padding:0;border:0;background:none;isolation:isolate}
+.rear-mounted-device>img,.rear-attach-target>img{width:100%;height:100%;object-fit:contain;pointer-events:none}
+.rear-loose-device{width:136px}
+.rear-mounted-device .rear-hotspot{left:50%;width:94%;height:45%;background:none;border:0;outline:0;box-shadow:none;appearance:none;overflow:visible}
+.rear-mounted-device .rear-hotspot--top{top:30%;border-radius:50%}
+.rear-mounted-device .rear-hotspot--bottom{top:75%;height:36%;border-radius:30% 30% 48% 48%}
+.rear-mounted-device .rear-hotspot.is-highlighted::before{display:none}
+.rear-mounted-device .rear-hotspot.is-highlighted::after{content:'';position:absolute;inset:-6px;border-radius:inherit;background:none;box-shadow:0 0 16px 3px #f0c49f88;mask-image:radial-gradient(ellipse,transparent 60%,black 82%);animation:navia-soft-glow 1.8s ease-in-out infinite;pointer-events:none}
+.rear-mounted-device .rear-hotspot:active{background:transparent}
+}
+@keyframes navia-soft-glow{0%,100%{opacity:.45}50%{opacity:.9}}

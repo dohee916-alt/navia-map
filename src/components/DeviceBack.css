@@ -17,3 +17,5 @@
 @keyframes navia-edge-glow{0%,100%{opacity:.65}50%{opacity:1}}
 
 .device-product-button.is-highlighted::before{border:0;filter:none;box-shadow:none;background:radial-gradient(ellipse,transparent 40%,#f9c29c70 65%,transparent 78%);inset:-10px;animation:navia-edge-glow 1.7s ease-in-out infinite}.device-product-button:disabled{opacity:1;pointer-events:none}.device-product-button:disabled.is-highlighted::before{opacity:1}
+
+.device-product-button.is-highlighted::before{background:none;border:0;inset:-6px;box-shadow:0 0 16px 3px #f0c49f88;mask-image:radial-gradient(ellipse,transparent 60%,black 82%);animation:navia-soft-glow 1.8s ease-in-out infinite}

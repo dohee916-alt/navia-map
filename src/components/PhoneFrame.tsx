@@ -64,11 +64,11 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
       </div>
       {pair&&<div className="rear-stage">
         <div className="rear-case" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='navia')setAttached(true)}}>
-          <img className="rear-case-image" src={`${import.meta.env.BASE_URL}products/${attached?'navia-attached':'navia-case'}.png`} alt="민트색 다이어리 케이스 뒷면"/>
-          {!attached?<button className="rear-attach-target" aria-label="나비아 부착 위치" onClick={()=>setAttached(true)}><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt=""/></button>:<>
+          <img className="rear-case-image" src={`${import.meta.env.BASE_URL}products/navia-case.png`} alt="민트색 다이어리 케이스 뒷면"/>
+          {!attached?<button className="rear-attach-target" aria-label="나비아 부착 위치" onClick={()=>setAttached(true)}><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt=""/></button>: <div className="rear-mounted-device"><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt="부착된 나비아 기기"/>
             <button className={`rear-hotspot rear-hotspot--top${active==='top'||active==='both'?' is-highlighted':''}`} aria-label="나비 버튼 · 길 안내" onClick={()=>press('top')}/>
             <button className={`rear-hotspot rear-hotspot--bottom${active==='bottom'||active==='both'?' is-highlighted':''}`} aria-label="돋보기 버튼 · 장소 탐색" onClick={()=>press('bottom')}/>
-          </>}
+          </div>}
         </div>
         {!attached?<button className="rear-loose-device" draggable onDragStart={e=>e.dataTransfer.setData('text/plain','navia')} onClick={()=>setAttached(true)} aria-label="나비아 기기 부착"><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt="나비아 기기"/></button>:null}
         <p className="rear-caption">{!attached?'나비아를 휴대폰 뒤에 붙여 보세요':!opened?'나비 버튼을 눌러 앱 열기':'휴대폰 뒷면 · 실제 버튼 조작'}</p>
