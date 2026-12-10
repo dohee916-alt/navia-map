@@ -18,7 +18,6 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   const [wide,setWide]=useState(()=>window.innerWidth>=768);
   const [attached,setAttached]=useState(()=>captureMode||initialAppRequested||window.innerWidth<768);
   const [opened,setOpened]=useState(()=>captureMode||initialAppRequested||window.innerWidth<768);
-  const [sleeping,setSleeping]=useState(false);
   const [installing,setInstalling]=useState(false);
   const installTimer=useRef<number|null>(null);
   const pair=wide&&!captureMode;
@@ -36,7 +35,6 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   useEffect(()=>()=>{if(installTimer.current!==null)window.clearTimeout(installTimer.current)},[]);
   const press=(position:'top'|'bottom')=>{
     if(!attached)return;
-    if(sleeping){setSleeping(false);if(state.guideActive){dispatch({type:'OPEN_APP_ICON'});return;}}
     if(!opened){
       if(position!=='top'||installing)return;
       setInstalling(true);
@@ -58,7 +56,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
     <div className="preview-stage" ref={stageRef}>
       <div className="phone-frame">
         <main className="phone-viewport" key={state.screen}>
-          {sleeping?<button type="button" aria-label="화면 다시 켜기" onClick={()=>{setSleeping(false);dispatch({type:'OPEN_APP_ICON'})}} style={{position:'absolute',inset:0,background:'#101010',border:0,zIndex:60}}/>:pair&&!opened?<div className="prelaunch-phone">
+          {pair&&!opened?<div className="prelaunch-phone">
             <div className="prelaunch-status"><span>10:00</span><span className="prelaunch-system-icons"><Wifi size={13}/><Signal size={13}/><BatteryFull size={17}/></span></div>
             <div className="prelaunch-weather"><CloudSun size={38} strokeWidth={1.5}/><span>오늘의 날씨</span></div><div className="prelaunch-search"><Search size={20}/><span>검색</span></div><div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{(()=>{const Icon=[Phone,MessageCircle,Camera,Images,Clock,Settings,Globe,Contact][i];return <Icon size={26} strokeWidth={1.8}/>})()}</span><span>{name}</span></div>)}{installing&&<div className="prelaunch-app prelaunch-navia-app"><span className="prelaunch-app-icon prelaunch-navia-icon"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/></span><span>나비아</span></div>}</div><div className="prelaunch-dock"><span><Phone size={26}/></span><span><MessageCircle size={26}/></span><span><Globe size={26}/></span><span><Camera size={26}/></span></div>{installing&&<div className="prelaunch-opening" aria-hidden="true"/>}
           </div>:children}
@@ -74,7 +72,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
           </div>}
         </div>
         {!attached?<button className="rear-loose-device" draggable onDragStart={e=>e.dataTransfer.setData('text/plain','navia')} onClick={()=>setAttached(true)} aria-label="나비아 기기 부착"><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt="나비아 기기"/></button>:null}
-        {opened&&<button type="button" onClick={()=>{setSleeping(v=>!v);if(sleeping)dispatch({type:"OPEN_APP_ICON"})}} style={{background:"transparent",border:"1px solid #b8c8c2",borderRadius:20,padding:"8px 16px",color:"#1f504a",cursor:"pointer"}}>{sleeping?"화면 켜기":"화면 끄기"}</button>}
+        
         <p className="rear-caption">{!attached?'기기를 휴대폰 뒷면에 부착해 보세요':!opened?'나비 버튼을 눌러 앱을 열어 보세요':'나비 버튼 · 길 안내 / 돋보기 버튼 · 장소 탐색'}</p>
       </div>}
     </div>
