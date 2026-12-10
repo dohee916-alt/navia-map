@@ -73,3 +73,7 @@
 @keyframes s4-fly{0%{opacity:0;transform:translate(-105px,-75px) rotate(-25deg) scale(.6)}25%{opacity:1}55%{transform:translate(-28px,-34px) rotate(10deg) scale(.88)}100%{opacity:1;transform:none}}
 @keyframes s4-flap{0%,100%{transform:perspective(450px) rotateY(0deg)}50%{transform:perspective(450px) rotateY(36deg)}}
 @media(prefers-reduced-motion:reduce){.s4-wing-flight,.s4-wing{animation:none}}
+
+.s4-center .small-note{font-size:16px;line-height:25px;font-weight:400;color:#dbece5}
+.s4-center .small-note strong{font-size:inherit;line-height:inherit;font-weight:700;color:inherit}
+.s4-symbol-motion{transform:translateX(19px)}

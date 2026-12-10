@@ -38,7 +38,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
       if(position!=='top'||installing)return;
       setInstalling(true);
       dispatch({type:'RESET',initialScreen:'S1'});
-      installTimer.current=window.setTimeout(()=>{setInstalling(false);setOpened(true);installTimer.current=null},850);
+      installTimer.current=window.setTimeout(()=>{setInstalling(false);setOpened(true);installTimer.current=null},1050);
       return;
     }
     dispatch({type:'PRESS_PHYSICAL_BUTTON',position});
@@ -57,7 +57,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
         <main className="phone-viewport" key={state.screen}>
           {pair&&!opened?<div className="prelaunch-phone">
             <div className="prelaunch-status"><span>10:00</span><span>▮▮▮　▰</span></div>
-            {installing?<div className="prelaunch-install"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2.svg`} alt=""/><strong>나비아</strong><span>나비아를 여는 중…</span><div className="prelaunch-progress"/></div>:<><div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{['☎','●','◉','✿','◷','⚙','◎','♙'][i]}</span><span>{name}</span></div>)}</div><div className="prelaunch-dock"><span>☎</span><span>●</span><span>◎</span><span>◉</span></div></>}
+            <div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{['☎','●','◉','✿','◷','⚙','◎','♙'][i]}</span><span>{name}</span></div>)}{installing&&<div className="prelaunch-app prelaunch-navia-app"><span className="prelaunch-app-icon prelaunch-navia-icon"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/></span><span>나비아</span></div>}</div><div className="prelaunch-dock"><span>☎</span><span>●</span><span>◎</span><span>◉</span></div>{installing&&<div className="prelaunch-opening" aria-hidden="true"/>}
           </div>:children}
           <Toast message={state.toast} onDismiss={()=>dispatch({type:'CLEAR_TOAST'})}/>
         </main>

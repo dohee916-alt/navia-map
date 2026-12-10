@@ -20,7 +20,7 @@ export function S4({ dispatch, onLongPressLogo }: S4Props) {
         <h1 className="screen-title">{COPY.s4.title}</h1>
         <p className="small-note">이제 폰 뒤 버튼을 눌러 길 안내와<br/>장소 탐색을 시작할 수 있어요.</p>
         
-        <p className="small-note">고장 나면 {DEMO_DEVICE.warrantyEndIn}까지<br/>무료로 바꿔 드려요.</p>
+        <p className="small-note"><strong>{DEMO_DEVICE.warrantyEndIn}</strong>까지<br/>무상 교체 서비스를 제공해 드려요.</p>
         <p className="s4-serial">기기 번호 <span aria-hidden="true">|</span> {DEMO_DEVICE.serial}</p>
       </div>
 

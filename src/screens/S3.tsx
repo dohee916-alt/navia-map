@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import type { FlowAction, FlowState } from '../app/flow';
-import { DEMO_USER } from '../demo';
+const DEMO_CURRENT_ADDRESS = '경기도 고양시 일산동구 강석로 123';
 import { Button } from '../components/Button';
 import { InfoPanel } from '../components/InfoPanel';
 import { TopBar } from '../components/TopBar';
@@ -52,8 +52,8 @@ export function S3({state, dispatch, onLongPressLogo}: S3Props) {
       <MapPin size={28} strokeWidth={1.6}/>
       <strong>나비아에서 기기의 위치에<br/>접근하도록 허용하시겠습니까?</strong>
       <p>길 안내 및 주변 장소 탐색에 사용됩니다.</p>
-      <button onClick={()=>{setPermission(false);setDenied(false);setAddress(DEMO_USER.address);setPhase('confirm')}}>앱 사용 중에만 허용</button>
-      <button onClick={()=>{setPermission(false);setDenied(false);setAddress(DEMO_USER.address);setPhase('confirm')}}>이번만 허용</button>
+      <button onClick={()=>{setPermission(false);setDenied(false);setAddress(DEMO_CURRENT_ADDRESS);setPhase('confirm')}}>앱 사용 중에만 허용</button>
+      <button onClick={()=>{setPermission(false);setDenied(false);setAddress(DEMO_CURRENT_ADDRESS);setPhase('confirm')}}>이번만 허용</button>
       <button onClick={()=>{setPermission(false);setDenied(true);setAddress('');setPhase('edit')}}>허용 안 함</button>
     </div></div>}
   </div>;
