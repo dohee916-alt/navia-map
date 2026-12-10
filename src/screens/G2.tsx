@@ -57,10 +57,10 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
       <div className="screen-body">
         <div className="g2-trip"><strong>{dest.durationLabel} · {dest.distanceLabel}</strong><span>{COPY.g2.startNote(DEMO_USER.homeShort)}</span></div>
         <div className="g2-overview">
-          <div className="g2-map-heading"><span>이동 경로</span>{hasRealRoute(dest.id)&&<button type="button" onClick={()=>setExpanded(true)} aria-label="지도 확대"><Maximize2 size={18}/> 크게 보기</button>}</div>
-          {hasRealRoute(dest.id) ? (
-            <div className="g2-map-preview" onClick={()=>setExpanded(true)}><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute /></div>
-          ) : null}
+          <div className="g2-map-heading"><span>이동 경로</span>{<button type="button" onClick={()=>setExpanded(true)} aria-label="지도 확대"><Maximize2 size={18}/> 크게 보기</button>}</div>
+          {(
+            <div className="g2-map-preview" onClick={()=>setExpanded(true)}><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute={hasRealRoute(dest.id)} /></div>
+          )}
         </div>
       </div>
 
@@ -72,7 +72,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
           {COPY.g2.otherBtn}
         </Button>
       </div>
-      {expanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="이동 경로"><header><button type="button" aria-label="뒤로" onClick={()=>setExpanded(false)}><ArrowLeft size={24}/></button><strong>이동 경로</strong></header><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute interactive/></div>}
+      {expanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="이동 경로"><header><button type="button" aria-label="뒤로" onClick={()=>setExpanded(false)}><ArrowLeft size={24}/></button><strong>이동 경로</strong></header><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute={hasRealRoute(dest.id)} interactive/></div>}
     </div>
   );
 }

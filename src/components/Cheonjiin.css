@@ -20,3 +20,4 @@
 .n1-screen:has(.cheonjiin) .screen-body{flex:1 1 auto;min-height:0;overflow-y:auto}
 .n1-screen:has(.cheonjiin) .screen-actions{padding-top:8px;padding-bottom:12px}
 }
+@media(min-width:768px){.n1-chat .cheonjiin,.g1-screen.is-typing .cheonjiin{margin-top:0}.n1-chat .n1-conversation{flex:1 1 0!important}.n1-chat .navia-composer{flex-shrink:0}.n1-chat:has(.cheonjiin) .screen-title{margin-bottom:4px}}

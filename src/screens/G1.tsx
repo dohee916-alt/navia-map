@@ -3,8 +3,9 @@ import type { FlowAction, FlowState } from '../app/flow';
 import { afterSpeech, speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
 import { DEFAULT_DESTINATION, DEMO_SUPPORT, DEMO_NEARBY_PLACES } from '../demo';
+import { MessageComposer } from '../components/MessageComposer';
 import { Cheonjiin } from '../components/Cheonjiin';
-import { Keyboard, Mic, Send } from 'lucide-react';
+import { Keyboard, Mic } from 'lucide-react';
 import { Button } from '../components/Button';
 import { ListeningRing } from '../components/ListeningRing';
 import { TopBar } from '../components/TopBar';
@@ -76,7 +77,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
       });
     }
     if (!captureMode) {
-      startTimerRef.current = afterSpeech(1500, beginListening);
+      // Listening starts only after the mic is pressed in the interactive demo.
     }
     return () => {
       clearTimers();
@@ -112,7 +113,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
   const transcript = phase === 'heard' ? DEMO_SUPPORT.speechSample : undefined;
 
   return (
-    <div className="screen g1-screen">
+    <div className={`screen g1-screen${typing?" is-typing":""}`}>
       <TopBar
         onBack={state.history.length > 0 ? () => dispatch({ type: 'BACK' }) : undefined}
         onLongPressLogo={onLongPressLogo}
@@ -128,7 +129,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
       <h1 className="screen-title">{COPY.g1.title}</h1>
 
       <div className="g1-center">
-        {typing?<div className="g1-text-entry"><form onSubmit={sendRequest}><div className="g1-message-field"><textarea id="navia-message" aria-label="목적지" rows={1} autoFocus inputMode="text" onFocus={()=>setKeyboard(true)} value={query} onChange={e=>{setQuery(e.target.value);setReply('')}} placeholder="장소 이름을 입력해 주세요"/></div><button className="navia-send" type="submit" aria-label="보내기" disabled={!query.trim()}><Send size={23}/></button></form>{reply&&<p className="small-note" role="status">{reply}</p>}</div>:<ListeningRing
+        {typing?<div className="g1-text-entry">{reply&&<p className="small-note" role="status">{reply}</p>}<MessageComposer value={query} onChange={v=>{setQuery(v);setReply('')}} onSend={()=>sendRequest()} onFocus={()=>setKeyboard(true)} placeholder="장소 이름을 입력해 주세요"/></div>:<ListeningRing
           listening={phase === 'listening'}
           label={label}
           transcript={transcript}

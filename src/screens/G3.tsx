@@ -8,7 +8,7 @@ import {
   segmentMeters,
   turnAtStep,
 } from '../app/route';
-import { afterSpeech, speak, stopSpeech } from '../app/speech';
+import { speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
 import { getDestinationById } from '../demo';
 import { Button } from '../components/Button';
@@ -59,7 +59,6 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       });
     }
     let raf = 0;
-    let cancelWait = () => undefined as void;
     const t0 = performance.now();
     const tick = (now: number) => {
       const u = Math.min(1, (now - t0) / ORIENT_MS);
@@ -70,13 +69,12 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       } else {
         // 앞 안내가 끝까지 나온 뒤 '좋아요'를 말하고, 그 말도 끝나면 첫 안내로 넘어간다
         if (state.soundOn) speak(COPY.g3.orientDoneSpeak, { queue: true });
-        cancelWait = afterSpeech(1200, () => dispatch({ type: 'SET_ORIENTED' }));
+        dispatch({ type: 'SET_ORIENTED' });
       }
     };
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      cancelWait();
       stopSpeech();
     };
     // 방향 맞추기는 안내를 시작할 때 한 번
@@ -160,15 +158,15 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
 
       <div className="g3-controls">
         <Button variant="secondary" onClick={handleReplay}>
-          {wingVisible&&!orienting?<span key={state.wingKey} className="g3-confirm-label" role="status"><img src={`${import.meta.env.BASE_URL}logos/nabia-wing.svg`} alt=""/><span>잘 가고 있어요</span></span>:<><Volume2 size={22} strokeWidth={2} aria-hidden="true" /><span>{COPY.g3.replayBtn}</span></>}
+          {wingVisible&&!orienting?<span key={state.wingKey} className="g3-confirm-label" role="status"><span className="g3-confirm-flight"><img src={`${import.meta.env.BASE_URL}logos/nabia-wing.svg`} alt=""/></span><span>잘 가고 있어요</span></span>:<><Volume2 size={22} strokeWidth={2} aria-hidden="true" /><span>{COPY.g3.replayBtn}</span></>}
         </Button>
 
-        {orienting ? null : realRoute ? (
+        {orienting ? null : (
           <div className="g3-map-section">
             <div className="g3-map-heading"><span>{COPY.g3.mapLabel}</span><Maximize2 size={16}/></div>
-            <button type="button" className="g3-map-open" aria-label="지도 확대" onClick={()=>setMapExpanded(true)}><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute /></button>
+            <button type="button" className="g3-map-open" aria-label="지도 확대" onClick={()=>setMapExpanded(true)}><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute={realRoute} /></button>
           </div>
-        ) : null}
+        )}
 
         {!orienting&&<button type="button" className="g3-next-demo" onClick={()=>dispatch({type:'NEXT_STEP'})}>{state.guideStep===dest.steps.length-1?'도착하기':'다음 안내'}</button>}
         <Button
@@ -181,7 +179,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           {COPY.g3.stopBtn}
         </Button>
       </div>
-      {mapExpanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="현재 위치와 남은 길"><header><button type="button" aria-label="뒤로" onClick={()=>setMapExpanded(false)}><ArrowLeft size={24}/></button><strong>현재 위치와 남은 길</strong></header><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute interactive/></div>}
+      {mapExpanded&&<div className="navia-map-overlay" role="dialog" aria-modal="true" aria-label="현재 위치와 남은 길"><header><button type="button" aria-label="뒤로" onClick={()=>setMapExpanded(false)}><ArrowLeft size={24}/></button><strong>현재 위치와 남은 길</strong></header><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute={realRoute} interactive/></div>}
     </div>
   );
 }
