@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   Map as MapLibreMap,
+  Marker,
   setWorkerUrl,
   type GeoJSONSource,
   type StyleSpecification,
@@ -158,6 +159,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
 
     let cancelled = false;
     let pulseFrame=0;
+    let destinationMarker:Marker|undefined;
     loadedRef.current = false;
 
     const routeColor = '#1F504A';
@@ -244,13 +246,13 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         type: 'circle',
         source: 'nabia-landmarks',
         paint: {
-          'circle-radius': ['match',['get','kind'],'destination',13,'waypoint',8,5],
+          'circle-radius': ['match',['get','kind'],'destination',0,'waypoint',8,5],
           'circle-color': ['match',['get','kind'],'destination',routeColor,'waypoint','#E19154','#879C96'],
           'circle-stroke-color': card,
           'circle-stroke-width': 3,
         },
       });
-      map.addLayer({id:'nabia-dest-center',type:'circle',source:'nabia-landmarks',filter:['==',['get','kind'],'destination'],paint:{'circle-radius':3,'circle-color':'#FFFFFF'}});
+      const pin=document.createElement('div');pin.className='navia-dest-pin';pin.innerHTML='<svg viewBox="0 0 32 42" width="32" height="42" aria-hidden="true"><path d="M16 40S2 25 2 16a14 14 0 1 1 28 0c0 9-14 24-14 24Z" fill="#1F504A" stroke="white" stroke-width="2"/><circle cx="16" cy="15" r="5" fill="white"/></svg>';destinationMarker=new Marker({element:pin,anchor:'bottom'}).setLngLat(destCoord).addTo(map);
       map.addLayer({
         id: 'nabia-landmark-labels',
         type: 'symbol',
@@ -259,8 +261,10 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
           'text-font': ['Noto Sans Bold'],
           'text-field': ['get', 'label'],
           'text-size': 14,
-          'text-offset': [0, -1.7],
-          'text-allow-overlap': true,
+          'text-allow-overlap': false,
+          'symbol-sort-key': ['match',['get','kind'],'destination',0,'origin',1,2],
+          'text-variable-anchor': ['top','left','right','bottom'],
+          'text-radial-offset': 1.5,
         },
         paint: {
           'text-color': text,
@@ -311,6 +315,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
       cancelled = true;
       window.clearTimeout(timeout);
       cancelAnimationFrame(pulseFrame);
+      destinationMarker?.remove();
       map.remove();
       mapRef.current = null;
     };

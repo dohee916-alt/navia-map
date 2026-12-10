@@ -34,6 +34,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
   const handleOtherPlace = () => {
     const prev = state.history[state.history.length - 1];
     if (prev === 'N1') {
+      sessionStorage.setItem('navia-return-results','1');
       dispatch({ type: 'BACK' });
     } else {
       dispatch({ type: 'NAVIGATE', to: 'G1', pushHistory: false });
@@ -43,7 +44,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
   return (
     <div className="screen g2-screen">
       <TopBar
-        onBack={() => dispatch({ type: 'BACK' })}
+        onBack={handleOtherPlace}
         onLongPressLogo={onLongPressLogo}
         soundOn={state.soundOn}
         soundBlocked={state.soundBlocked}
@@ -53,7 +54,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
         }}
       />
 
-      <p className="guide-eyebrow">길 안내 · 출발 전 확인</p>
+      
       <h1 className="screen-title">{COPY.g2.title(dest.destinationWithParticle)}</h1>
 
       <div className="screen-body">
@@ -62,7 +63,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
         <div className="g2-overview">
           <div className="g2-map-heading"><span>이동 경로</span>{<button type="button" onClick={()=>setExpanded(true)} aria-label="지도 확대"><Maximize2 size={18}/> 크게 보기</button>}</div>
           {(
-            <div className="g2-map-preview" onClick={()=>setExpanded(true)}><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute={hasRealRoute(dest.id)} /></div>
+            <div className="g2-map-preview"><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute={hasRealRoute(dest.id)} interactive /></div>
           )}
         </div>
       </div>

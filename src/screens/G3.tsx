@@ -116,6 +116,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
   const turn = realRoute ? turnAtStep(state.guideStep) : /오른쪽/.test(visualStep.action) ? 'right' : /왼쪽/.test(visualStep.action) ? 'left' : 'straight';
   const TurnIcon = turn === 'right' ? CornerUpRight : turn === 'left' ? CornerUpLeft : ArrowUp;
   const aligned = orientLeft < 4;
+  const walkMinutes=Math.max(1,Math.round(realRoute?segmentMeters(state.guideStep)/70:remainingMin-(dest.remainingMinutes[state.guideStep+1]??0)));
 
   return (
     <div className={`screen g3-screen ${orienting?'is-orienting':'is-guiding'}`}>
@@ -152,7 +153,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           </p>
 
           <div className="g3-direction" aria-hidden="true"><TurnIcon size={112} strokeWidth={2.5}/></div>
-          <p className="g3-step">{realRoute?(turn==='straight'?`약 ${segmentMeters(state.guideStep)}m 직진하세요`:turn==='right'?'오른쪽으로 돌아가세요':'왼쪽으로 돌아가세요'):visualStep.action}</p><p className="g3-landmark">{realRoute&&state.guideStep===0?'정발산역 앞까지 큰길을 따라가세요':visualStep.landmark}</p>{realRoute&&turn!=='straight'&&<p className="g3-turn">돌아선 뒤 약 {segmentMeters(state.guideStep)}m 이동</p>}
+          <p className="g3-step">{realRoute?(turn==='straight'?`약 ${walkMinutes}분 걸어가세요`:turn==='right'?'오른쪽으로 돌아가세요':'왼쪽으로 돌아가세요'):visualStep.action}</p><p className="g3-landmark">{realRoute&&state.guideStep===0?'정발산역 앞까지 큰길을 따라가세요':!realRoute&&/약 \d+m 이동/.test(visualStep.landmark)?`걸어서 약 ${walkMinutes}분`:visualStep.landmark}</p>{realRoute&&turn!=='straight'&&<p className="g3-turn">돌아선 뒤 걸어서 약 {walkMinutes}분</p>}
         </>
       )}
 
@@ -163,8 +164,8 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
 
         {orienting ? null : (
           <div className="g3-map-section">
-            <div className="g3-map-heading"><span>{COPY.g3.mapLabel}</span><Maximize2 size={16}/></div>
-            <button type="button" className="g3-map-open" aria-label="지도 확대" onClick={()=>setMapExpanded(true)}><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute={realRoute} /></button>
+            <div className="g3-map-heading"><span>{COPY.g3.mapLabel}</span><button type="button" onClick={()=>setMapExpanded(true)} aria-label="지도 확대"><Maximize2 size={16}/> 크게 보기</button></div>
+            <div className="g3-map-open"><OpenMap stepIndex={state.guideStep} destinationName={dest.name} useRealRoute={realRoute} interactive /></div>
           </div>
         )}
 

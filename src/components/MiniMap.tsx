@@ -42,11 +42,11 @@ export function MiniMap({ stepIndex, destinationName = '고양아람누리' }: M
         {/* Labels (17px in 312x200 1:1 coordinate space) */}
         <text x="26" y="184" className="mini-map__label">출발</text>
         <text x="130" y="103" className="mini-map__label">경유지</text>
-        <text x="290" y="38" textAnchor="end" className="mini-map__dest">{destinationName}</text>
+        <text x="238" y="28" textAnchor="end" className="mini-map__dest">{destinationName}</text>
 
         <circle cx="118" cy="154" r="7" className="mini-map__waypoint"/><circle cx="118" cy="84" r="7" className="mini-map__waypoint"/>
         {/* Destination pin */}
-        <circle cx="256" cy="52" r="10" className="mini-map__dest-dot" /><circle cx="256" cy="52" r="2.5" fill="white"/>
+        <g transform="translate(244 20)"><path d="M12 32S0 20 0 12a12 12 0 1 1 24 0c0 8-12 20-12 20Z" fill="#1F504A" stroke="white" strokeWidth="2"/><circle cx="12" cy="11" r="4" fill="white"/></g>
 
         {/* Current position */}
         <circle cx={current.x} cy={current.y} r="13" className="mini-map__pulse" />
