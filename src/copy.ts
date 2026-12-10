@@ -42,7 +42,7 @@ export const COPY = {
     nextHint: '이제 폰 뒤 버튼을 눌러 길 안내와 장소 탐색을 시작할 수 있어요.',
     warrantyLine: (date: string) => `고장 나면 ${date}까지 무료로 바꿔 드려요`,
     serialLine: (serial: string) => `기기 번호 ${serial}`,
-    doneBtn: '내 나비아 보기',
+    doneBtn: '나비아 시작하기',
   },
   h1: {
     title: '내 나비아',

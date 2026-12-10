@@ -17,6 +17,7 @@ import { G3 } from './screens/G3';
 import { G4 } from './screens/G4';
 import { G5 } from './screens/G5';
 import { H1 } from './screens/H1';
+import { H2 } from './screens/H2';
 import { KIT } from './screens/KIT';
 import { N1 } from './screens/N1';
 import { S1 } from './screens/S1';
@@ -55,6 +56,8 @@ export function App() {
         return <S4 dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'H1':
         return <H1 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
+      case 'H2':
+        return <H2 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'G1':
         return (
           <G1

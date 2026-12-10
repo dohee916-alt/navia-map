@@ -1,0 +1,14 @@
+.h2-screen .top-bar{padding:8px 0 4px}
+.h2-screen .screen-title{margin:16px 0 24px}
+.h2-device{display:flex;align-items:center;gap:20px;padding:8px 0 28px}
+.h2-device img{width:66px;height:auto}
+.h2-device h2,.h2-section h2{font-size:18px;line-height:26px;font-weight:650;color:var(--text);margin:0 0 8px}
+.h2-device .small-note{font-size:14px}
+.h2-section{border-top:1px solid var(--line);padding:20px 0;display:flex;flex-direction:column;gap:12px}
+.h2-section h2{margin:0}
+.h2-value{font-size:20px;line-height:28px;color:var(--text);font-weight:650;margin:0}
+.h2-section .nabia-btn{margin-top:4px}
+.h2-preferences button{display:flex;justify-content:space-between;align-items:center;min-height:56px;width:100%;border:0;background:transparent;padding:0;font:inherit;color:var(--text);text-align:left;font-size:18px}
+.h2-switch-state{font-size:16px;color:var(--text-2)}
+.h2-address{padding-top:12px;border-top:1px solid var(--line);font-size:18px;color:var(--text)}
+.h2-address p{margin-top:6px}

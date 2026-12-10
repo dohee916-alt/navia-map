@@ -16,7 +16,7 @@ const FLOW: { title: string; screens: { id: ScreenId; name: string; detail: stri
     { id: 'S4', name: '등록 완료', detail: '버튼 역할과 보증 안내' },
   ] },
   { title: '일상과 길 안내', screens: [
-    { id: 'H1', name: '내 나비아', detail: '두 버튼의 역할과 방문 기록' },
+    { id: 'H1', name: '홈', detail: '길 안내 · 장소 탐색 · 방문 기록' },
     { id: 'G1', name: '목적지 말하기', detail: '가고 싶은 곳 찾기' },
     { id: 'G2', name: '출발 전 확인', detail: '목적지와 첫 경로 살피기' },
     { id: 'G3', name: '걷는 중 안내', detail: '지금 할 일과 남은 길' },
@@ -26,7 +26,8 @@ const FLOW: { title: string; screens: { id: ScreenId; name: string; detail: stri
   { title: '주변 탐색 · 길 안내로 연결', screens: [
     { id: 'N1', name: '근처 장소 고르기', detail: '장소 선택 후 출발 전 확인으로' },
   ] },
-  { title: '고장과 기기 교체', screens: [
+  { title: '설정과 기기 교체', screens: [
+    { id: 'H2', name: '설정', detail: '기기 정보 · 무상 교체 기한' },
     { id: 'A1', name: '고장 신고', detail: '문제 확인 시작' },
     { id: 'A2', name: '버튼 점검', detail: '기기 반응 확인' },
     { id: 'A3', name: '점검 결과', detail: '교체 필요 여부 확인' },

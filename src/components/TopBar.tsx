@@ -1,10 +1,11 @@
 import { useRef } from 'react';
-import { ArrowLeft, Volume2, VolumeX } from 'lucide-react';
+import { ArrowLeft, Volume2, VolumeX, Settings } from 'lucide-react';
 import { COPY } from '../copy';
 import './TopBar.css';
 
 export interface TopBarProps {
   onBack?: () => void;
+  onSettings?: () => void;
   showLogo?: boolean;
   onLongPressLogo?: () => void;
   soundOn?: boolean;
@@ -14,6 +15,7 @@ export interface TopBarProps {
 
 export function TopBar({
   onBack,
+  onSettings,
   showLogo = false,
   onLongPressLogo,
   soundOn,
@@ -76,6 +78,7 @@ export function TopBar({
       </div>
 
       <div className="top-bar__right">
+        {onSettings && <button type="button" className="top-bar__sound" onClick={onSettings} aria-label="설정"><Settings size={24} strokeWidth={1.7}/></button>}
         {onToggleSound !== undefined && soundOn !== undefined ? (
           <button
             type="button"

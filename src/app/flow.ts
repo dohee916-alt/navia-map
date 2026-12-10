@@ -1,7 +1,6 @@
 import {
   BUTTON_ROLES,
   DEMO_AS,
-  DEMO_VISITED_PLACES,
   getDestinationById,
   type VisitedPlace,
 } from '../demo';
@@ -13,6 +12,7 @@ export type ScreenId =
   | 'S3'
   | 'S4'
   | 'H1'
+  | 'H2'
   | 'G1'
   | 'G2'
   | 'G3'
@@ -34,7 +34,7 @@ export type CheckMode = 'ok' | 'ng';
 export type AsReason = 'no_response' | 'broken' | 'lost';
 
 const VALID_SCREENS = new Set<ScreenId>([
-  'KIT', 'S1', 'S2', 'S3', 'S4', 'H1', 'G1', 'G2', 'G3', 'G4', 'G5', 'N1',
+  'KIT', 'S1', 'S2', 'S3', 'S4', 'H1', 'H2', 'G1', 'G2', 'G3', 'G4', 'G5', 'N1',
   'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9',
 ]);
 
@@ -139,7 +139,7 @@ export function createInitialState(search = ''): FlowState {
     guideStep: validStep,
     oriented: params.get('orient') !== '1',
     confirmKey: 0,
-    visitedPlaces: [...DEMO_VISITED_PLACES],
+    visitedPlaces: [],
     soundOn: true,
     soundBlocked: false,
     toast: null,
@@ -165,9 +165,9 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case 'SET_HOME_ADDRESS': return {...state,homeAddress:action.address};
     case 'JUMP_TO_SCREEN': {
       const previous: Partial<Record<ScreenId, ScreenId>> = {
-        S2: 'S1', S3: 'S2', S4: 'S3', G1: 'H1', G2: 'G1',
+        S2: 'S1', S3: 'S2', S4: 'S3', H2: 'H1', G1: 'H1', G2: 'G1',
         G3: 'G2', G4: 'G3', G5: 'G3', N1: 'H1',
-        A1: 'H1', A2: 'A1', A3: 'A2', A4: 'A3', A5: 'A4',
+        A1: 'H2', A2: 'A1', A3: 'A2', A4: 'A3', A5: 'A4',
         A6: 'A5', A7: 'A4', A8: 'A7', A9: 'A8',
       };
       const paid = action.to === 'A5' || action.to === 'A6';
