@@ -35,6 +35,9 @@ export interface AsStepItem {
 }
 
 export interface VisitedPlace {
+  id?: string;
+  destinationId?: string;
+  arrivedAt?: number;
   date: string;
   name: string;
 }

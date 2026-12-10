@@ -1,0 +1,11 @@
+import {useState} from 'react';
+import {Smile,Meh,Frown} from 'lucide-react';
+import type {VisitedPlace} from '../demo';
+import type {Rating,VisitFeedback as Feedback} from '../app/placeMemory';
+import {Button} from './Button';
+export function VisitFeedback({visit,onSave,onClose}:{visit:VisitedPlace;onSave:(v:Feedback)=>void;onClose:()=>void}){
+ const [rating,setRating]=useState<Rating|null>(null),[tags,setTags]=useState<string[]>([]),[answer,setAnswer]=useState<Feedback['answer']>(''),[note,setNote]=useState('');
+ const question=/공원|산책|둘레길|호수/.test(visit.name)?'산책 중 앉아 쉴 곳이 있었나요?':/미술|전시|문화|아람누리/.test(visit.name)?'시설 안에 앉아 쉴 곳이 있었나요?':'입구를 찾기 쉬웠나요?';
+ const options=rating==='bad'?['걷기 힘들었어요','사람이 많았어요','쉴 곳이 부족했어요','취향과 달랐어요']:rating==='neutral'?['걷는 시간이 적당했어요','분위기가 평범했어요','다른 곳도 가보고 싶어요']:['걷기 편했어요','조용했어요','볼거리가 좋았어요','쉬기 좋았어요','취향에 맞았어요'];
+ return <><h1 className="screen-title memory-title">{visit.name}은<br/>어떠셨어요?</h1><div className="screen-body memory-review"><div className="memory-ratings">{([{id:'good',label:'좋았어요',Icon:Smile},{id:'neutral',label:'보통이에요',Icon:Meh},{id:'bad',label:'아쉬웠어요',Icon:Frown}] as const).map(({id,label,Icon})=><button key={id} aria-pressed={rating===id} onClick={()=>{setRating(id);setTags([])}}><Icon size={32} strokeWidth={1.6}/><span>{label}</span></button>)}</div>{rating&&<><h2>어떤 점이 기억에 남으세요?</h2><div className="memory-tags">{options.map(t=><button key={t} aria-pressed={tags.includes(t)} onClick={()=>setTags(v=>v.includes(t)?v.filter(x=>x!==t):[...v,t])}>{t}</button>)}</div><h2>{question}</h2><div className="memory-tags">{([{id:'yes',label:'네'},{id:'no',label:'아니요'},{id:'unknown',label:'잘 모르겠어요'}] as const).map(o=><button key={o.id} aria-pressed={answer===o.id} onClick={()=>setAnswer(o.id)}>{o.label}</button>)}</div><textarea aria-label="추가 의견" placeholder="더 남기고 싶은 이야기가 있나요? (선택)" value={note} onChange={e=>setNote(e.target.value)} rows={2}/><p className="small-note">기록은 이 기기에만 저장돼요.</p></>}</div><div className="screen-actions"><Button variant="primary" disabled={!rating} onClick={()=>{if(rating&&visit.id&&visit.destinationId)onSave({visitId:visit.id,destinationId:visit.destinationId,rating,tags,question,answer,note,recordedAt:Date.now()})}}>기록 남기기</Button><Button variant="secondary" onClick={onClose}>다음에 할게요</Button></div></>
+}

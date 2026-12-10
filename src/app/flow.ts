@@ -1,3 +1,4 @@
+import type {VisitFeedback} from './placeMemory';
 import {
   BUTTON_ROLES,
   DEMO_AS,
@@ -60,6 +61,8 @@ export interface FlowState {
   /** 안내 중 위 버튼(길 안내)을 눌러 '잘 가고 있어요' 확인을 요청한 횟수 */
   confirmKey: number;
   visitedPlaces: VisitedPlace[];
+  savedPlaceIds: string[];
+  feedback: VisitFeedback[];
   soundOn: boolean;
   soundBlocked: boolean;
   toast: string | null;
@@ -76,6 +79,8 @@ export type FlowAction =
   | { type: 'NAVIGATE'; to: ScreenId; pushHistory?: boolean }
   | { type: 'JUMP_TO_SCREEN'; to: ScreenId }
   | { type: 'BACK' }
+  | { type: 'TOGGLE_SAVED_PLACE'; id:string }
+  | { type: 'SAVE_VISIT_FEEDBACK'; feedback:VisitFeedback }
   | { type: 'PRESS_PHYSICAL_BUTTON'; position: 'top' | 'bottom' }
   | { type: 'OPEN_APP_ICON' }
   | { type: 'END_GUIDE' }
@@ -151,6 +156,8 @@ export function createInitialState(search = ''): FlowState {
     oriented: params.get('orient') !== '1',
     confirmKey: 0,
     visitedPlaces: [],
+    savedPlaceIds: [],
+    feedback: [],
     soundOn: true,
     soundBlocked: false,
     toast: null,
@@ -166,13 +173,14 @@ export function createInitialState(search = ''): FlowState {
 
 function appendTodayVisit(visited: VisitedPlace[], destinationId: string): VisitedPlace[] {
   const dest = getDestinationById(destinationId);
-  const alreadyTop = visited[0]?.date === '오늘' && visited[0]?.name === dest.name;
-  if (alreadyTop) return visited;
-  return [{ date: '오늘', name: dest.name }, ...visited];
+  const now=Date.now();
+  return [{id:destinationId+'-'+now,destinationId,arrivedAt:now,date:new Date(now).toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),name:dest.name}, ...visited];
 }
 
 export function flowReducer(state: FlowState, action: FlowAction): FlowState {
   switch (action.type) {
+    case 'TOGGLE_SAVED_PLACE': return {...state,savedPlaceIds:state.savedPlaceIds.includes(action.id)?state.savedPlaceIds.filter(id=>id!==action.id):[...state.savedPlaceIds,action.id]};
+    case 'SAVE_VISIT_FEEDBACK': return {...state,feedback:[...state.feedback.filter(v=>v.visitId!==action.feedback.visitId),action.feedback]};
     case 'SET_PREVIEW_ORIGIN': return {...state,previewOrigin:action.origin};
     case 'END_GUIDE': return {...state,guideActive:false,screen:'H1',history:[],previewOrigin:''};
     case 'GO_HOME': return state.homeAddress ? {...state,guideActive:false,guideDestinationId:'home',guideStep:0,previewOrigin:'',screen:'G2',history:['H1']} : {...state,screen:'S3',history:['H1']};

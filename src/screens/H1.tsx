@@ -1,5 +1,8 @@
+import {useState} from 'react';
+import {VisitFeedback} from '../components/VisitFeedback';
+import {DEMO_NEARBY_PLACES,type VisitedPlace} from '../demo';
 import type { FlowAction, FlowState } from '../app/flow';
-import { ChevronRight, Search, House } from 'lucide-react';
+import { ChevronRight, Search, House, Bookmark } from 'lucide-react';
 import { TopBar } from '../components/TopBar';
 import './H1.css';
 
@@ -10,6 +13,10 @@ export interface H1Props {
 }
 
 export function H1({ state, dispatch, onLongPressLogo }: H1Props) {
+  const [tab,setTab]=useState<'visited'|'saved'>('visited');
+  const [review,setReview]=useState<VisitedPlace|null>(null);
+  const pending=state.visitedPlaces.find(v=>v.id&&v.destinationId&&!state.feedback.some(x=>x.visitId===v.id));
+  if(review)return <div className="screen memory-screen"><TopBar onBack={()=>setReview(null)} onLongPressLogo={onLongPressLogo}/><VisitFeedback visit={review} onClose={()=>setReview(null)} onSave={feedback=>{dispatch({type:'SAVE_VISIT_FEEDBACK',feedback});setReview(null);dispatch({type:'SHOW_TOAST',message:'소중한 경험을 기록했어요'})}}/></div>;
   return (
     <div className="screen h1-screen">
       <TopBar showLogo onLongPressLogo={onLongPressLogo} onSettings={()=>dispatch({type:'NAVIGATE',to:'H2'})}/>
@@ -28,8 +35,10 @@ export function H1({ state, dispatch, onLongPressLogo }: H1Props) {
       </div>
       <button type="button" className="h1-home-link" onClick={()=>dispatch({type:"GO_HOME"})}><House size={25} strokeWidth={1.7}/><span>집으로 가는 길</span><ChevronRight size={20}/></button>
       <section className="h1-trips" aria-labelledby="h1-trips-title">
-        <h2 id="h1-trips-title">다녀온 곳</h2>
-        {state.visitedPlaces.length ? <ul className="h1-visited">{state.visitedPlaces.map((item)=><li key={item.date+'-'+item.name}><span>{item.date}</span><strong>{item.name}</strong></li>)}</ul> : <p className="small-note">아직 다녀온 곳이 없어요.<br/>첫 외출부터 기록해 드릴게요.</p>}
+        <h2 id="h1-trips-title">나의 장소</h2>
+        {pending&&<button type="button" className="memory-prompt" onClick={()=>setReview(pending)}><span>{pending.name}은 어떠셨어요?</span><ChevronRight size={18}/></button>}
+        <div className="memory-tabs"><button aria-pressed={tab==='saved'} onClick={()=>setTab('saved')}>저장한 곳</button><button aria-pressed={tab==='visited'} onClick={()=>setTab('visited')}>다녀온 곳</button></div>
+        {tab==='saved'?state.savedPlaceIds.length?<ul className="h1-visited">{state.savedPlaceIds.map(id=>{const p=DEMO_NEARBY_PLACES.find(x=>x.id===id);if(!p)return null;return <li key={id}><button className="memory-place-link" onClick={()=>{sessionStorage.setItem('navia-open-saved',id);dispatch({type:'NAVIGATE',to:'N1'})}}><Bookmark size={20}/><strong>{p.name}</strong><ChevronRight size={18}/></button></li>})}</ul>:<p className="small-note">마음에 드는 장소를 저장해 보세요.</p>:state.visitedPlaces.length?<ul className="h1-visited">{state.visitedPlaces.map((item,i)=><li key={item.id||i}><span>{item.date}</span><button className="memory-place-link" onClick={()=>{if(item.id&&item.destinationId&&!state.feedback.some(v=>v.visitId===item.id))setReview(item);else if(item.destinationId){dispatch({type:'SELECT_DESTINATION',destinationId:item.destinationId});dispatch({type:'NAVIGATE',to:'G2'})}}}><strong>{item.name}</strong><ChevronRight size={18}/></button></li>)}</ul>:<p className="small-note">첫 외출부터 기록해 드릴게요.</p>}
       </section>
     </div>
   );
