@@ -50,7 +50,7 @@ export function DemoPanel({ state, dispatch, variant, onClose }: DemoPanelProps)
     <aside className={`demo-panel demo-panel--${variant}`} aria-label="나비아 화면 흐름">
       <div className="demo-panel__header">
         <div>
-          <img className="demo-panel__brand" src={`${import.meta.env.BASE_URL}logos/nabia-logo.svg`} alt="나비아"/>
+          <img className="demo-panel__brand" src={`${import.meta.env.BASE_URL}logos/nabia-logo-line.svg`} alt="나비아"/>
           <h2 className="demo-panel__title">사용 흐름</h2>
           <p className="demo-panel__intro">단계별 화면을 선택하거나 오른쪽 기기를 직접 조작해 보세요.</p>
         </div>
