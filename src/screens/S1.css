@@ -18,3 +18,6 @@
 .phone-viewport:has(.s1-screen){background:#00352f}
 .s1-logo-btn:focus-visible{outline-color:#fff}
 @keyframes s1-logo-in{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+/* Optical centering: compensate for the heavier left-hand butterfly wing. */
+.s1-logo { position: relative; left: 8px; }
