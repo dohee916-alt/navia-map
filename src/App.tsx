@@ -39,8 +39,40 @@ export function App() {
 
   const stageMode = !captureMode && !forcePanel && forceStage;
 
-  const [state, dispatch] = useReducer(flowReducer, search, (q)=>{const base=createInitialState(q);if(captureMode||stageMode)return base;const memory=readMemory();Object.assign(base,memory);if(initialAppRequested)return base;try{const saved=JSON.parse(localStorage.getItem('navia.activeJourney.v1')||'null');if(saved&&saved.guideActive)return {...base,...saved,...memory,screen:'G3',toast:null,wingPinned:false};}catch{/* unavailable */}return base;});
-  useEffect(()=>{if(captureMode||stageMode)return;writeMemory({savedPlaceIds:state.savedPlaceIds,visitedPlaces:state.visitedPlaces,feedback:state.feedback});try{if(state.guideActive)localStorage.setItem('navia.activeJourney.v1',JSON.stringify(state));else localStorage.removeItem('navia.activeJourney.v1')}catch{/* unavailable */}},[state,captureMode,stageMode]);
+  const [state, dispatch] = useReducer(flowReducer, search, (q)=>{
+    const base=createInitialState(q);
+    if(captureMode||stageMode)return base;
+    const memory=readMemory();
+    Object.assign(base,memory);
+    try{
+      const profile=JSON.parse(localStorage.getItem('navia.profile.v1')||'null');
+      if(profile){
+        base.registered=profile.registered===true;
+        base.homeAddress=typeof profile.homeAddress==='string'?profile.homeAddress:'';
+        base.soundOn=profile.soundOn!==false;
+        base.currentPlace=typeof profile.currentPlace==='string'?profile.currentPlace:'마두역';
+        if(!params.has('scenario'))base.warrantyRenewed=profile.warrantyRenewed===true;
+        if(base.registered){base.setupTopDone=true;base.setupBottomDone=true;}
+      }
+      const explicit=Boolean(params.get('screen')||params.get('kit'));
+      if(explicit)return base;
+      const saved=JSON.parse(localStorage.getItem('navia.activeJourney.v1')||'null');
+      if(saved?.guideActive&&Number.isInteger(saved.guideStep)&&saved.guideStep>=0&&saved.guideStep<=3){
+        return {...base,...saved,...memory,registered:base.registered,homeAddress:base.homeAddress,soundOn:base.soundOn,screen:'G3',toast:null,wingPinned:false,demoPlaceView:null,demoVisit:null};
+      }
+      if(base.registered&&!initialAppRequested)base.screen='H1';
+    }catch{/* storage unavailable */}
+    return base;
+  });
+  useEffect(()=>{
+    if(captureMode||stageMode)return;
+    writeMemory({savedPlaceIds:state.savedPlaceIds,visitedPlaces:state.visitedPlaces,feedback:state.feedback});
+    try{
+      localStorage.setItem('navia.profile.v1',JSON.stringify({registered:state.registered,homeAddress:state.homeAddress,soundOn:state.soundOn,currentPlace:state.currentPlace,warrantyRenewed:state.warrantyRenewed}));
+      if(state.guideActive)localStorage.setItem('navia.activeJourney.v1',JSON.stringify(state));
+      else localStorage.removeItem('navia.activeJourney.v1');
+    }catch{/* storage unavailable */}
+  },[state,captureMode,stageMode]);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const openSheet = () => setSheetOpen(true);

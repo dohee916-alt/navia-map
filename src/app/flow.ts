@@ -42,6 +42,9 @@ const VALID_SCREENS = new Set<ScreenId>([
 export interface FlowState {
   screen: ScreenId;
   homeAddress: string;
+  registered: boolean;
+  homeSetupReturn: boolean;
+  rerouteCount: number;
   history: ScreenId[];
   scenario: WarrantyScenario;
   checkMode: CheckMode;
@@ -144,6 +147,9 @@ export function createInitialState(search = ''): FlowState {
   return {
     screen: getInitialScreenFromSearch(search),
     homeAddress: '',
+    registered:false,
+    homeSetupReturn:false,
+    rerouteCount:0,
     history: [],
     scenario: scenarioParam === 'warranty_out' ? 'warranty_out' : 'warranty_in',
     checkMode: checkParam === 'ng' ? 'ng' : 'ok',
@@ -193,7 +199,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case 'SAVE_VISIT_FEEDBACK': return action.feedback.visitId==='preview-visit'?state:{...state,feedback:[...state.feedback.filter(v=>v.visitId!==action.feedback.visitId),action.feedback]};
     case 'SET_PREVIEW_ORIGIN': return {...state,previewOrigin:action.origin};
     case 'END_GUIDE': return {...state,guideActive:false,screen:'H1',history:[],previewOrigin:''};
-    case 'GO_HOME': return state.homeAddress ? {...state,guideActive:false,guideDestinationId:'home',guideStep:0,previewOrigin:'',screen:'G2',history:['H1']} : {...state,screen:'S3',history:['H1']};
+    case 'GO_HOME': return state.homeAddress ? {...state,guideActive:false,guideDestinationId:'home',guideStep:0,previewOrigin:'',screen:'G2',history:['H1']} : {...state,screen:'S3',homeSetupReturn:true,history:['H1']};
     case 'SET_HOME_ADDRESS': return {...state,homeAddress:action.address};
     case 'JUMP_TO_SCREEN': {
       const previous: Partial<Record<ScreenId, ScreenId>> = {
@@ -232,6 +238,8 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: action.to,
+        registered:state.registered||(state.screen==='S4'&&action.to==='H1'),
+        homeSetupReturn:action.to==='G2'?false:state.homeSetupReturn,
         demoPlaceView:null,demoVisit:null,
         history: nextHistory,
       };
@@ -245,6 +253,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: prev,
+        homeSetupReturn:false,
         history: state.history.slice(0, -1),
       };
     }
@@ -297,6 +306,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: 'H1',
+        registered:state.registered||state.screen==='S4',
         demoPlaceView:null,demoVisit:null,
         history: [],
       };
@@ -396,6 +406,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         screen: 'G3',
         history: [...state.history, state.screen],
         guideStep: 0,
+        rerouteCount:0,
         wingKey: 0,
         oriented: false,
       };
@@ -460,6 +471,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         return {
           ...state,
           screen: 'G4',
+          rerouteCount:state.rerouteCount+1,
           history: [...state.history, 'G3'],
         };
       }

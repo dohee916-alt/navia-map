@@ -23,6 +23,7 @@ export function S3({state, dispatch, onLongPressLogo}: S3Props) {
   const finish=()=>{
     if(!address.trim())return;
     dispatch({type:'SET_HOME_ADDRESS',address:address.trim()});
+    if(state.homeSetupReturn){dispatch({type:'GO_HOME'});return;}
     dispatch({type:'NAVIGATE',to:'S4'});
   };
   const back=()=>{
