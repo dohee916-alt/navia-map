@@ -50,6 +50,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
         }}
       />
 
+      <p className="guide-eyebrow">길 안내 · 출발 전 확인</p>
       <h1 className="screen-title">{COPY.g2.title(dest.destinationWithParticle)}</h1>
 
       <div className="screen-body">

@@ -23,3 +23,5 @@
 .g2-overview .open-map__attrib {
   margin-top: var(--sp-1);
 }
+
+.g2-overview h2,.g2-overview p{text-align:center}.g2-screen .screen-body{padding-top:16px}

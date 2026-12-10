@@ -23,3 +23,5 @@
 /* Registration checks share one horizontal anchor on the product, regardless of button shape. */
 .device-product-button--top .device-product-check{right:0;top:12%}
 .device-product-button--bottom .device-product-check{right:-19.5652%;top:0}
+
+.device-product-button--bottom .device-product-check{right:-12%;top:0}

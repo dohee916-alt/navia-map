@@ -19,3 +19,5 @@
 .h1-visited li{display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .h1-visited li span{font-size:14px;color:var(--text-2);min-width:56px}
 .h1-visited li strong{font-size:18px;font-weight:500;color:var(--text)}
+
+.h1-greeting{text-align:center;font-weight:700;letter-spacing:-.025em}.h1-outing{padding:18px 24px;gap:18px}.h1-outing-copy{flex:0 1 auto}.h1-outing>svg:last-child{margin-left:auto}.h1-visited li{padding-left:10px;padding-right:10px}

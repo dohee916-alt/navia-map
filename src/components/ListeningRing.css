@@ -87,3 +87,5 @@
     opacity: 0.45;
   }
 }
+
+.listening-ring.is-listening .listening-ring__halo--outer{animation:navia-voice-outer 2.2s ease-in-out infinite}.listening-ring.is-listening .listening-ring__halo--inner{animation:navia-voice-inner 2.2s -.45s ease-in-out infinite}.listening-ring.is-listening .listening-ring__core{animation:navia-voice-core 2.2s -.8s ease-in-out infinite}@keyframes navia-voice-outer{0%,100%{transform:scale(1);opacity:.65}50%{transform:scale(1.18);opacity:.35}}@keyframes navia-voice-inner{0%,100%{transform:scale(.96);opacity:.5}50%{transform:scale(1.12);opacity:.72}}@keyframes navia-voice-core{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}@media(prefers-reduced-motion:reduce){.listening-ring.is-listening .listening-ring__halo,.listening-ring.is-listening .listening-ring__core{animation:none}}
