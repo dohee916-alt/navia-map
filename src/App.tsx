@@ -1,4 +1,4 @@
-import { useReducer, useState } from 'react';
+import { useReducer, useState, useEffect } from 'react';
 import { createInitialState, flowReducer } from './app/flow';
 import { PhoneFrame } from './components/PhoneFrame';
 import { StageShell } from './stage/StageShell';
@@ -38,7 +38,8 @@ export function App() {
 
   const stageMode = !captureMode && !forcePanel && forceStage;
 
-  const [state, dispatch] = useReducer(flowReducer, search, createInitialState);
+  const [state, dispatch] = useReducer(flowReducer, search, (q)=>{const base=createInitialState(q);if(captureMode||stageMode||initialAppRequested)return base;try{const saved=JSON.parse(localStorage.getItem('navia.activeJourney.v1')||'null');if(saved&&saved.guideActive)return {...base,...saved,screen:'G3',toast:null,wingPinned:false};}catch{/* unavailable */}return base;});
+  useEffect(()=>{if(captureMode||stageMode)return;try{if(state.guideActive)localStorage.setItem('navia.activeJourney.v1',JSON.stringify(state));else localStorage.removeItem('navia.activeJourney.v1')}catch{/* unavailable */}},[state,captureMode,stageMode]);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const openSheet = () => setSheetOpen(true);

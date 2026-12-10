@@ -27,7 +27,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
   const stepText = dest.steps[state.guideStep] ?? dest.steps[0];
   const visualStep = dest.visualSteps[state.guideStep] ?? dest.visualSteps[0];
   const remainingMin = dest.remainingMinutes[state.guideStep] ?? 1;
-  const realRoute = hasRealRoute(dest.id);
+  const realRoute = state.currentPlace==='마두역'&&hasRealRoute(dest.id);
   const orienting = !state.oriented;
   const [mapExpanded,setMapExpanded]=useState(false);
   const [wingVisible, setWingVisible] = useState(state.wingPinned);
@@ -149,7 +149,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       ) : (
         <>
           <p className="g3-progress">
-            남은 시간 {remainingMin}분
+            {dest.id==='home'?'귀가 경로 시연':`남은 시간 ${remainingMin}분`}
           </p>
 
           <div className="g3-direction" aria-hidden="true"><TurnIcon size={112} strokeWidth={2.5}/></div>
@@ -174,7 +174,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
           variant="text"
           onClick={() => {
             stopSpeech();
-            dispatch({ type: 'OPEN_APP_ICON' });
+            dispatch({ type: 'END_GUIDE' });
           }}
         >
           {COPY.g3.stopBtn}

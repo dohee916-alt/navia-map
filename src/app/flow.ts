@@ -51,6 +51,9 @@ export interface FlowState {
   warrantyRenewed: boolean;
   guideDestinationId: string;
   guideStep: number;
+  guideActive: boolean;
+  currentPlace: string;
+  previewOrigin: string;
   transitChoice: 'bus' | 'subway';
   /** 길 안내 시작 때 방향 맞추기를 마쳤는지 */
   oriented: boolean;
@@ -75,6 +78,9 @@ export type FlowAction =
   | { type: 'BACK' }
   | { type: 'PRESS_PHYSICAL_BUTTON'; position: 'top' | 'bottom' }
   | { type: 'OPEN_APP_ICON' }
+  | { type: 'END_GUIDE' }
+  | { type: 'GO_HOME' }
+  | { type: 'SET_PREVIEW_ORIGIN'; origin: string }
   | { type: 'SET_HOME_ADDRESS'; address: string }
   | { type: 'START_SETUP' }
   | { type: 'COMPLETE_A2_TIMEOUT' }
@@ -138,6 +144,9 @@ export function createInitialState(search = ''): FlowState {
     warrantyRenewed: false,
     guideDestinationId: 'aramnuri',
     guideStep: validStep,
+    guideActive: false,
+    currentPlace: '마두역',
+    previewOrigin: '',
     transitChoice: 'bus',
     oriented: params.get('orient') !== '1',
     confirmKey: 0,
@@ -164,6 +173,9 @@ function appendTodayVisit(visited: VisitedPlace[], destinationId: string): Visit
 
 export function flowReducer(state: FlowState, action: FlowAction): FlowState {
   switch (action.type) {
+    case 'SET_PREVIEW_ORIGIN': return {...state,previewOrigin:action.origin};
+    case 'END_GUIDE': return {...state,guideActive:false,screen:'H1',history:[],previewOrigin:''};
+    case 'GO_HOME': return state.homeAddress ? {...state,guideActive:false,guideDestinationId:'home',guideStep:0,previewOrigin:'',screen:'G2',history:['H1']} : {...state,screen:'S3',history:['H1']};
     case 'SET_HOME_ADDRESS': return {...state,homeAddress:action.address};
     case 'JUMP_TO_SCREEN': {
       const previous: Partial<Record<ScreenId, ScreenId>> = {
@@ -188,6 +200,8 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         setupTopDone: action.to === 'A9' || action.to === 'S2' ? false : state.setupTopDone,
         setupBottomDone: action.to === 'A9' || action.to === 'S2' ? false : state.setupBottomDone,
         guideStep: 0,
+        guideActive: action.to==='G3'||action.to==='G4',
+        previewOrigin:'',
         oriented: action.to === 'G3' || action.to === 'G4' || action.to === 'G5',
         toast: null,
       };
@@ -237,6 +251,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         if(action.position==='top')return {...state,setupTopDone:true,a9Registered:state.setupBottomDone};
         return {...state,setupBottomDone:true,a9Registered:state.setupTopDone};
       }
+      if(state.guideActive && state.screen!=='G3' && state.screen!=='G4' && BUTTON_ROLES[action.position]==='guide') return {...state,screen:'G3',speechTrigger:state.speechTrigger+1};
       if (state.screen === 'G3' && BUTTON_ROLES[action.position] === 'guide') {
         // 안내 중 위 버튼: 잘 가고 있는지 확인하고 지금 할 일을 다시 들려준다
         return {
@@ -245,6 +260,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         };
       }
 
+      if(state.guideActive) return {...state,toast:'안내를 마친 뒤 새로운 장소를 찾아보세요'};
       const role = BUTTON_ROLES[action.position];
       const target: ScreenId = role === 'guide' ? 'G1' : 'N1';
       return {
@@ -256,6 +272,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     }
 
     case 'OPEN_APP_ICON': {
+      if(state.guideActive)return {...state,screen:'G3',speechTrigger:state.speechTrigger+1};
       return {
         ...state,
         screen: 'H1',
@@ -349,8 +366,10 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     }
 
     case 'START_GUIDE': {
+      if(state.previewOrigin && state.previewOrigin!==state.currentPlace)return {...state,toast:'현재 위치에서 출발하는 경로를 먼저 확인해 주세요'};
       return {
         ...state,
+        guideActive:true,
         transitChoice: action.transitChoice ?? 'bus',
         screen: 'G3',
         history: [...state.history, state.screen],
@@ -397,8 +416,10 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         return {
           ...state,
           screen: 'G5',
+          guideActive:false,
+          currentPlace:state.guideDestinationId==='home'?'집':getDestinationById(state.guideDestinationId).name,
           history: [...state.history, 'G3'],
-          visitedPlaces: appendTodayVisit(state.visitedPlaces, state.guideDestinationId),
+          visitedPlaces: state.guideDestinationId==='home'?state.visitedPlaces:appendTodayVisit(state.visitedPlaces, state.guideDestinationId),
         };
       }
       if (state.screen === 'A8') {
@@ -431,6 +452,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         ...state,
         screen: 'G3',
         history: state.history.filter((id) => id !== 'G4'),
+        oriented:false,
         speechTrigger: state.speechTrigger + 1,
       };
     }
@@ -439,6 +461,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         guideDestinationId: action.destinationId,
+        previewOrigin:'',
         guideStep: 0,
       };
     }

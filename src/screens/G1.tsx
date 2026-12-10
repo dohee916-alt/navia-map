@@ -104,6 +104,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
   const sendRequest = (e?: React.FormEvent) => {
     e?.preventDefault();
     if (!query.trim()) return;
+    if(/집으로|집에|귀가|우리집|우리 집/.test(query)){dispatch({type:'GO_HOME'});return;}
     const dest=[DEFAULT_DESTINATION,...DEMO_NEARBY_PLACES.map(p=>p.destination)].find(p=>query.includes(p.name)||(p.id==='aramnuri'&&query.includes('아람누리')));
     if (!dest) {setReply('일치하는 장소를 찾지 못했어요. 아람누리, 정발산 둘레길, 아람미술관을 입력해 보세요.');return;}
     dispatch({type:'SELECT_DESTINATION',destinationId:dest.id});

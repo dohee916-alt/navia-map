@@ -17,3 +17,5 @@
 .g2-screen:has(.g2-transit-options) .g2-overview{flex-shrink:0}
 .g2-screen > .screen-actions{bottom:24px!important;left:24px!important;right:24px!important;margin:0!important;padding:0!important;position:absolute;gap:12px!important;background:var(--paper);z-index:2}
 .g2-screen > .screen-actions > .nabia-btn{height:64px;min-height:64px;flex-shrink:0}
+
+.g2-origin{display:flex;justify-content:center;align-items:center;gap:10px}.g2-origin button,.g2-origin-form button{border:0;background:transparent;color:var(--text);font:inherit;text-decoration:underline;min-height:36px}.g2-origin-form{display:flex;flex-direction:column;gap:8px}.g2-origin-form input{border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;min-height:48px;color:var(--text)}

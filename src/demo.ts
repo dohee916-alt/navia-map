@@ -169,6 +169,7 @@ export const DEMO_AS = {
 };
 
 export function getDestinationById(id: string): GuideDestination {
+  if(id==='home')return {id:'home',name:'집',destinationWithParticle:'집으로',durationLabel:'경로 확인',distanceLabel:'시연용',totalMinutes:0,steps:['현재 위치를 확인해 주세요','집 방향의 경로를 확인해 주세요','집 주변을 확인해 주세요','집에 도착했어요'],visualSteps:[{action:'현재 위치를 확인해 주세요',landmark:'귀가 경로 시연'},{action:'집 방향을 확인해 주세요',landmark:'귀가 경로 시연'},{action:'집 주변을 확인해 주세요',landmark:'귀가 경로 시연'},{action:'집에 도착했어요',landmark:'집'}],remainingMinutes:[0,0,0,0]};
   const nearby = DEMO_NEARBY_PLACES.find((place) => place.id === id);
   return nearby ? nearby.destination : DEFAULT_DESTINATION;
 }

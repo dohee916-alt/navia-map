@@ -20,7 +20,7 @@ const FLOW: { title: string; screens: { id: ScreenId; name: string; detail: stri
     { id: 'G1', name: '목적지 말하기', detail: '가고 싶은 곳 찾기' },
     { id: 'G2', name: '출발 전 확인', detail: '목적지와 첫 경로 살피기' },
     { id: 'G3', name: '걷는 중 안내', detail: '지금 할 일과 남은 길' },
-    { id: 'G4', name: '길을 벗어났을 때', detail: '현재 위치에서 다시 안내' },
+    { id: 'G4', name: '경로 다시 찾기', detail: '현재 위치에서 다시 안내' },
     { id: 'G5', name: '도착', detail: '도착 확인과 다음 탐색' },
   ] },
   { title: '주변 탐색 · 길 안내로 연결', screens: [

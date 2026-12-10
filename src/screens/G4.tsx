@@ -1,59 +1,11 @@
-import { useEffect } from 'react';
-import type { FlowAction, FlowState } from '../app/flow';
-import { afterSpeech, speak, stopSpeech } from '../app/speech';
-import { COPY } from '../copy';
-import { Button } from '../components/Button';
-import { InfoPanel } from '../components/InfoPanel';
-import { TopBar } from '../components/TopBar';
-
-export interface G4Props {
-  state: FlowState;
-  dispatch: React.Dispatch<FlowAction>;
-  captureMode: boolean;
-  onLongPressLogo: () => void;
-}
-
-export function G4({ state, dispatch, captureMode, onLongPressLogo }: G4Props) {
-  useEffect(() => {
-    if (state.soundOn) {
-      speak(COPY.g4.title, {
-        onBlocked: () => dispatch({ type: 'SET_SOUND_BLOCKED', blocked: true }),
-      });
-    }
-    if (captureMode) {
-      return () => stopSpeech();
-    }
-    // '괜찮아요' 안내가 끝까지 나온 뒤 길 안내로 돌아간다
-    const cancelWait = afterSpeech(2000, () => dispatch({ type: 'RETURN_FROM_G4' }));
-    return () => {
-      cancelWait();
-      stopSpeech();
-    };
-  }, [captureMode, dispatch, state.soundOn]);
-
-  return (
-    <div className="screen">
-      <TopBar
-        onLongPressLogo={onLongPressLogo}
-        soundOn={state.soundOn}
-        soundBlocked={state.soundBlocked}
-        onToggleSound={() => {
-          stopSpeech();
-          dispatch({ type: 'TOGGLE_SOUND' });
-        }}
-      />
-
-      <h1 className="screen-title">{COPY.g4.title}</h1>
-
-      <div className="screen-body">
-        <InfoPanel value={COPY.g4.panelValue} note={COPY.g4.panelNote} />
-      </div>
-
-      <div className="screen-actions">
-        <Button variant="secondary" onClick={() => dispatch({ type: 'RETURN_FROM_G4' })}>
-          {COPY.g4.returnNowBtn}
-        </Button>
-      </div>
-    </div>
-  );
+import {useEffect} from 'react';
+import type {FlowAction,FlowState} from '../app/flow';
+import {speak,stopSpeech} from '../app/speech';
+import {Button} from '../components/Button';
+import {TopBar} from '../components/TopBar';
+import '../screens/N1.css';
+export interface G4Props{state:FlowState;dispatch:React.Dispatch<FlowAction>;captureMode:boolean;onLongPressLogo:()=>void}
+export function G4({state,dispatch,captureMode,onLongPressLogo}:G4Props){
+ useEffect(()=>{if(state.soundOn)speak('지금 계신 곳에서 새로운 길을 찾고 있어요');const t=captureMode?undefined:window.setTimeout(()=>dispatch({type:'RETURN_FROM_G4'}),3500);return()=>{if(t!==undefined)window.clearTimeout(t);stopSpeech()}},[state.soundOn,dispatch,captureMode]);
+ return <div className="screen"><TopBar onLongPressLogo={onLongPressLogo} soundOn={state.soundOn} soundBlocked={state.soundBlocked} onToggleSound={()=>dispatch({type:'TOGGLE_SOUND'})}/><div className="n1-loading-body" role="status"><div className="n1-orbit"><img className="n1-orbit-na" src={`${import.meta.env.BASE_URL}logos/navia-symbol-na.svg`} alt=""/><img className="n1-orbit-wing" src={`${import.meta.env.BASE_URL}logos/navia-symbol-wing.svg`} alt=""/></div><h1>지금 계신 곳에서<br/>새로운 길을 찾고 있어요</h1></div><div className="screen-actions"><Button variant="secondary" onClick={()=>dispatch({type:'END_GUIDE'})}>안내 종료</Button></div></div>
 }
