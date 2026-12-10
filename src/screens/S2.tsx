@@ -45,8 +45,8 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
           highlight={highlight}
           checkedTop={state.setupTopDone}
           checkedBottom={state.setupBottomDone}
-          onPressTop={undefined}
-          onPressBottom={undefined}
+          onPressTop={()=>dispatch({type:'PRESS_PHYSICAL_BUTTON',position:'top'})}
+          onPressBottom={()=>dispatch({type:'PRESS_PHYSICAL_BUTTON',position:'bottom'})}
         />
 
         <div className="s2-role-explanation">{description}</div>

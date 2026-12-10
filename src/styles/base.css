@@ -158,27 +158,17 @@ img {
   word-break: keep-all;
 }
 
-/* Mobile full-screen mode */
-@media (max-width: 767px) {
-  .app-shell:not(.capture-mode) {
-    padding: 0;
-    background: var(--paper);
-    align-items: stretch;
-  }
-
-  .app-shell:not(.capture-mode) .phone-frame {
-    width: 100%;
-    height: 100dvh;
-    border: 0;
-    border-radius: 0;
-    box-shadow: none;
-  }
-
-  .demo-only-hint {
-    display: none;
-  }
-}
-
+/* Compact preview: same 360 × 738 content area as desktop (780 minus 42px mock status area).
+   Scale the entire canvas, never reflow individual screens. Tools live outside it. */
+.app-shell.compact-preview{height:100dvh;min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow:hidden;background:var(--paper)}
+.compact-preview .preview-stage{position:relative;flex:1 1 0;min-height:0;min-width:0;width:100%;overflow:hidden}
+.compact-preview .phone-frame{position:absolute;left:50%;top:50%;width:360px;height:738px;padding:0;border:0;border-radius:0;box-shadow:none;transform:translate(-50%,-50%) scale(var(--preview-scale,1));transform-origin:center}
+.compact-preview .phone-viewport{width:360px;height:738px;padding:0;border-radius:0;overflow:hidden}
+.compact-preview .phone-viewport>.screen{flex:1 1 0;min-height:0;max-height:100%;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:none}
+.compact-preview .phone-viewport>.screen>*{flex-shrink:0}
+.compact-preview .phone-viewport>.screen>.screen-body{flex-shrink:1}
+.compact-demo-tools{flex:0 0 44px;display:flex;gap:6px;justify-content:center;align-items:center;padding:0 8px;background:var(--deep);color:var(--on-dark)}
+.compact-demo-tools button{flex:1;max-width:160px;min-height:36px;border:1px solid var(--mint-strong);border-radius:999px;background:transparent;color:var(--on-dark);font-size:13px;white-space:nowrap}
 .app-shell.capture-mode .demo-only-hint {
   display: none;
 }
@@ -197,7 +187,7 @@ img {
 /* LINKY exhibition shell: the same graphite bezel, rounded glass and island,
    scaled from its 1357 x 2870 frame around a 390 x 844 viewport.
    Keep NAVIA's 360 x 780 logical screen and its existing UI tokens. */
-@media (min-width:768px) {
+@media(min-width:1050px) {
   .app-shell:not(.capture-mode) {
     display:grid; grid-template-columns: minmax(220px, 290px) minmax(0,1fr);
     height:100dvh; min-height:0; padding:0; gap:0; overflow:hidden;
@@ -228,12 +218,12 @@ img {
   }
 }
 .preview-stage { min-width:0; }
-@media (max-width:767px) {
+@media(max-width:1049px) {
   .preview-stage { width:100%; }
 }
 
 /* Keep the grid bounded by the browser, not its unscaled phone child. */
-@media (min-width:768px) {
+@media(min-width:1050px) {
   .app-shell:not(.capture-mode) {
     grid-template-rows:minmax(0,1fr);
     align-items:stretch;
@@ -276,7 +266,7 @@ img {
 }
 
 /* Fixed front/back demonstration. App viewport dimensions are unchanged. */
-@media(min-width:768px){
+@media(min-width:1050px){
 .dual-preview .preview-stage .phone-frame{left:50%;transform:translate(-50%,-50%) scale(var(--preview-scale,.75)) translateX(-199px)}
 .rear-stage{position:absolute;top:50%;left:50%;width:376px;height:796px;transform:translate(-50%,-50%) scale(var(--preview-scale,.75)) translateX(199px);transform-origin:center;display:flex;align-items:center;justify-content:center}
 .rear-case{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
@@ -300,9 +290,9 @@ img {
 .prelaunch-progress::after{content:'';display:block;height:100%;background:var(--text);animation:prelaunch-load .85s linear both}
 @keyframes prelaunch-load{from{width:0}to{width:100%}}
 
-@media(min-width:768px){.rear-hotspot.is-highlighted::before{border:2px solid #ffead2;box-shadow:none;background:transparent;filter:drop-shadow(0 0 4px #ffdfb6) drop-shadow(0 0 8px #efad78);animation:navia-edge-glow 1.6s ease-in-out infinite;pointer-events:none}.rear-hotspot--bottom{border-radius:28% 28% 48% 48%}.rear-hotspot--bottom::before{border-radius:inherit!important}}
+@media(min-width:1050px){.rear-hotspot.is-highlighted::before{border:2px solid #ffead2;box-shadow:none;background:transparent;filter:drop-shadow(0 0 4px #ffdfb6) drop-shadow(0 0 8px #efad78);animation:navia-edge-glow 1.6s ease-in-out infinite;pointer-events:none}.rear-hotspot--bottom{border-radius:28% 28% 48% 48%}.rear-hotspot--bottom::before{border-radius:inherit!important}}
 
-@media(min-width:768px){
+@media(min-width:1050px){
 .dual-preview .preview-stage .phone-frame{transform:translate(-50%,-50%) scale(var(--preview-scale,.75)) translateX(-245px)}
 .rear-stage{transform:translate(-50%,-50%) scale(var(--preview-scale,.75)) translateX(245px)}
 /* Original render is 502×670, with the button centers measured within the image. */
@@ -326,7 +316,7 @@ img {
 .prelaunch-install{margin:auto}
 
 /* Use the same device image and coordinate system before and after attachment. */
-@media(min-width:768px){
+@media(min-width:1050px){
 .rear-mounted-device,.rear-attach-target{position:absolute;left:69%;top:25%;width:136px;height:auto;aspect-ratio:117/185;transform:translate(-50%,-50%);padding:0;border:0;background:none;isolation:isolate}
 .rear-mounted-device>img,.rear-attach-target>img{width:100%;height:100%;object-fit:contain;pointer-events:none}
 .rear-loose-device{width:136px}
@@ -348,10 +338,10 @@ img {
 @keyframes navia-icon-open{0%{opacity:0;clip-path:inset(37% 79% 56% 6% round 15px)}1%{opacity:1}100%{opacity:1;clip-path:inset(0 round 0)}}
 
 /* Galaxy S-series Infinity-O front camera; retain the existing logical viewport. */
-@media(min-width:768px){.app-shell:not(.capture-mode) .phone-frame::before{width:12px;height:12px;top:17px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#27343b 0%,#10151a 38%,#08090a 70%);box-shadow:0 0 0 1px #101010;z-index:12}.app-shell:not(.capture-mode) .phone-frame{border-radius:35px}.app-shell:not(.capture-mode) .phone-viewport{border-radius:27px}}
+@media(min-width:1050px){.app-shell:not(.capture-mode) .phone-frame::before{width:12px;height:12px;top:17px;border-radius:50%;background:radial-gradient(circle at 42% 38%,#27343b 0%,#10151a 38%,#08090a 70%);box-shadow:0 0 0 1px #101010;z-index:12}.app-shell:not(.capture-mode) .phone-frame{border-radius:35px}.app-shell:not(.capture-mode) .phone-viewport{border-radius:27px}}
 
 /* Galaxy status indicators sit alongside the centered punch-hole, not below it. */
-@media(min-width:768px){
+@media(min-width:1050px){
 .app-shell:not(.capture-mode) .phone-viewport:has(.prelaunch-phone){padding-top:0}
 .prelaunch-phone{padding-top:0}
 .prelaunch-status{position:absolute;top:8px;left:24px;right:24px;width:auto;height:24px;align-items:center;line-height:18px}
