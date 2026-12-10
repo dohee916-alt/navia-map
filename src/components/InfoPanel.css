@@ -9,8 +9,8 @@
 }
 
 .info-panel__label {
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--fs-meta);
+  line-height: var(--lh-meta);
   font-weight: 500;
   color: var(--text-2);
 }

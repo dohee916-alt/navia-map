@@ -56,8 +56,8 @@
 
 .listening-wrap__label {
   margin: 0;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--text-2);
   text-align: center;
   word-break: keep-all;
