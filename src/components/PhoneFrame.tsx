@@ -14,20 +14,20 @@ export interface PhoneFrameProps {
 }
 export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOpen,onCloseSheet,children,initialAppRequested=false}:PhoneFrameProps){
   const stageRef=useRef<HTMLDivElement>(null);
-  const [wide,setWide]=useState(()=>window.innerWidth>=1100);
-  const [attached,setAttached]=useState(()=>captureMode||initialAppRequested||window.innerWidth<1100);
-  const [opened,setOpened]=useState(()=>captureMode||initialAppRequested||window.innerWidth<1100);
+  const [wide,setWide]=useState(()=>window.innerWidth>=768);
+  const [attached,setAttached]=useState(()=>captureMode||initialAppRequested||window.innerWidth<768);
+  const [opened,setOpened]=useState(()=>captureMode||initialAppRequested||window.innerWidth<768);
   const [installing,setInstalling]=useState(false);
   const installTimer=useRef<number|null>(null);
   const pair=wide&&!captureMode;
   useEffect(()=>{
-    const resize=()=>setWide(window.innerWidth>=1100);
+    const resize=()=>setWide(window.innerWidth>=768);
     window.addEventListener('resize',resize);
     return ()=>window.removeEventListener('resize',resize);
   },[]);
   useEffect(()=>{
     const stage=stageRef.current;if(!stage||captureMode)return;
-    const fit=()=>{const scale=Math.min(1,Math.max(.1,(stage.clientWidth-32)/(pair?774:376)),Math.max(.1,(stage.clientHeight-56)/796));stage.style.setProperty('--preview-scale',String(scale))};
+    const fit=()=>{const scale=Math.min(1,Math.max(.1,(stage.clientWidth-24)/(pair?774:376)),Math.max(.1,(stage.clientHeight-56)/796));stage.style.setProperty('--preview-scale',String(scale))};
     fit();const observer=new ResizeObserver(fit);observer.observe(stage);return ()=>observer.disconnect();
   },[captureMode,pair]);
   useEffect(()=>{if(state.screen!=='S1'){setOpened(true);setAttached(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}},[state.screen]);

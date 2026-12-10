@@ -8,3 +8,10 @@
 .device-product-button:disabled{cursor:default}
 .device-product-check{position:absolute;right:-8px;top:0;background:var(--text);color:white;width:28px;height:28px;border:2px solid var(--paper);border-radius:50%;display:grid;place-items:center}
 @keyframes device-aura{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.1);opacity:1}}
+
+/* Glow only along the circular button edge; no rectangular shadow surface. */
+.device-product-button{appearance:none;-webkit-appearance:none;outline-offset:4px;box-shadow:none;background:transparent;overflow:visible}
+.device-product-button--top{top:31%;width:72%;height:auto;aspect-ratio:1}
+.device-product-button--bottom{top:75%;width:69%;height:34%;border-radius:28% 28% 48% 48%}
+.device-product-button.is-highlighted::before{inset:0;border:2px solid #ffead2;border-radius:inherit;background:transparent;box-shadow:none;filter:drop-shadow(0 0 4px #ffdfb6) drop-shadow(0 0 8px #efad78);animation:navia-edge-glow 1.6s ease-in-out infinite;pointer-events:none}
+@keyframes navia-edge-glow{0%,100%{opacity:.65}50%{opacity:1}}

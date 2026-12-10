@@ -50,11 +50,7 @@ export function S2({ state, dispatch, onLongPressLogo }: S2Props) {
 
   const highlight: 'top' | 'bottom' | 'none' = bothDone
     ? 'none'
-    : state.setupTopDone && readyForBottom
-      ? 'bottom'
-      : !state.setupTopDone
-        ? 'top'
-        : 'none';
+    : state.setupTopDone ? 'bottom' : 'top';
 
   return (
     <div className="screen s2-screen">

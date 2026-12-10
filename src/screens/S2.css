@@ -1,1 +1,7 @@
 .s2-screen{padding-bottom:24px}.s2-screen .top-bar{padding:8px 0 4px}.s2-progress{font-size:var(--fs-meta);line-height:var(--lh-meta);font-weight:600;color:var(--text-2);margin:16px 0 8px}.s2-screen .screen-title{margin:0;word-break:keep-all}.s2-screen .screen-body{flex:1;justify-content:center;align-items:center;gap:18px;padding:20px 0}.s2-screen .device-back__product{width:164px}.s2-role-explanation{text-align:center;font-size:var(--fs-body);line-height:var(--lh-body);word-break:keep-all;color:var(--text-2);max-width:260px}.s2-screen .screen-actions{padding-top:12px}
+/* Reserve the same geometry for each registration state. */
+.s2-screen .screen-title{height:64px;min-height:64px;flex-shrink:0}
+.s2-screen .screen-body{display:grid;grid-template-rows:300px 78px;align-content:center;justify-items:center;flex:1 0 398px;gap:12px;padding:0}
+.s2-screen .device-back{height:300px;padding:0}
+.s2-role-explanation{height:78px;display:grid;place-items:center;margin:0}
+.s2-screen .screen-actions{flex-shrink:0;margin-top:auto}

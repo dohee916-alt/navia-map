@@ -276,7 +276,7 @@ img {
 }
 
 /* Fixed front/back demonstration. App viewport dimensions are unchanged. */
-@media(min-width:1100px){
+@media(min-width:768px){
 .dual-preview .preview-stage .phone-frame{left:50%;transform:translate(-50%,-50%) scale(var(--preview-scale,.75)) translateX(-199px)}
 .rear-stage{position:absolute;top:50%;left:50%;width:376px;height:796px;transform:translate(-50%,-50%) scale(var(--preview-scale,.75)) translateX(199px);transform-origin:center;display:flex;align-items:center;justify-content:center}
 .rear-case{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
@@ -299,3 +299,5 @@ img {
 .prelaunch-progress{width:130px;height:3px;background:var(--mint-strong);overflow:hidden;border-radius:8px}
 .prelaunch-progress::after{content:'';display:block;height:100%;background:var(--text);animation:prelaunch-load .85s linear both}
 @keyframes prelaunch-load{from{width:0}to{width:100%}}
+
+@media(min-width:768px){.rear-hotspot.is-highlighted::before{border:2px solid #ffead2;box-shadow:none;background:transparent;filter:drop-shadow(0 0 4px #ffdfb6) drop-shadow(0 0 8px #efad78);animation:navia-edge-glow 1.6s ease-in-out infinite;pointer-events:none}.rear-hotspot--bottom{border-radius:28% 28% 48% 48%}.rear-hotspot--bottom::before{border-radius:inherit!important}}
