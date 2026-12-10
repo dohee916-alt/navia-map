@@ -1,3 +1,4 @@
+import { Cheonjiin } from '../components/Cheonjiin';
 import { useState } from 'react';
 import { MapPin } from 'lucide-react';
 import type { FlowAction, FlowState } from '../app/flow';
@@ -14,6 +15,7 @@ interface S3Props {
 }
 type Phase = 'intro' | 'confirm' | 'edit';
 export function S3({state, dispatch, onLongPressLogo}: S3Props) {
+  const [keyboard,setKeyboard]=useState(true);
   const [phase,setPhase]=useState<Phase>(state.homeAddress?'confirm':'intro');
   const [permission,setPermission]=useState(false);
   const [address,setAddress]=useState(state.homeAddress||'');
@@ -42,12 +44,13 @@ export function S3({state, dispatch, onLongPressLogo}: S3Props) {
       </>:<>
         <p className="screen-desc">{denied?'위치 정보 없이 집 주소를 직접 등록할 수 있어요.':'돌아갈 집의 주소를 입력해 주세요.'}</p>
         <label className="s3-address-label" htmlFor="navia-home-address">집 주소</label>
-        <textarea id="navia-home-address" className="s3-address-input" rows={3} value={address} onChange={e=>setAddress(e.target.value)} placeholder="도로명 또는 지번 주소"/>
+        <textarea id="navia-home-address" className="s3-address-input" rows={3} onFocus={()=>setKeyboard(true)} value={address} onChange={e=>setAddress(e.target.value)} placeholder="도로명 또는 지번 주소"/>
       </>}
     </div>
     <div className="screen-actions">
       {phase==='intro'?<><Button variant="primary" onClick={()=>setPermission(true)}>계속하기</Button><Button variant="secondary" onClick={()=>{setDenied(true);setAddress('');setPhase('edit')}}>직접 입력할게요</Button></>:phase==='confirm'?<><Button variant="primary" onClick={finish}>네, 맞아요</Button><Button variant="secondary" onClick={()=>setPhase('edit')}>고칠게요</Button></>:<><Button variant="primary" disabled={!address.trim()} onClick={finish}>등록하기</Button><Button variant="secondary" onClick={back}>뒤로</Button></>}
     </div>
+    {phase==='edit'&&keyboard&&<Cheonjiin value={address} onChange={setAddress} onClose={()=>setKeyboard(false)}/>}
     {permission&&<div className="s3-permission-overlay"><div className="s3-permission-dialog" role="dialog" aria-modal="true" aria-label="위치 접근 권한">
       <MapPin size={28} strokeWidth={1.6}/>
       <strong>나비아에서 기기의 위치에<br/>접근하도록 허용하시겠습니까?</strong>

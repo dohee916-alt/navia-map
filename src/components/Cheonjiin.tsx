@@ -1,5 +1,5 @@
 import {useState,useRef} from 'react';
-import {Delete} from 'lucide-react';
+import {Delete, ChevronDown, ArrowRight, Space, Mic, Settings, Smile} from 'lucide-react';
 import './Cheonjiin.css';
 const L=Array.from('ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ');
 const V=Array.from('ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ');
@@ -9,7 +9,7 @@ const groups=['ㄱㅋㄲ','ㄴㄹ','ㄷㅌㄸ','ㅂㅍㅃ','ㅅㅎㅆ','ㅈㅊ�
 type S={done:string;l:string;v:string;t:string};
 const empty=(done=''):S=>({done,l:'',v:'',t:''});
 function render(s:S){const v=vowels[s.v];return s.done+(s.l&&v&&L.includes(s.l)&&T.includes(s.t)?String.fromCharCode(44032+(L.indexOf(s.l)*21+V.indexOf(v))*28+T.indexOf(s.t)):s.l+(v||s.v)+s.t)}
-export function Cheonjiin({value,onChange}:{value:string;onChange:(v:string)=>void}){
+export function Cheonjiin({value,onChange,onClose,onSubmit}:{value:string;onChange:(v:string)=>void;onClose:()=>void;onSubmit?:()=>void}){
  const [s,setS]=useState<S>(()=>empty(value));const [numeric,setNumeric]=useState(false);const last=useRef({key:'',time:0});
  const update=(n:S)=>{setS(n);onChange(render(n))};
  const key=(k:string)=>{
@@ -30,5 +30,14 @@ export function Cheonjiin({value,onChange}:{value:string;onChange:(v:string)=>vo
  update(n);
  };
  const keys=numeric?['1','2','3','4','5','6','7','8','9','0']:['ㅣ','ㆍ','ㅡ',...groups];
- return <div className="cheonjiin" aria-label="천지인 키보드">{keys.slice(0,3).map(k=><button type="button" key={k} onClick={()=>key(k)}>{k}</button>)}<button type="button" className="cheonjiin-util" aria-label="지우기" onClick={()=>key('delete')}><Delete size={23}/></button>{keys.slice(3,9).map(k=><button type="button" key={k} onClick={()=>key(k)}>{Array.from(k).slice(0,2).join(' ')}</button>).reduce<React.ReactNode[]>((a,b,i)=>{a.push(b);if(i===2)a.push(<button type="button" key="num" className="cheonjiin-util" onClick={()=>setNumeric(v=>!v)}>{numeric?'한글':'123'}</button>);if(i===5)a.push(<button type="button" key="space" className="cheonjiin-util" onClick={()=>key('space')}>띄어쓰기</button>);return a},[])}<button type="button" onClick={()=>key(keys[9])}>{Array.from(keys[9]).slice(0,2).join(' ')}</button><button type="button" className="cheonjiin-space" onClick={()=>{update(empty(render(s)));last.current={key:'',time:0}}}>다음 글자</button></div>;
+ const charKey=(k:string)=><button type="button" key={k} onClick={()=>key(k)}>{k==='ㆍ'?'·':Array.from(k).slice(0,2).join(' ')}</button>;
+ const commit=()=>{update(empty(render(s)));last.current={key:'',time:0}};
+ return <div className="cheonjiin" aria-label="시연용 삼성 천지인 키보드">
+ <div className="cheonjiin-toolbar" aria-hidden="true"><Smile size={19}/><span>GIF</span><Settings size={19}/><Mic size={19}/></div>
+ <div className="cheonjiin-keys">
+ {keys.slice(0,3).map(charKey)}<button type="button" className="cheonjiin-util" aria-label="지우기" onClick={()=>key('delete')}><Delete size={23}/></button>
+ {keys.slice(3,6).map(charKey)}<button type="button" className="cheonjiin-util" onClick={()=>{commit();setNumeric(v=>!v)}}>{numeric?'한글':'!#1'}</button>
+ {keys.slice(6,9).map(charKey)}<button type="button" className="cheonjiin-util" aria-label="다음 글자" onClick={commit}><ArrowRight size={23}/></button>
+ {charKey(keys[9])}<button type="button" className="cheonjiin-space" aria-label="띄어쓰기" onClick={()=>key('space')}><Space size={25}/><small>한국어</small></button><button type="button" className="cheonjiin-enter" onClick={()=>{commit();onSubmit?.();if(!onSubmit)onClose()}}>완료</button>
+ </div><div className="cheonjiin-nav"><button type="button" aria-label="키보드 내리기" onClick={onClose}><ChevronDown size={22}/></button><span/></div></div>;
 }

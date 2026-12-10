@@ -3,6 +3,7 @@ import type { FlowAction, FlowState } from '../app/flow';
 import { afterSpeech, speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
 import { DEFAULT_DESTINATION, DEMO_SUPPORT, DEMO_NEARBY_PLACES } from '../demo';
+import { Cheonjiin } from '../components/Cheonjiin';
 import { Keyboard, Mic, Send } from 'lucide-react';
 import { Button } from '../components/Button';
 import { ListeningRing } from '../components/ListeningRing';
@@ -18,6 +19,7 @@ export interface G1Props {
 
 export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
   const [typing,setTyping]=useState(false);
+  const [keyboard,setKeyboard]=useState(true);
   const [query,setQuery]=useState('');
   const [reply,setReply]=useState('');
   const [phase, setPhase] = useState<'idle' | 'listening' | 'heard'>('idle');
@@ -98,8 +100,8 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [state.g1DemoTrigger]);
 
-  const sendRequest = (e: React.FormEvent) => {
-    e.preventDefault();
+  const sendRequest = (e?: React.FormEvent) => {
+    e?.preventDefault();
     if (!query.trim()) return;
     const dest=[DEFAULT_DESTINATION,...DEMO_NEARBY_PLACES.map(p=>p.destination)].find(p=>query.includes(p.name)||(p.id==='aramnuri'&&query.includes('아람누리')));
     if (!dest) {setReply('어느 곳으로 가고 싶으신가요? 장소 이름을 함께 알려 주세요.');return;}
@@ -126,7 +128,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
       <h1 className="screen-title">{COPY.g1.title}</h1>
 
       <div className="g1-center">
-        {typing?<div className="g1-text-entry"><p className="g1-assistant-prompt">말로 하기 어려우시면<br/>글로 편하게 알려 주세요.</p><form onSubmit={sendRequest}><label className="g1-message-label" htmlFor="navia-message">나비아에게 이야기하기</label><div className="g1-message-field"><textarea id="navia-message" rows={3} autoFocus inputMode="text" value={query} onChange={e=>{setQuery(e.target.value);setReply('')}} placeholder="하고 싶은 말을 입력해 주세요"/><button type="submit" aria-label="보내기" disabled={!query.trim()}><Send size={23}/></button></div></form>{reply&&<p className="small-note" role="status">{reply}</p>}</div>:<ListeningRing
+        {typing?<div className="g1-text-entry"><p className="g1-assistant-prompt">말로 하기 어려우시면<br/>글로 편하게 알려 주세요.</p><form onSubmit={sendRequest}><label className="g1-message-label" htmlFor="navia-message">나비아에게 이야기하기</label><div className="g1-message-field"><textarea id="navia-message" rows={3} autoFocus inputMode="text" onFocus={()=>setKeyboard(true)} value={query} onChange={e=>{setQuery(e.target.value);setReply('')}} placeholder="하고 싶은 말을 입력해 주세요"/><button type="submit" aria-label="보내기" disabled={!query.trim()}><Send size={23}/></button></div></form>{reply&&<p className="small-note" role="status">{reply}</p>}</div>:<ListeningRing
           listening={phase === 'listening'}
           label={label}
           transcript={transcript}
@@ -138,11 +140,12 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
         {!typing&&<Button variant="primary" onClick={()=>{clearTimers();stopSpeech();dispatch({type:'NAVIGATE',to:'N1'})}}>가볼 만한 곳 추천받기</Button>}
         <Button
           variant="secondary"
-          onClick={() => {clearTimers();stopSpeech();startedRef.current=false;setPhase('idle');setTyping(v=>!v);}}
+          onClick={() => {clearTimers();stopSpeech();startedRef.current=false;setPhase('idle');setKeyboard(true);setTyping(v=>!v);}}
         >
           {typing?<Mic size={22}/>:<Keyboard size={22}/>} {typing?'음성으로 말하기':'글로 이야기하기'}
         </Button>
       </div>
+      {typing&&keyboard&&<Cheonjiin value={query} onChange={v=>{setQuery(v);setReply('')}} onClose={()=>setKeyboard(false)} onSubmit={()=>sendRequest()}/>}
     </div>
   );
 }

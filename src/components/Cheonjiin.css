@@ -1,1 +1,22 @@
-.cheonjiin{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.85fr);gap:6px;padding:10px 0;background:var(--sunken);border-radius:16px}.cheonjiin button{min-height:49px;border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--text);font-size:21px;font-weight:500;padding:0;display:flex;align-items:center;justify-content:center}.cheonjiin button:active{background:var(--mint-strong)}.cheonjiin .cheonjiin-util{font-size:14px;background:var(--mint)}.cheonjiin .cheonjiin-space{grid-column:span 3;font-size:16px;background:var(--mint)}
+.cheonjiin{display:none}
+@media(min-width:768px){
+.phone-viewport:has(.cheonjiin){position:relative}
+.cheonjiin{position:relative;display:block;flex-shrink:0;margin:0 -24px -24px;padding:0 5px;background:#e4e5e8;color:#24262a;font-family:var(--font-sans);box-shadow:0 -1px 0 #c9cbd0;z-index:15}
+.cheonjiin-toolbar{height:35px;display:flex;align-items:center;justify-content:space-evenly;font-size:12px;color:#555963}
+.cheonjiin-keys{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,.85fr);gap:5px}
+.cheonjiin-keys button{height:43px;min-height:43px;border:0;border-radius:7px;background:#fff;color:#24262a;font-size:21px;font-weight:500;padding:0;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 1px #0002}
+.cheonjiin-keys button:active{background:#c9ced8}
+.cheonjiin-keys .cheonjiin-util{font-size:15px;background:#cbd0d7}
+.cheonjiin-keys .cheonjiin-space{grid-column:span 2;gap:6px;font-size:16px}.cheonjiin-space small{font-size:13px;color:#646871}
+.cheonjiin-keys .cheonjiin-enter{background:#cbd0d7;color:#1c4387;font-size:16px}
+.cheonjiin-nav{height:32px;display:flex;align-items:center;justify-content:center;position:relative}
+.cheonjiin-nav button{position:absolute;left:12px;top:0;height:32px;width:40px;display:grid;place-items:center;border:0;background:none;color:#555963}
+.cheonjiin-nav>span{height:4px;width:110px;background:#646871;border-radius:99px}
+.screen:has(.cheonjiin){padding-bottom:24px!important}
+.g1-screen:has(.cheonjiin) .g1-center{flex:1 1 auto;padding-top:8px;padding-bottom:0}
+.g1-screen:has(.cheonjiin) .g1-assistant-prompt{display:none}
+.g1-screen:has(.cheonjiin) .screen-actions{margin-top:0;padding-top:8px;padding-bottom:12px}
+.g1-screen:has(.cheonjiin) .g1-message-field textarea{min-height:48px;height:56px}
+.n1-screen:has(.cheonjiin) .screen-body{flex:1 1 auto;min-height:0;overflow-y:auto}
+.n1-screen:has(.cheonjiin) .screen-actions{padding-top:8px;padding-bottom:12px}
+}
