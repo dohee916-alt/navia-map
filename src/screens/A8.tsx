@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import type { FlowAction, FlowState } from '../app/flow';
 import { COPY } from '../copy';
 import { DEMO_AS } from '../demo';
@@ -18,7 +19,8 @@ export function A8({ state, dispatch, onLongPressLogo }: A8Props) {
   const arrived = state.asStep >= steps.length - 1;
 
   return (
-    <div className="screen">
+    <div className="screen as-screen as-8">
+      <ServiceTextLayout/>
       <TopBar
         onBack={
           state.history.length > 0
@@ -36,6 +38,8 @@ export function A8({ state, dispatch, onLongPressLogo }: A8Props) {
       </div>
 
       <div className="screen-actions">
+        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
         {arrived ? (
           <Button variant="primary" onClick={() => dispatch({ type: 'ENTER_A9' })}>
             {COPY.a8.receivedBtn}
@@ -45,7 +49,6 @@ export function A8({ state, dispatch, onLongPressLogo }: A8Props) {
             {COPY.a8.homeBtn}
           </Button>
         )}
-        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
       </div>
     </div>
   );

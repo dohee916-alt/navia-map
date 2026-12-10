@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import type { FlowAction, FlowState } from '../app/flow';
 import { COPY } from '../copy';
 import { Button } from '../components/Button';
@@ -15,7 +16,8 @@ export function A3({ state, dispatch, onLongPressLogo }: A3Props) {
   const isOk = state.checkResult === 'ok';
 
   return (
-    <div className="screen">
+    <div className="screen as-screen as-3">
+      <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{isOk ? COPY.a3.okTitle : COPY.a3.ngTitle}</h1>
@@ -28,6 +30,8 @@ export function A3({ state, dispatch, onLongPressLogo }: A3Props) {
       </div>
 
       <div className="screen-actions">
+        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
         {isOk ? (
           <>
             <Button variant="primary" onClick={() => dispatch({ type: 'CANCEL_AS' })}>
@@ -43,7 +47,6 @@ export function A3({ state, dispatch, onLongPressLogo }: A3Props) {
           </Button>
         )}
         <Button variant="text" onClick={()=>dispatch({type:'NAVIGATE',to:'A2',pushHistory:false})}>다시 점검하기</Button>
-        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
       </div>
     </div>
   );

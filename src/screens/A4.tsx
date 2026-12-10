@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import type { FlowAction, FlowState } from '../app/flow';
 import { COPY } from '../copy';
 import { DEMO_DEVICE } from '../demo';
@@ -28,7 +29,8 @@ export function A4({ state, dispatch, onLongPressLogo }: A4Props) {
           : COPY.a4.reasonExpired(DEMO_DEVICE.warrantyEndOut);
 
   return (
-    <div className="screen">
+    <div className="screen as-screen as-4">
+      <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{isFree ? COPY.a4.freeTitle : COPY.a4.paidTitle}</h1>
@@ -39,6 +41,8 @@ export function A4({ state, dispatch, onLongPressLogo }: A4Props) {
       </div>
 
       <div className="screen-actions">
+        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
         {isFree ? (
           <Button variant="primary" onClick={() => dispatch({ type: 'ENTER_A7' })}>
             {COPY.a4.freeBtn}
@@ -48,7 +52,6 @@ export function A4({ state, dispatch, onLongPressLogo }: A4Props) {
             {COPY.a4.paidBtn}
           </Button>
         )}
-        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
       </div>
     </div>
   );

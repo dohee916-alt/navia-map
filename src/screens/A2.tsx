@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import { useEffect, useState } from 'react';
 import type { FlowAction } from '../app/flow';
 import { COPY } from '../copy';
@@ -29,7 +30,8 @@ export function A2({ dispatch, captureMode, onLongPressLogo }: A2Props) {
   }, [captureMode, dispatch, seconds, started]);
 
   return (
-    <div className="screen a2-screen">
+    <div className="screen as-screen as-2 a2-screen">
+      <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{COPY.a2.title}</h1>
@@ -46,8 +48,9 @@ export function A2({ dispatch, captureMode, onLongPressLogo }: A2Props) {
       </div>
 
       <div className="screen-actions">
-        {!started&&<Button variant="primary" onClick={()=>{setSeconds(10);setStarted(true)}}>준비됐어요</Button>}
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
+        {!started&&<Button variant="primary" onClick={()=>{setSeconds(10);setStarted(true)}}>준비됐어요</Button>}
       </div>
     </div>
   );

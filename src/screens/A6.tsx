@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import { useState } from 'react';
 import { Copy } from 'lucide-react';
 import type { FlowAction, FlowState } from '../app/flow';
@@ -35,7 +36,8 @@ export function A6({ state, dispatch, onLongPressLogo }: A6Props) {
   };
 
   return (
-    <div className="screen a6-screen">
+    <div className="screen as-screen as-6 a6-screen">
+      <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{COPY.a6.title}</h1>
@@ -61,8 +63,9 @@ export function A6({ state, dispatch, onLongPressLogo }: A6Props) {
       </div>
 
       <div className="screen-actions">
-        {sent?<><p className="small-note">입금 확인을 기다리고 있어요. 확인되면 문자로 알려 드려요.</p><Button variant="secondary" onClick={handleSent}>입금 확인 완료 (시연)</Button></>:<Button variant="primary" onClick={()=>setSent(true)}>{COPY.a6.sentBtn}</Button>}
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
+        {sent?<><p className="small-note">입금 확인을 기다리고 있어요. 확인되면 문자로 알려 드려요.</p><Button variant="secondary" onClick={handleSent}>입금 확인 완료 (시연)</Button></>:<Button variant="primary" onClick={()=>setSent(true)}>{COPY.a6.sentBtn}</Button>}
       </div>
     </div>
   );

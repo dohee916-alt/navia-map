@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import { useState } from 'react';
 import { Button } from '../components/Button';
 import type { FlowAction, FlowState } from '../app/flow';
@@ -24,7 +25,8 @@ export function A5({ state, dispatch, onLongPressLogo }: A5Props) {
   };
 
   return (
-    <div className="screen">
+    <div className="screen as-screen as-5">
+      <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{COPY.a5.title}</h1>
@@ -43,8 +45,9 @@ export function A5({ state, dispatch, onLongPressLogo }: A5Props) {
       </div>
 
       <div className="screen-actions">
-        {confirm&&<><p className="small-note">교체 비용 9,900원 · 네이버페이 결제 확인 후 진행해요.</p><Button variant="primary" onClick={handleNaverPay}>결제 완료 (시연)</Button></>}
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
+        {confirm&&<><p className="small-note">교체 비용 9,900원 · 네이버페이 결제 확인 후 진행해요.</p><Button variant="primary" onClick={handleNaverPay}>결제 완료 (시연)</Button></>}
       </div>
     </div>
   );

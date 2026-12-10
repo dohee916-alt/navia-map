@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import { Check } from 'lucide-react';
 import type { FlowAction, FlowState } from '../app/flow';
 import { COPY } from '../copy';
@@ -16,7 +17,8 @@ export interface A9Props {
 export function A9({ state, dispatch, onLongPressLogo }: A9Props) {
   if (!state.a9Registered) {
     return (
-      <div className="screen a9-screen">
+      <div className="screen as-screen as-9 a9-screen">
+      <ServiceTextLayout/>
         <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
         <h1 className="screen-title">{COPY.a9.waitTitle}</h1>
@@ -34,13 +36,15 @@ export function A9({ state, dispatch, onLongPressLogo }: A9Props) {
 
         <div className="screen-actions">
           <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
         </div>
       </div>
     );
   }
 
   return (
-    <div className="screen a9-screen">
+    <div className="screen as-screen as-9 a9-screen">
+      <ServiceTextLayout/>
       <TopBar onLongPressLogo={onLongPressLogo} />
 
       <div className="a9-center">
@@ -53,10 +57,11 @@ export function A9({ state, dispatch, onLongPressLogo }: A9Props) {
       </div>
 
       <div className="screen-actions">
+        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
         <Button variant="primary" onClick={() => dispatch({ type: 'FINISH_AS_RENEWAL' })}>
           {COPY.a9.doneBtn}
         </Button>
-        <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
       </div>
     </div>
   );

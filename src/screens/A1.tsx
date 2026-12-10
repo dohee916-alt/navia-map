@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import type { FlowAction } from '../app/flow';
 import { COPY } from '../copy';
 import { CallLink } from '../components/CallLink';
@@ -11,7 +12,8 @@ export interface A1Props {
 
 export function A1({ dispatch, onLongPressLogo }: A1Props) {
   return (
-    <div className="screen">
+    <div className="screen as-screen as-1">
+      <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{COPY.a1.title}</h1>
@@ -42,6 +44,7 @@ export function A1({ dispatch, onLongPressLogo }: A1Props) {
 
       <div className="screen-actions">
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
       </div>
     </div>
   );

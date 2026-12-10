@@ -1,3 +1,4 @@
+import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import { useState } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
 import { COPY } from '../copy';
@@ -17,7 +18,8 @@ export function A7({ state, dispatch, onLongPressLogo }: A7Props) {
   const [confirmed,setConfirmed]=useState(false);
   const [address,setAddress]=useState(state.homeAddress || DEMO_USER.address);
   return (
-    <div className="screen a7-screen">
+    <div className="screen as-screen as-7 a7-screen">
+      <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
       <h1 className="screen-title">{COPY.a7.title}</h1>
@@ -38,8 +40,9 @@ export function A7({ state, dispatch, onLongPressLogo }: A7Props) {
       </div>
 
       <div className="screen-actions">
-        <Button variant="primary" disabled={!address.trim()} onClick={()=>confirmed?dispatch({type:'ENTER_A8',step:1}):setConfirmed(true)}>{confirmed?'수거 진행 확인':COPY.a7.postedBtn}</Button>
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
+
+        <Button variant="primary" disabled={!address.trim()} onClick={()=>confirmed?dispatch({type:'ENTER_A8',step:1}):setConfirmed(true)}>{confirmed?'수거 진행 확인':COPY.a7.postedBtn}</Button>
       </div>
     </div>
   );
