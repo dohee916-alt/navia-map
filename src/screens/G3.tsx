@@ -8,7 +8,7 @@ import {
   segmentMeters,
   turnAtStep,
 } from '../app/route';
-import { speak, stopSpeech, afterSpeech } from '../app/speech';
+import { speak, stopSpeech } from '../app/speech';
 import { COPY } from '../copy';
 import { getGuideRoute } from '../demo';
 import { Button } from '../components/Button';
@@ -59,23 +59,25 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       });
     }
     let raf = 0;
-    let cancelFinish: (()=>void)|undefined;
+    let finishTimer = 0;
     const t0 = performance.now();
     const tick = (now: number) => {
       const u = Math.min(1, (now - t0) / ORIENT_MS);
       const eased = 1 - (1 - u) ** 3;
       setOrientLeft(ORIENT_START_OFFSET * (1 - eased));
-      if (u < 1) {
+      if (ORIENT_START_OFFSET * (1 - eased) >= 4 && u < 1) {
         raf = requestAnimationFrame(tick);
       } else {
-        // 앞 안내가 끝까지 나온 뒤 '좋아요'를 말하고, 그 말도 끝나면 첫 안내로 넘어간다
-        cancelFinish=afterSpeech(0,()=>{if(state.soundOn)speak(COPY.g3.orientDoneSpeak);cancelFinish=afterSpeech(500,()=>dispatch({type:'SET_ORIENTED'}));});
+        // Alignment confirmation starts immediately and never waits for the speech engine.
+        setOrientLeft(0);
+        if (state.soundOn) speak(COPY.g3.orientDoneSpeak);
+        finishTimer = window.setTimeout(() => dispatch({ type: 'SET_ORIENTED' }), 1000);
       }
     };
     raf = requestAnimationFrame(tick);
     return () => {
       cancelAnimationFrame(raf);
-      cancelFinish?.();
+      window.clearTimeout(finishTimer);
       stopSpeech();
     };
     // 방향 맞추기는 안내를 시작할 때 한 번
