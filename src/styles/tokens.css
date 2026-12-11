@@ -39,14 +39,14 @@
   --font-sans: 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
   --fs-step: 1.75rem; /* 28 / 36 */
   --lh-step: 2.25rem;
-  --fs-title: 1.5rem; /* 24 / 32 */
-  --lh-title: 2rem;
-  --fs-body: 1.125rem; /* 18 / 26 */
-  --lh-body: 1.625rem;
-  --fs-small: 1rem; /* 16 / 23 */
-  --lh-small: 1.4375rem;
-  --fs-meta: .875rem; /* 14 / 20, nonessential metadata only */
-  --lh-meta: 1.25rem;
+  --fs-title: 1.75rem; /* 28 / 36 */
+  --lh-title: 2.25rem;
+  --fs-body: 1.25rem; /* 20 / 29 */
+  --lh-body: 1.8125rem;
+  --fs-small: 1.125rem; /* 18 / 26 */
+  --lh-small: 1.625rem;
+  --fs-meta: 1rem; /* 16 / 23, nonessential metadata only */
+  --lh-meta: 1.4375rem;
 
   /* Spacing */
   --sp-1: 4px;

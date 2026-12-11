@@ -11,15 +11,15 @@
 .s3-screen .screen-actions{flex-shrink:0;margin-top:auto}
 .s3-permission-overlay{position:absolute;inset:0;z-index:30;background:#0006;display:grid;place-items:center;padding:20px}
 .s3-permission-dialog{background:#fff;border-radius:24px;width:100%;padding:24px 16px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;color:#202423;gap:12px;box-shadow:0 8px 32px #0002}
-.s3-permission-dialog strong{font-size:18px;line-height:25px;word-break:keep-all}
-.s3-permission-dialog p{font-size:14px;line-height:20px;margin:0 0 8px;color:#555;word-break:keep-all}
-.s3-permission-dialog button{border:0;border-top:1px solid #eee;background:transparent;width:100%;min-height:48px;color:#1f504a;font:inherit;font-size:16px;font-weight:600}
+.s3-permission-dialog strong{font-size:20px;line-height:28px;word-break:keep-all}
+.s3-permission-dialog p{font-size:16px;line-height:26px;margin:0 0 8px;color:#555;word-break:keep-all}
+.s3-permission-dialog button{border:0;border-top:1px solid #eee;background:transparent;width:100%;min-height:48px;color:#1f504a;font:inherit;font-size:18px;font-weight:600}
 
 .s3-screen .screen-title{display:block;height:64px;min-height:64px;line-height:var(--lh-title)}
 .s3-body{justify-content:flex-start;padding-top:24px}
 .s3-location-symbol{margin-top:20px}
 .s3-permission-dialog{gap:12px}
-.s3-permission-dialog button{display:flex;align-items:center;justify-content:center;height:48px;min-height:48px;padding:0 8px;line-height:22px;flex:none}
+.s3-permission-dialog button{display:flex;align-items:center;justify-content:center;height:48px;min-height:48px;padding:0 8px;line-height:24px;flex:none}
 .s3-permission-dialog button+button{margin-top:-12px}
 
 .s3-intro .s3-body,.s3-confirm .s3-body{justify-content:center;padding:0 0 24px;gap:20px}.s3-intro .s3-location-symbol{margin:0}.s3-intro .s3-explanation{word-break:normal;line-height:1.5}

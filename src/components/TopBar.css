@@ -5,7 +5,7 @@
 .top-bar__sound{color:var(--text-2);margin:0 -8px 0 0}
 .top-bar__back:hover,.top-bar__sound:hover{background:var(--sunken)}
 .top-bar__symbol{width:36px;height:36px;object-fit:contain}
-.top-bar__title{position:absolute;left:56px;right:56px;top:8px;height:56px;display:grid;place-items:center;font-size:18px;font-weight:600;line-height:24px;margin:0;pointer-events:none;text-align:center}
+.top-bar__title{position:absolute;left:56px;right:56px;top:8px;height:56px;display:grid;place-items:center;font-size:20px;font-weight:600;line-height:28px;margin:0;pointer-events:none;text-align:center}
 .h1-screen .top-bar__logo-btn{width:65px;min-width:65px;margin-left:0;justify-content:flex-start}
 .h1-screen .top-bar__symbol{width:58px;height:48px;object-fit:contain;object-position:left center}
 .h1-screen .top-bar__sound[aria-label="설정"]{margin-right:-14px}
