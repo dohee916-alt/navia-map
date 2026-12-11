@@ -76,6 +76,7 @@ export interface FlowState {
   wingPinned: boolean;
   speechTrigger: number;
   g1DemoTrigger: number;
+  voiceHeld: boolean;
   setupTopDone: boolean;
   setupBottomDone: boolean;
   checkResult: 'idle' | 'ok' | 'ng';
@@ -90,6 +91,7 @@ export type FlowAction =
   | { type:'OPEN_VISIT_REVIEW';visit:VisitedPlace }
   | { type: 'TOGGLE_SAVED_PLACE'; id:string }
   | { type: 'SAVE_VISIT_FEEDBACK'; feedback:VisitFeedback }
+  | {type:'VOICE_HOLD';held:boolean}
   | { type: 'PRESS_PHYSICAL_BUTTON'; position: 'top' | 'bottom' }
   | { type: 'OPEN_APP_ICON' }
   | { type: 'END_GUIDE' }
@@ -180,6 +182,7 @@ export function createInitialState(search = ''): FlowState {
     wingPinned: params.get('wing') === '1',
     speechTrigger: 0,
     g1DemoTrigger: 0,
+    voiceHeld:false,
     setupTopDone: false,
     setupBottomDone: false,
     checkResult: checkParam === 'ng' ? 'ng' : checkParam === 'ok' ? 'ok' : 'idle',
@@ -260,6 +263,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       };
     }
 
+    case 'VOICE_HOLD':return {...state,voiceHeld:action.held&&state.screen==='G1'&&state.soundOn};
     case 'PRESS_PHYSICAL_BUTTON': {
       if (state.screen === 'S1' || state.screen === 'S3') return state;
       if (state.screen === 'S2') {

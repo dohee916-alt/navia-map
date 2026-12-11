@@ -70,7 +70,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
   }, [dispatch, finishVoiceFlow, state.soundOn]);
 
   useEffect(() => {
-    if(typing)return;
+    if(typing||state.voiceHeld)return;
     if (state.soundOn) {
       speak(COPY.g1.speakPrompt, {
         onBlocked: () => dispatch({ type: 'SET_SOUND_BLOCKED', blocked: true }),
@@ -110,7 +110,12 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
     dispatch({type:'SELECT_DESTINATION',destinationId:dest.id});
     dispatch({type:'NAVIGATE',to:'G2'});
   };
-  const label = phase === 'heard' ? '이렇게 들었어요' : phase === 'listening' ? '말씀해 주세요' : COPY.g1.idleLabel;
+  const wasHeld=useRef(false);
+  useEffect(()=>{
+    if(state.voiceHeld){wasHeld.current=true;clearTimers();stopSpeech();startedRef.current=true;setTyping(false);setPhase('listening');}
+    else if(wasHeld.current){wasHeld.current=false;clearTimers();setPhase('heard');dispatch({type:'SELECT_DESTINATION',destinationId:DEFAULT_DESTINATION.id});if(state.soundOn)speak(COPY.g1.heardSpeak(DEFAULT_DESTINATION.name));navTimerRef.current=afterSpeech(1000,finishVoiceFlow);}
+  },[state.voiceHeld]);
+  const label = phase === 'heard' ? '이렇게 들었어요' : phase === 'listening' ? '음성 활성화 · 말씀해 주세요' : COPY.g1.idleLabel;
   const transcript = phase === 'heard' ? DEMO_SUPPORT.speechSample : undefined;
 
   return (

@@ -45,6 +45,12 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
     }
     dispatch({type:'PRESS_PHYSICAL_BUTTON',position});
   };
+  const holdTimer=useRef<number|null>(null);
+  const held=useRef(false);
+  const suppressClick=useRef(false);
+  const clearHold=(cancel=false)=>{if(holdTimer.current!==null){window.clearTimeout(holdTimer.current);holdTimer.current=null;}if(held.current){held.current=false;suppressClick.current=true;dispatch({type:'VOICE_HOLD',held:false});}else if(cancel)suppressClick.current=true;};
+  useEffect(()=>{const release=()=>clearHold(true);window.addEventListener('blur',release);return()=>{window.removeEventListener('blur',release);if(holdTimer.current!==null)window.clearTimeout(holdTimer.current);};},[]);
+  const topHold={onPointerDown:(e:React.PointerEvent<HTMLButtonElement>)=>{suppressClick.current=false;if(state.screen!=='G1'||!state.soundOn)return;e.currentTarget.setPointerCapture(e.pointerId);holdTimer.current=window.setTimeout(()=>{held.current=true;dispatch({type:'VOICE_HOLD',held:true});},300);},onPointerUp:()=>clearHold(),onPointerCancel:()=>clearHold(true),onLostPointerCapture:()=>clearHold(),onContextMenu:(e:React.MouseEvent)=>e.preventDefault(),onClick:()=>{if(suppressClick.current){suppressClick.current=false;return;}press('top');}};
   const panelDispatch:React.Dispatch<FlowAction>=action=>{
     if(action.type==='JUMP_TO_SCREEN'||action.type==='OPEN_APP_ICON'){setAttached(true);setOpened(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
     if(action.type==='RESET'&&pair){setAttached(false);setOpened(false);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
@@ -68,7 +74,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
         <div className="rear-case" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='navia')setAttached(true)}}>
           <img className="rear-case-image" src={`${import.meta.env.BASE_URL}products/navia-case.png`} alt="민트색 다이어리 케이스 뒷면"/>
           {!attached?<button className="rear-attach-target" aria-label="나비아 부착 위치" onClick={()=>setAttached(true)}><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt=""/></button>: <div className="rear-mounted-device"><img src={`${import.meta.env.BASE_URL}products/navia-device.png`} alt="부착된 나비아 기기"/>
-            <button className={`rear-hotspot rear-hotspot--top${active==='top'||active==='both'?' is-highlighted':''}`} aria-label="나비 버튼 · 길 안내" onClick={()=>press('top')}/>
+            <button className={`rear-hotspot rear-hotspot--top${active==='top'||active==='both'||state.voiceHeld?' is-highlighted':''}`} aria-label="나비 버튼 · 길 안내" {...topHold}/>
             <button className={`rear-hotspot rear-hotspot--bottom${active==='bottom'||active==='both'?' is-highlighted':''}`} aria-label="돋보기 버튼 · 장소 탐색" onClick={()=>press('bottom')}/>
           </div>}
         </div>
@@ -77,7 +83,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
         <p className="rear-caption">{!attached?'기기를 휴대폰 뒷면에 부착해 보세요':!opened?'나비 버튼을 눌러 앱을 열어 보세요':'나비 버튼 · 길 안내 / 돋보기 버튼 · 장소 탐색'}</p>
       </div>}
     </div>
-    {!captureMode&&!pair&&<div className="compact-demo-tools"><button type="button" onClick={()=>press('top')} aria-label="나비 버튼 · 길 안내">나비 버튼</button><button type="button" onClick={()=>press('bottom')} aria-label="돋보기 버튼 · 장소 탐색">돋보기 버튼</button><button type="button" onClick={()=>setCompactTools(v=>!v)} aria-expanded={compactTools}>화면 목록</button></div>}
+    {!captureMode&&!pair&&<div className="compact-demo-tools"><button type="button" {...topHold} aria-label="나비 버튼 · 길 안내">나비 버튼</button><button type="button" onClick={()=>press('bottom')} aria-label="돋보기 버튼 · 장소 탐색">돋보기 버튼</button><button type="button" onClick={()=>setCompactTools(v=>!v)} aria-expanded={compactTools}>화면 목록</button></div>}
     {!captureMode&&(sheetOpen||compactTools)&&<DemoPanel state={state} dispatch={panelDispatch} variant="sheet" onClose={()=>{setCompactTools(false);onCloseSheet()}}/>}
   </div>;
 }
