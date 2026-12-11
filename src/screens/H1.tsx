@@ -31,12 +31,10 @@ export function H1({ state, dispatch, onLongPressLogo }: H1Props) {
         <button type="button" className="h1-outing h1-outing--guide" onClick={()=>dispatch({type:'PRESS_PHYSICAL_BUTTON',position:'top'})}>
           <img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/>
           <span className="h1-outing-copy"><strong>가고 싶은 곳</strong><span>목적지를 말해 주세요</span></span>
-          <ChevronRight size={22} aria-hidden="true"/>
         </button>
         <button type="button" className="h1-outing h1-outing--nearby" onClick={()=>dispatch({type:'PRESS_PHYSICAL_BUTTON',position:'bottom'})}>
           <Search size={34} strokeWidth={1.6} aria-hidden="true"/>
           <span className="h1-outing-copy"><strong>새로운 곳 발견하기</strong><span>가까운 장소를 찾아보세요</span></span>
-          <ChevronRight size={22} aria-hidden="true"/>
         </button>
       </div>
       <button type="button" className="h1-home-link" onClick={()=>dispatch({type:"GO_HOME"})}><House size={25} strokeWidth={1.7}/><span>집으로 가는 길</span><ChevronRight size={20}/></button>
