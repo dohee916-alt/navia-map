@@ -38,10 +38,12 @@ export function App() {
   );
 
   const stageMode = !captureMode && !forcePanel && forceStage;
+  // The exhibition URL always starts at first attachment; persistence is opt-in.
+  const resumeMode = params.get('resume') === '1' || params.has('b') || params.get('open') === 'app';
 
   const [state, dispatch] = useReducer(flowReducer, search, (q)=>{
     const base=createInitialState(q);
-    if(captureMode||stageMode)return base;
+    if(captureMode||stageMode||!resumeMode)return base;
     const memory=readMemory();
     Object.assign(base,memory);
     try{
@@ -66,14 +68,14 @@ export function App() {
     return base;
   });
   useEffect(()=>{
-    if(captureMode||stageMode)return;
+    if(captureMode||stageMode||!resumeMode)return;
     writeMemory({savedPlaceIds:state.savedPlaceIds,visitedPlaces:state.visitedPlaces,feedback:state.feedback});
     try{
       localStorage.setItem('navia.profile.v1',JSON.stringify({registered:state.registered,homeAddress:state.homeAddress,soundOn:state.soundOn,currentPlace:state.currentPlace,warrantyRenewed:state.warrantyRenewed}));
       if(state.guideActive)localStorage.setItem('navia.activeJourney.v1',JSON.stringify(state));
       else localStorage.removeItem('navia.activeJourney.v1');
     }catch{/* storage unavailable */}
-  },[state,captureMode,stageMode]);
+  },[state,captureMode,stageMode,resumeMode]);
   const [sheetOpen, setSheetOpen] = useState(false);
 
   const openSheet = () => setSheetOpen(true);
