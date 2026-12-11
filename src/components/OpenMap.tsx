@@ -190,7 +190,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
       if (!cancelled && !loadedRef.current) {
         setFallback(true);
       }
-    }, 5000);
+    }, 2500);
 
     map.on('error', () => {
       if (!cancelled && !loadedRef.current) {
@@ -313,7 +313,7 @@ export function OpenMap({ stepIndex, destinationName, useRealRoute = true, inter
         { padding: { top: 28, bottom: 24, left: 28, right: 28 }, animate: false },
       );
       setReady(true);
-      const pulse=(now:number)=>{if(cancelled)return;const u=(Math.sin(now/400)+1)/2;map.setPaintProperty('nabia-current-halo','circle-radius',15+u*7);map.setPaintProperty('nabia-current-halo','circle-opacity',.65-u*.35);pulseFrame=requestAnimationFrame(pulse)};if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)pulseFrame=requestAnimationFrame(pulse);
+      // Static location halo avoids continuously rebuilding map paint properties.
     });
 
     return () => {

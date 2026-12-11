@@ -6,6 +6,7 @@ import { COPY } from '../copy';
 import { getDestinationById, getGuideRoute } from '../demo';
 import { Button } from '../components/Button';
 import { Maximize2, ArrowLeft } from 'lucide-react';
+import { RoutePreview } from '../components/RoutePreview';
 import { OpenMap } from '../components/OpenMap';
 import { TopBar } from '../components/TopBar';
 import './G2.css';
@@ -72,7 +73,7 @@ export function G2({ state, dispatch, onLongPressLogo }: G2Props) {
         {!editingOrigin&&!alternate&&<div className="g2-overview">
           <div className="g2-map-heading"><span>이동 경로</span>{<button type="button" onClick={()=>setExpanded(true)} aria-label="지도 확대"><Maximize2 size={18}/> 크게 보기</button>}</div>
           {(
-            <div className="g2-map-preview"><OpenMap stepIndex={0} destinationName={dest.name} useRealRoute={storedRoute} interactive /></div>
+            <div className="g2-map-preview">{!expanded&&<RoutePreview key={dest.id} destinationName={dest.name} useRealRoute={storedRoute} interactive />}</div>
           )}
         </div>}
       </div>
