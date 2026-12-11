@@ -15,34 +15,35 @@ export interface A7Props {
 }
 
 export function A7({ state, dispatch, onLongPressLogo }: A7Props) {
-  const [confirmed,setConfirmed]=useState(false);
-  const [address,setAddress]=useState(state.homeAddress || DEMO_USER.address);
+  const confirmed=state.pickupConfirmed;
+  const [address,setAddress]=useState(state.pickupAddress||state.homeAddress || DEMO_USER.address);
   return (
     <div className="screen as-screen as-7 a7-screen">
       <ServiceTextLayout/>
       <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
 
-      <h1 className="screen-title">{COPY.a7.title}</h1>
+      <h1 className="screen-title">{confirmed?'방문 수거를 신청했어요':COPY.a7.title}</h1>
 
       <div className="screen-body">
-        <p className="a7-intro">{COPY.a7.pickupIntro}</p>
+        {confirmed?<><div className="a7-pickup"><p>수거 신청이 접수됐어요.</p><div className="a7-pickup__address"><span>수거할 주소</span><strong>{state.pickupAddress}</strong></div></div><p className="small-note">방문 일정을 안내받은 뒤<br/>기기를 포장해 문 앞에 놓아 주세요.</p></>:<><p className="a7-intro">{COPY.a7.pickupIntro}</p>
         <div className="a7-pickup">
           <p>{COPY.a7.pickupDetail}</p>
           <div className="a7-pickup__address">
             <span>{COPY.a7.addressLabel}</span>
-            <input aria-label="수거 주소" value={address} onChange={e=>setAddress(e.target.value)} disabled={confirmed} style={{fontSize:18,padding:12,border:'1px solid var(--line)',borderRadius:8,width:'100%'}} />
+            <input aria-label="수거 주소" value={address} onChange={e=>setAddress(e.target.value)}  />
           </div>
         </div>
-        {confirmed&&<p className="small-note">수거 신청이 접수됐어요. 방문 일정을 안내받은 뒤 기기를 포장해 문 앞에 놓아 주세요.</p>}
+        </>}
+        {confirmed&&
         <ol className="a7-steps">
           {COPY.a7.pickupSteps.map((step) => <li key={step}>{step}</li>)}
-        </ol>
+        </ol>}
       </div>
 
       <div className="screen-actions">
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
 
-        <Button variant="primary" disabled={!address.trim()} onClick={()=>confirmed?dispatch({type:'ENTER_A8',step:1}):setConfirmed(true)}>{confirmed?'수거 진행 확인':COPY.a7.postedBtn}</Button>
+        <Button variant="primary" disabled={!address.trim()} onClick={()=>confirmed?dispatch({type:'ENTER_A8',step:1}):dispatch({type:'CONFIRM_PICKUP',address:address.trim()})}>{confirmed?'수거 진행 확인':COPY.a7.postedBtn}</Button>
       </div>
     </div>
   );

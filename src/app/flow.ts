@@ -50,6 +50,11 @@ export interface FlowState {
   checkMode: CheckMode;
   asReason: AsReason;
   asActive: boolean;
+  asPayment:'none'|'naver'|'bank';
+  asPaymentStatus:'idle'|'pending'|'paid';
+  pickupAddress:string;
+  pickupConfirmed:boolean;
+  asCheckStarted:boolean;
   asStep: number;
   a9Registered: boolean;
   warrantyRenewed: boolean;
@@ -99,6 +104,9 @@ export type FlowAction =
   | { type: 'SET_PREVIEW_ORIGIN'; origin: string }
   | { type: 'SET_HOME_ADDRESS'; address: string }
   | { type: 'START_SETUP' }
+  | { type:'START_AS_CHECK' }
+  | { type:'AS_PAYMENT';method:'none'|'naver'|'bank';status:'idle'|'pending'|'paid' }
+  | { type:'CONFIRM_PICKUP';address:string }
   | { type: 'COMPLETE_A2_TIMEOUT' }
   | { type: 'CANCEL_AS' }
   | { type: 'ENTER_A7' }
@@ -158,6 +166,7 @@ export function createInitialState(search = ''): FlowState {
     checkMode: checkParam === 'ng' ? 'ng' : 'ok',
     asReason,
     asActive: false,
+    asPayment:'none',asPaymentStatus:'idle',pickupAddress:'',pickupConfirmed:false,asCheckStarted:false,
     asStep: validAsStep,
     a9Registered: params.get('a9Done') === '1',
     warrantyRenewed: false,
@@ -224,6 +233,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         checkResult: ['A3', 'A4', 'A5', 'A6', 'A7', 'A8', 'A9'].includes(action.to)
           ? 'ng' : state.checkResult,
         asReason: 'no_response',
+        asPayment:action.to==='A6'?'bank':'none',asPaymentStatus:'idle',pickupAddress:'',pickupConfirmed:false,asCheckStarted:false,
         asActive: ['A7', 'A8', 'A9'].includes(action.to),
         asStep: action.to === 'A8' ? 1 : action.to === 'A9' ? 3 : 0,
         a9Registered: false,
@@ -243,6 +253,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         screen: action.to,
+        asCheckStarted:action.to==='A2'?false:state.asCheckStarted,
         registered:state.registered||(state.screen==='S4'&&action.to==='H1'),
         homeSetupReturn:action.to==='G2'?false:state.homeSetupReturn,
         demoPlaceView:null,demoVisit:null,
@@ -263,6 +274,9 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       };
     }
 
+    case 'START_AS_CHECK':return {...state,asCheckStarted:true};
+    case 'AS_PAYMENT':return {...state,asPayment:action.method,asPaymentStatus:action.status};
+    case 'CONFIRM_PICKUP':return {...state,pickupAddress:action.address,pickupConfirmed:true,asActive:true};
     case 'VOICE_HOLD':return {...state,voiceHeld:action.held&&state.screen==='G1'&&state.soundOn};
     case 'PRESS_PHYSICAL_BUTTON': {
       if (state.screen === 'S1' || state.screen === 'S3') return state;
@@ -274,8 +288,10 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         return { ...state, setupBottomDone: true };
       }
       if (state.screen === 'A2') {
+        if(!state.asCheckStarted)return state;
         return {
           ...state,
+          asCheckStarted:false,
           checkResult: state.checkMode,
           screen: 'A3',
           history: [...state.history, state.screen],
@@ -330,8 +346,10 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     }
 
     case 'COMPLETE_A2_TIMEOUT': {
+      if(state.screen!=='A2'||!state.asCheckStarted)return state;
       return {
         ...state,
+        asCheckStarted:false,
         checkResult: 'ng',
         screen: 'A3',
         history: [...state.history, state.screen],
@@ -348,10 +366,12 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     }
 
     case 'ENTER_A7': {
+      if(state.asReason==='lost')return {...state,asActive:true,asStep:0,screen:'A8',history:[...state.history,state.screen]};
       return {
         ...state,
         asActive: true,
         screen: 'A7',
+        asStep:0,
         history: [...state.history, state.screen],
       };
     }
@@ -510,6 +530,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
       return {
         ...state,
         asReason: action.reason,
+        asPayment:'none',asPaymentStatus:'idle',pickupAddress:'',pickupConfirmed:false,asCheckStarted:false,
         asStep: 0,
       };
     }

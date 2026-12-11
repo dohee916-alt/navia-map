@@ -45,9 +45,9 @@ export function A8({ state, dispatch, onLongPressLogo }: A8Props) {
             {COPY.a8.receivedBtn}
           </Button>
         ) : (
-          <Button variant="secondary" onClick={() => dispatch({ type: 'OPEN_APP_ICON' })}>
+          <><Button variant="primary" onClick={()=>dispatch({type:'NEXT_STEP'})}>다음 진행 단계 (시연)</Button><Button variant="secondary" onClick={() => dispatch({ type: 'OPEN_APP_ICON' })}>
             {COPY.a8.homeBtn}
-          </Button>
+          </Button></>
         )}
       </div>
     </div>

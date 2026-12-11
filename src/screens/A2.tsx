@@ -1,6 +1,6 @@
 import { ServiceTextLayout } from '../components/ServiceTextLayout';
 import { useEffect, useState } from 'react';
-import type { FlowAction } from '../app/flow';
+import type { FlowAction, FlowState } from '../app/flow';
 import { COPY } from '../copy';
 import { CallLink } from '../components/CallLink';
 import { DeviceBack } from '../components/DeviceBack';
@@ -10,14 +10,15 @@ import { TopBar } from '../components/TopBar';
 import './A2.css';
 
 export interface A2Props {
+  state:FlowState;
   dispatch: React.Dispatch<FlowAction>;
   captureMode: boolean;
   onLongPressLogo: () => void;
 }
 
-export function A2({ dispatch, captureMode, onLongPressLogo }: A2Props) {
+export function A2({ state,dispatch, captureMode, onLongPressLogo }: A2Props) {
   const [seconds, setSeconds] = useState(10);
-  const [started,setStarted]=useState(false);
+  const started=state.asCheckStarted;
 
   useEffect(() => {
     if (captureMode || !started) return;
@@ -50,7 +51,7 @@ export function A2({ dispatch, captureMode, onLongPressLogo }: A2Props) {
       <div className="screen-actions">
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
 
-        {!started&&<Button variant="primary" onClick={()=>{setSeconds(10);setStarted(true)}}>준비됐어요</Button>}
+        {!started&&<Button variant="primary" onClick={()=>{setSeconds(10);dispatch({type:'START_AS_CHECK'})}}>준비됐어요</Button>}
       </div>
     </div>
   );

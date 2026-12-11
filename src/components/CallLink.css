@@ -19,3 +19,5 @@
 .call-link:active {
   background-color: var(--sunken);
 }
+
+.call-dialog-backdrop{position:absolute;inset:0;z-index:90;background:#00352f55;display:flex;align-items:center;justify-content:center;padding:24px}.call-dialog{width:100%;background:var(--paper);border-radius:20px;padding:24px 18px;display:flex;flex-direction:column;gap:12px;text-align:center}.call-dialog h2{font-size:22px;line-height:30px;margin:0}.call-dialog p{margin:0;color:var(--text-2);font-size:16px}.call-dialog strong{font-size:24px;line-height:32px;margin-bottom:12px}.call-dialog .nabia-btn{width:100%;min-height:64px}

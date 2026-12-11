@@ -124,7 +124,7 @@ export function App() {
       case 'A1':
         return <A1 dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'A2':
-        return <A2 dispatch={dispatch} captureMode={captureMode} onLongPressLogo={openSheet} />;
+        return <A2 state={state} dispatch={dispatch} captureMode={captureMode} onLongPressLogo={openSheet} />;
       case 'A3':
         return <A3 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'A4':

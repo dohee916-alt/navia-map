@@ -593,6 +593,7 @@ export function StageShell({
       dispatch({ type: 'SET_AS_REASON', reason: 'no_response' });
       dispatch({ type: 'NAVIGATE', to: 'A2' });
       await beat(2200);
+      dispatch({type:'START_AS_CHECK'});
       await say(COPY.stage.autoAsCheck);
       await beat(1400);
       pressDevice('top');
@@ -601,6 +602,7 @@ export function StageShell({
       await beat(3200);
       dispatch({ type: 'ENTER_A7' });
       await beat(3400);
+      dispatch({type:'CONFIRM_PICKUP',address:live.current.flow.homeAddress||'경기 고양시 일산동구 마두동'});
       dispatch({ type: 'ENTER_A8', step: 1 });
       await beat(2800);
       dispatch({ type: 'NEXT_STEP' });
