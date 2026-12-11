@@ -5,7 +5,7 @@ import { TopBar } from '../components/TopBar';
 import './H2.css';
 
 export function H2({state,dispatch,onLongPressLogo}:{state:FlowState;dispatch:React.Dispatch<FlowAction>;onLongPressLogo:()=>void}){
- const valid=state.scenario==='warranty_in'||state.warrantyRenewed;
+ const valid=state.scenario==='warranty_in'&&!state.warrantyRenewed;
  const warranty=getWarrantyEndLabel(state.scenario);
  return <div className="screen h2-screen">
   <TopBar title="설정" onBack={()=>dispatch({type:'BACK'})} onLongPressLogo={onLongPressLogo}/>
@@ -15,7 +15,7 @@ export function H2({state,dispatch,onLongPressLogo}:{state:FlowState;dispatch:Re
   </section>
   <section className="h2-section">
     <h2>무상 교체 기한</h2>
-    <p className="h2-value">{state.warrantyRenewed?'새 기기를 받은 날부터 1년':valid?warranty+'까지':warranty+' 종료'}</p>
+    <p className="h2-value">{state.warrantyRenewed?'무료 교체 1회 이용 완료':valid?warranty+'까지 · 1회':warranty+' 종료'}</p>
     {!valid&&<p className="small-note">유상 교체 비용 9,900원</p>}
     <Button variant="secondary" onClick={()=>dispatch({type:'NAVIGATE',to:state.asActive?'A8':'A1'})}>{state.asActive?'교체 진행 확인':'기기 점검 및 교체'}</Button>
   </section>

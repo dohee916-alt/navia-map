@@ -14,7 +14,7 @@ export interface A4Props {
 }
 
 export function A4({ state, dispatch, onLongPressLogo }: A4Props) {
-  const isInWarranty = state.scenario === 'warranty_in' || state.warrantyRenewed;
+  const isInWarranty = state.scenario === 'warranty_in' && !state.warrantyRenewed;
   const isFree = isInWarranty && state.asReason === 'no_response';
 
   const reasonLine =
@@ -22,11 +22,11 @@ export function A4({ state, dispatch, onLongPressLogo }: A4Props) {
       ? COPY.a4.reasonBroken
       : state.asReason === 'lost'
         ? COPY.a4.reasonLost
-        : isInWarranty
-          ? state.warrantyRenewed
-            ? COPY.a4.reasonRenewed
-            : COPY.a4.reasonFree(DEMO_DEVICE.warrantyEndIn)
-          : COPY.a4.reasonExpired(DEMO_DEVICE.warrantyEndOut);
+        : state.warrantyRenewed
+          ? COPY.a4.reasonRenewed
+          : isInWarranty
+            ? COPY.a4.reasonFree(DEMO_DEVICE.warrantyEndIn)
+            : COPY.a4.reasonExpired(DEMO_DEVICE.warrantyEndOut);
 
   return (
     <div className="screen as-screen as-4">
@@ -36,7 +36,7 @@ export function A4({ state, dispatch, onLongPressLogo }: A4Props) {
       <h1 className="screen-title">{isFree ? COPY.a4.freeTitle : COPY.a4.paidTitle}</h1>
 
       <div className="screen-body">
-        <InfoPanel value={reasonLine} note={COPY.a4.commonNote} />
+        <InfoPanel value={reasonLine} />
         <p className="small-note">{state.asReason==='lost'?'결제를 확인한 뒤\n새 기기를 보내 드려요.':'교체를 접수하면 기존 기기를 수거하고\n새 기기를 보내 드려요.'}</p>
       </div>
 

@@ -40,7 +40,7 @@ export const COPY = {
   s4: {
     title: '등록이 끝났어요',
     nextHint: '이제 폰 뒤 버튼을 눌러 길 안내와 장소 탐색을 시작할 수 있어요.',
-    warrantyLine: (date: string) => `고장 나면 ${date}까지 무료로 바꿔 드려요`,
+    warrantyLine: (date: string) => `${date}까지 무료 교체 1회`,
     serialLine: (serial: string) => `기기 번호 ${serial}`,
     doneBtn: '나비아 시작하기',
   },
@@ -72,8 +72,8 @@ export const COPY = {
     statusNormal: '정상',
     lastPressed: (time: string) => `마지막으로 눌린 때 · ${time}`,
     sectionWarranty: '무료 교체 기한',
-    warrantyIn: (date: string) => `${date}까지 무료로 바꿔 드려요`,
-    warrantyRenewed: '새 기기를 받은 날부터 1년간 무료로 바꿔 드려요',
+    warrantyIn: (date: string) => `${date}까지 무료 교체 1회`,
+    warrantyRenewed: '무료 교체 1회를 이용하셨어요',
     warrantyOut: (date: string) => `무료 교체 기간이 ${date}에 끝났어요`,
     warrantyOutSub: '고장 나면 9,900원에 새 기기로',
     serialLabel: (serial: string) => `기기 번호 ${serial}`,
@@ -173,15 +173,15 @@ export const COPY = {
   a4: {
     freeTitle: '무료로 바꿔 드려요',
     paidTitle: '9,900원에 새 기기로 바꿔 드려요',
-    reasonFree: (date: string) => `${date}까지\n무료 교체 기간이에요`,
-    reasonRenewed: '새 기기를 받은 날부터\n1년간 무료로 교체해 드려요',
+    reasonFree: (date: string) => `${date}까지\n무료 교체 1회가 가능해요`,
+    reasonRenewed: '무료 교체 1회를 이미 이용하셨어요.\n새 기기 값의 절반에 교체해 드려요.',
     reasonExpired: (date: string) =>
       `${date}에 무료 교체 기간이 끝났어요.\n새 기기 값의 절반에 교체해 드려요.`,
     reasonBroken:
       '파손 시 무료 기간에도 교체비가 있어요.\n새 기기 값의 절반인 9,900원이에요.',
     reasonLost:
       '분실 시 무료 기간에도 교체비가 있어요.\n새 기기 값의 절반인 9,900원이에요.',
-    commonNote: '새 기기를 받은 날부터\n다시 1년간 무료로 교체해 드려요',
+    commonNote: '최초 등록일부터 1년 이내\n무상 교체 1회 제공',
     freeBtn: '무료로 바꾸기',
     paidBtn: '다음',
   },
@@ -222,8 +222,8 @@ export const COPY = {
   a9: {
     waitTitle: '새 기기의 두 버튼을 연결해 주세요',
     waitHint: '나비아를 붙인 뒤 나비 버튼과 돋보기 버튼을 차례로 눌러 주세요.',
-    doneTitle: '다시 1년 무료예요',
-    renewedLine: '새 기기를 받은 날부터 1년간 무료로 바꿔 드려요',
+    doneTitle: '새 기기 등록이 끝났어요',
+    
     letterNote: '함께 보낸 손편지도 읽어 보세요',
     doneBtn: '확인',
   },

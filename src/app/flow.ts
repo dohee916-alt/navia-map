@@ -401,7 +401,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case 'FINISH_AS_RENEWAL': {
       return {
         ...state,
-        warrantyRenewed: true,
+        warrantyRenewed: state.warrantyRenewed || (state.scenario === 'warranty_in' && state.asReason === 'no_response' && state.asPaymentStatus !== 'paid'),
         asActive: false,
         a9Registered: false,
         screen: 'H1',

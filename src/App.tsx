@@ -53,7 +53,7 @@ export function App() {
         base.homeAddress=typeof profile.homeAddress==='string'?profile.homeAddress:'';
         base.soundOn=profile.soundOn!==false;
         base.currentPlace=typeof profile.currentPlace==='string'?profile.currentPlace:'마두역';
-        if(!params.has('scenario'))base.warrantyRenewed=profile.warrantyRenewed===true;
+        if(!params.has('scenario'))base.warrantyRenewed=profile.freeReplacementUsed===true;
         if(base.registered){base.setupTopDone=true;base.setupBottomDone=true;}
       }
       const explicit=Boolean(params.get('screen')||params.get('kit'));
@@ -71,7 +71,7 @@ export function App() {
     if(captureMode||stageMode||!resumeMode)return;
     writeMemory({savedPlaceIds:state.savedPlaceIds,visitedPlaces:state.visitedPlaces,feedback:state.feedback});
     try{
-      localStorage.setItem('navia.profile.v1',JSON.stringify({registered:state.registered,homeAddress:state.homeAddress,soundOn:state.soundOn,currentPlace:state.currentPlace,warrantyRenewed:state.warrantyRenewed}));
+      localStorage.setItem('navia.profile.v1',JSON.stringify({registered:state.registered,homeAddress:state.homeAddress,soundOn:state.soundOn,currentPlace:state.currentPlace,freeReplacementUsed:state.warrantyRenewed}));
       if(state.guideActive)localStorage.setItem('navia.activeJourney.v1',JSON.stringify(state));
       else localStorage.removeItem('navia.activeJourney.v1');
     }catch{/* storage unavailable */}

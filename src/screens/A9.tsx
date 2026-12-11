@@ -52,7 +52,6 @@ export function A9({ state, dispatch, onLongPressLogo }: A9Props) {
           <Check size={36} strokeWidth={2} />
         </div>
         <h1 className="screen-title">{COPY.a9.doneTitle}</h1>
-        <p className="a9-renewed">{COPY.a9.renewedLine}</p>
         <p className="small-note">{COPY.a9.letterNote}</p>
       </div>
 
