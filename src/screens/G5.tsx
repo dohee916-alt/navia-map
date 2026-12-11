@@ -46,8 +46,7 @@ export function G5({ state, dispatch, onLongPressLogo }: G5Props) {
       </div>
 
       <div className="screen-actions">
-        {dest.id!=='home'&&<Button variant="primary" onClick={()=>dispatch({type:'GO_HOME'})}>집으로 가는 길</Button>}
-        <Button variant={dest.id==='home'?'primary':'secondary'} onClick={() => dispatch({ type: 'OPEN_APP_ICON' })}>
+        <Button variant="primary" onClick={() => dispatch({ type: 'OPEN_APP_ICON' })}>
           오늘의 외출 마치기
         </Button>
       </div>
