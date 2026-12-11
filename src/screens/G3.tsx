@@ -25,7 +25,7 @@ export interface G3Props {
 export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
   const dest = getGuideRoute(state.guideDestinationId,state.transitChoice);
   const realRoute = state.currentPlace==='마두역'&&hasRealRoute(dest.id);
-  const stepText = realRoute||dest.id==='home' ? (dest.steps[state.guideStep] ?? dest.steps[0]) : (dest.durationLabel.includes('대중교통')||state.transitChoice==='subway') ? '시연 안내예요. '+(dest.steps[state.guideStep]??dest.steps[0]) : ['출발 위치를 확인해 주세요','목적지 방향을 확인해 주세요','목적지 주변을 확인해 주세요','목적지에 도착했어요'][state.guideStep];
+  const stepText = dest.steps[state.guideStep] ?? dest.steps[0];
   const visualStep = dest.visualSteps[state.guideStep] ?? dest.visualSteps[0];
   const remainingMin = dest.remainingMinutes[state.guideStep] ?? 1;
   const orienting = !state.oriented;
@@ -152,11 +152,11 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
       ) : (
         <>
           <p className="g3-progress">
-            {state.rerouteCount>0?'경로 복귀 시연':!realRoute?'길 안내 시연':`남은 시간 ${remainingMin}분`}
+            {dest.id==='home'?'귀가 경로 시연':`남은 시간 ${remainingMin}분`}
           </p>
 
           <div className="g3-direction" aria-hidden="true"><TurnIcon size={112} strokeWidth={2.5}/></div>
-          <p className="g3-step">{realRoute?(turn==='straight'?`약 ${walkMinutes}분 걸어가세요`:turn==='right'?'오른쪽으로 돌아가세요':'왼쪽으로 돌아가세요'):!realRoute&&dest.id!=='home'&&!dest.durationLabel.includes('대중교통')&&state.transitChoice!=='subway'?stepText:visualStep.action}</p><p className="g3-landmark">{realRoute&&state.guideStep===0?'정발산역 앞까지 큰길을 따라가세요':!realRoute?'실제 경로 미확보':visualStep.landmark}</p>{realRoute&&turn!=='straight'&&<p className="g3-turn">돌아선 뒤 걸어서 약 {walkMinutes}분</p>}
+          <p className="g3-step">{realRoute?(turn==='straight'?`약 ${walkMinutes}분 걸어가세요`:turn==='right'?'오른쪽으로 돌아가세요':'왼쪽으로 돌아가세요'):visualStep.action}</p><p className="g3-landmark">{realRoute&&state.guideStep===0?'정발산역 앞까지 큰길을 따라가세요':!realRoute&&/약 \d+m 이동/.test(visualStep.landmark)?`걸어서 약 ${walkMinutes}분`:visualStep.landmark}</p>{realRoute&&turn!=='straight'&&<p className="g3-turn">돌아선 뒤 걸어서 약 {walkMinutes}분</p>}
         </>
       )}
 

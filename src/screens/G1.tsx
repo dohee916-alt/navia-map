@@ -65,7 +65,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
           onBlocked: () => dispatch({ type: 'SET_SOUND_BLOCKED', blocked: true }),
         });
       }
-      navTimerRef.current = afterSpeech(350, finishVoiceFlow, 1800);
+      navTimerRef.current = afterSpeech(1000, finishVoiceFlow);
     }, 2500);
   }, [dispatch, finishVoiceFlow, state.soundOn]);
 

@@ -489,7 +489,6 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
         screen: 'G3',
         history: state.history.filter((id) => id !== 'G4'),
         oriented:false,
-        toast:'기존 안내 경로로 복귀하는 시연이에요',
         speechTrigger: state.speechTrigger + 1,
       };
     }
