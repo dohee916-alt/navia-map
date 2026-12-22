@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Mic, Send, Square } from 'lucide-react';
 import { speak, stopSpeech } from '../app/speech';
 import type { NearbyPlace } from '../demo';
@@ -76,9 +76,9 @@ export function Conversation(props: ConversationProps) {
     return () => { recognitionRef.current?.stop(); stopSpeech(); };
   }, [props.initialGreeting]);
 
-  useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, [entries, options, action]);
+  useEffect(() => { const panel = bottomRef.current?.parentElement; if (panel) panel.scrollTop = panel.scrollHeight; }, [entries, options, action]);
 
-  const submit = useCallback((raw: string) => {
+  const submit = (raw: string) => {
     const value = raw.trim();
     if (!value) return;
     setEntries((prev) => [...prev, { from: 'user', message: value }]);
@@ -88,7 +88,7 @@ export function Conversation(props: ConversationProps) {
     setOptions(result.places ?? []);
     setAction(result.action ?? null);
     if (props.soundOn) speak(result.message);
-  }, [props.kind, props.places, props.soundOn, props.onPickPlace, props.onSupportAction]);
+  };
 
   sendRef.current = submit;
 
