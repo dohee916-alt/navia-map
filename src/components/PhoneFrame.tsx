@@ -63,8 +63,8 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   const active=state.screen==='S2'||state.screen==='A9'?(state.setupTopDone?(state.setupBottomDone?'none':'bottom'):'top'):state.screen==='A2'?'both':!opened&&attached?'top':'none';
   const shellClass=['app-shell',captureMode?'capture-mode':'',captureMode&&captureFull?'capture-full':'',pair?'dual-preview':!captureMode?'compact-preview':''].filter(Boolean).join(' ');
   return <div className={shellClass}>
-    {pair&&<div style={{minHeight:0,overflowY:"auto"}}><button type="button" onClick={showInstalledHome} style={{margin:12,padding:"10px 14px"}}>설치 완료 · 휴대폰 홈</button><DemoPanel state={state} dispatch={panelDispatch} variant="sidebar"/></div>}
-    <div className="preview-stage" ref={stageRef}>
+    {pair&&<DemoPanel state={state} dispatch={panelDispatch} variant="sidebar"/>}
+    <div className="preview-stage" ref={stageRef}>{pair&&<button type="button" onClick={showInstalledHome} style={{position:"absolute",top:8,right:16,zIndex:10,padding:"8px 12px"}}>설치 완료 · 휴대폰 홈</button>}
       <div className="phone-frame">
         <main className="phone-viewport" key={state.screen}>
           {(installedHome||pair&&!opened)?<div className="prelaunch-phone">
