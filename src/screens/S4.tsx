@@ -13,7 +13,7 @@ export interface S4Props {
 export function S4({ dispatch, onLongPressLogo }: S4Props) {
   return (
     <div className="screen s4-screen">
-      <TopBar onLongPressLogo={onLongPressLogo} />
+      <TopBar onBack={()=>dispatch({type:'BACK'})} onLongPressLogo={onLongPressLogo} />
 
       <div className="s4-center">
         <div className="s4-symbol-motion" aria-hidden="true"><img className="s4-na" src={`${import.meta.env.BASE_URL}logos/navia-symbol-na.svg`} alt=""/><span className="s4-wing-flight"><img className="s4-wing" src={`${import.meta.env.BASE_URL}logos/navia-symbol-wing.svg`} alt=""/></span></div>
