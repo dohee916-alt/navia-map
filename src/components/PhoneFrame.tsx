@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
-import { Phone, MessageCircle, Camera, Images, Clock, Settings, Globe, Contact, Wifi, BatteryFull, Signal, CloudSun, Search } from 'lucide-react';
+import { Phone, MessageCircle, Camera, Images, Clock, Settings, Globe, Contact, Wifi, BatteryFull, Signal, CloudSun, Search, ChevronLeft, Circle, Menu } from 'lucide-react';
 import { DemoPanel } from './DemoPanel';
 import { Toast } from './Toast';
 export interface PhoneFrameProps {
@@ -20,7 +20,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   const [opened,setOpened]=useState(()=>captureMode||initialAppRequested||window.innerWidth<1050);
   const [installing,setInstalling]=useState(false);
   const [installedHome,setInstalledHome]=useState(false);
-  const showInstalledHome=()=>{if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null;}dispatch({type:'OPEN_APP_ICON'});setAttached(true);setOpened(false);setInstalling(false);setInstalledHome(true);};
+  const showInstalledHome=()=>{if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null;}dispatch({type:'JUMP_TO_SCREEN',to:'H1'});setAttached(true);setOpened(false);setInstalling(false);setInstalledHome(true);};
   const installTimer=useRef<number|null>(null);
   const pair=wide&&!captureMode;
   const [compactTools,setCompactTools]=useState(false);
@@ -63,8 +63,8 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   const active=state.screen==='S2'||state.screen==='A9'?(state.setupTopDone?(state.setupBottomDone?'none':'bottom'):'top'):state.screen==='A2'?'both':!opened&&attached?'top':'none';
   const shellClass=['app-shell',captureMode?'capture-mode':'',captureMode&&captureFull?'capture-full':'',pair?'dual-preview':!captureMode?'compact-preview':''].filter(Boolean).join(' ');
   return <div className={shellClass}>
-    {pair&&<DemoPanel state={state} dispatch={panelDispatch} variant="sidebar"/>}
-    <div className="preview-stage" ref={stageRef}>{pair&&<button type="button" onClick={showInstalledHome} style={{position:"absolute",top:8,right:16,zIndex:10,padding:"8px 12px"}}>{state.registered?'휴대폰 홈으로 나가기':'설치 완료 · 휴대폰 홈'}</button>}
+    {pair&&<DemoPanel state={state} dispatch={panelDispatch} onPhoneHome={showInstalledHome} phoneHome={installedHome} variant="sidebar"/>}
+    <div className="preview-stage" ref={stageRef}>
       <div className="phone-frame">
         <main className="phone-viewport" key={state.screen}>
           {(installedHome||pair&&!opened)?<div className="prelaunch-phone">
@@ -72,7 +72,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
             <div className="prelaunch-weather"><CloudSun size={38} strokeWidth={1.5}/><span>오늘의 날씨</span></div><div className="prelaunch-search"><Search size={20}/><span>검색</span></div><div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{(()=>{const Icon=[Phone,MessageCircle,Camera,Images,Clock,Settings,Globe,Contact][i];return <Icon size={26} strokeWidth={1.8}/>})()}</span><span>{name}</span></div>)}{(installing||installedHome)&&<div className="prelaunch-app prelaunch-navia-app" role="button" tabIndex={0} onClick={()=>{if(installedHome){setInstalledHome(false);setOpened(true);dispatch({type:'OPEN_APP_ICON'})}}} onKeyDown={e=>{if(installedHome&&(e.key==='Enter'||e.key===' ')){setInstalledHome(false);setOpened(true);dispatch({type:'OPEN_APP_ICON'})}}}><span className="prelaunch-app-icon prelaunch-navia-icon"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/></span><span>나비아</span></div>}</div><div className="prelaunch-dock"><span><Phone size={26}/></span><span><MessageCircle size={26}/></span><span><Globe size={26}/></span><span><Camera size={26}/></span></div>{installing&&<div className="prelaunch-opening" aria-hidden="true"/>}
           </div>:children}
           <Toast message={state.toast} onDismiss={()=>dispatch({type:'CLEAR_TOAST'})}/>
-        </main>
+        </main>{!captureMode&&<nav className="oneui-nav" aria-label="휴대폰 탐색"><button aria-label="최근 앱" onClick={()=>{if(installedHome){setInstalledHome(false);setOpened(true)}}}><Menu size={19}/></button><button aria-label="휴대폰 홈으로 나가기" onClick={showInstalledHome}><Circle size={19}/></button><button aria-label="뒤로" onClick={()=>{if(!installedHome)dispatch({type:'BACK'})}}><ChevronLeft size={23}/></button></nav>}
       </div>
       {pair&&<div className="rear-stage">
         <div className="rear-case" onDragOver={e=>e.preventDefault()} onDrop={e=>{e.preventDefault();if(e.dataTransfer.getData('text/plain')==='navia')setAttached(true)}}>
@@ -88,6 +88,6 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
       </div>}
     </div>
     {!captureMode&&!pair&&<div className="compact-demo-tools"><button type="button" {...topHold} aria-label="나비 버튼 · 길 안내">나비 버튼</button><button type="button" {...bottomHold} aria-label="돋보기 버튼 · 장소 탐색">돋보기 버튼</button><button type="button" onClick={showInstalledHome}>휴대폰 홈</button><button type="button" onClick={()=>setCompactTools(v=>!v)} aria-expanded={compactTools}>화면 목록</button></div>}
-    {!captureMode&&(sheetOpen||compactTools)&&<DemoPanel state={state} dispatch={panelDispatch} variant="sheet" onClose={()=>{setCompactTools(false);onCloseSheet()}}/>}
+    {!captureMode&&(sheetOpen||compactTools)&&<DemoPanel state={state} dispatch={panelDispatch} onPhoneHome={showInstalledHome} phoneHome={installedHome} variant="sheet" onClose={()=>{setCompactTools(false);onCloseSheet()}}/>}
   </div>;
 }
