@@ -19,6 +19,8 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   const [attached,setAttached]=useState(()=>captureMode||initialAppRequested||window.innerWidth<1050);
   const [opened,setOpened]=useState(()=>captureMode||initialAppRequested||window.innerWidth<1050);
   const [installing,setInstalling]=useState(false);
+  const [installedHome,setInstalledHome]=useState(false);
+  const showInstalledHome=()=>{setAttached(true);setOpened(false);setInstalling(false);setInstalledHome(true);};
   const installTimer=useRef<number|null>(null);
   const pair=wide&&!captureMode;
   const [compactTools,setCompactTools]=useState(false);
@@ -35,6 +37,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   useEffect(()=>{if(state.screen!=='S1'){setOpened(true);setAttached(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}},[state.screen]);
   useEffect(()=>()=>{if(installTimer.current!==null)window.clearTimeout(installTimer.current)},[]);
   const press=(position:'top'|'bottom')=>{
+    if(installedHome){setInstalledHome(false);setOpened(true);dispatch({type:'OPEN_APP_ICON'});dispatch({type:'PRESS_PHYSICAL_BUTTON',position});return;}
     if(!attached&&pair)return;
     if(!opened&&pair){
       if(position!=='top'||installing)return;
@@ -53,20 +56,20 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
   const topHold={onPointerDown:(e:React.PointerEvent<HTMLButtonElement>)=>{suppressClick.current=false;if(state.screen!=='G1'||!state.soundOn)return;e.currentTarget.setPointerCapture(e.pointerId);holdTimer.current=window.setTimeout(()=>{held.current=true;dispatch({type:'VOICE_HOLD',held:true});},300);},onPointerUp:()=>clearHold(),onPointerCancel:()=>clearHold(true),onLostPointerCapture:()=>clearHold(),onContextMenu:(e:React.MouseEvent)=>e.preventDefault(),onClick:()=>{if(suppressClick.current){suppressClick.current=false;return;}press('top');}};
   const bottomHold={onPointerDown:(e:React.PointerEvent<HTMLButtonElement>)=>{suppressClick.current=false;if(state.screen!=='N1'||!state.soundOn)return;e.currentTarget.setPointerCapture(e.pointerId);holdTimer.current=window.setTimeout(()=>{held.current=true;dispatch({type:'VOICE_HOLD',held:true});},300);},onPointerUp:()=>clearHold(),onPointerCancel:()=>clearHold(true),onLostPointerCapture:()=>clearHold(),onContextMenu:(e:React.MouseEvent)=>e.preventDefault(),onClick:()=>{if(suppressClick.current){suppressClick.current=false;return;}press('bottom');}};
   const panelDispatch:React.Dispatch<FlowAction>=action=>{
-    if(action.type==='JUMP_TO_SCREEN'||action.type==='OPEN_APP_ICON'){setAttached(true);setOpened(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
-    if(action.type==='RESET'&&pair){setAttached(false);setOpened(false);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
+    if(action.type==='JUMP_TO_SCREEN'||action.type==='OPEN_APP_ICON'){setInstalledHome(false);setAttached(true);setOpened(true);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
+    if(action.type==='RESET'&&pair){setInstalledHome(false);setAttached(false);setOpened(false);setInstalling(false);if(installTimer.current!==null){window.clearTimeout(installTimer.current);installTimer.current=null}}
     dispatch(action);
   };
   const active=state.screen==='S2'||state.screen==='A9'?(state.setupTopDone?(state.setupBottomDone?'none':'bottom'):'top'):state.screen==='A2'?'both':!opened&&attached?'top':'none';
   const shellClass=['app-shell',captureMode?'capture-mode':'',captureMode&&captureFull?'capture-full':'',pair?'dual-preview':!captureMode?'compact-preview':''].filter(Boolean).join(' ');
   return <div className={shellClass}>
-    {pair&&<DemoPanel state={state} dispatch={panelDispatch} variant="sidebar"/>}
+    {pair&&<div style={{minHeight:0,overflowY:"auto"}}><button type="button" onClick={showInstalledHome} style={{margin:12,padding:"10px 14px"}}>설치 완료 · 휴대폰 홈</button><DemoPanel state={state} dispatch={panelDispatch} variant="sidebar"/></div>}
     <div className="preview-stage" ref={stageRef}>
       <div className="phone-frame">
         <main className="phone-viewport" key={state.screen}>
-          {pair&&!opened?<div className="prelaunch-phone">
+          {(installedHome||pair&&!opened)?<div className="prelaunch-phone">
             <div className="prelaunch-status"><span>10:00</span><span className="prelaunch-system-icons"><Wifi size={13}/><Signal size={13}/><BatteryFull size={17}/></span></div>
-            <div className="prelaunch-weather"><CloudSun size={38} strokeWidth={1.5}/><span>오늘의 날씨</span></div><div className="prelaunch-search"><Search size={20}/><span>검색</span></div><div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{(()=>{const Icon=[Phone,MessageCircle,Camera,Images,Clock,Settings,Globe,Contact][i];return <Icon size={26} strokeWidth={1.8}/>})()}</span><span>{name}</span></div>)}{installing&&<div className="prelaunch-app prelaunch-navia-app"><span className="prelaunch-app-icon prelaunch-navia-icon"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/></span><span>나비아</span></div>}</div><div className="prelaunch-dock"><span><Phone size={26}/></span><span><MessageCircle size={26}/></span><span><Globe size={26}/></span><span><Camera size={26}/></span></div>{installing&&<div className="prelaunch-opening" aria-hidden="true"/>}
+            <div className="prelaunch-weather"><CloudSun size={38} strokeWidth={1.5}/><span>오늘의 날씨</span></div><div className="prelaunch-search"><Search size={20}/><span>검색</span></div><div className="prelaunch-home-icons" aria-label="휴대폰 홈 화면">{['전화','메시지','카메라','사진','시계','설정','인터넷','연락처'].map((name,i)=><div className="prelaunch-app" key={name}><span className={'prelaunch-app-icon app-icon-'+i}>{(()=>{const Icon=[Phone,MessageCircle,Camera,Images,Clock,Settings,Globe,Contact][i];return <Icon size={26} strokeWidth={1.8}/>})()}</span><span>{name}</span></div>)}{(installing||installedHome)&&<div className="prelaunch-app prelaunch-navia-app" role="button" tabIndex={0} onClick={()=>{if(installedHome){setInstalledHome(false);setOpened(true);dispatch({type:'OPEN_APP_ICON'})}}} onKeyDown={e=>{if(installedHome&&(e.key==='Enter'||e.key===' ')){setInstalledHome(false);setOpened(true);dispatch({type:'OPEN_APP_ICON'})}}}><span className="prelaunch-app-icon prelaunch-navia-icon"><img src={`${import.meta.env.BASE_URL}logos/navia-symbol2-white.svg`} alt=""/></span><span>나비아</span></div>}</div><div className="prelaunch-dock"><span><Phone size={26}/></span><span><MessageCircle size={26}/></span><span><Globe size={26}/></span><span><Camera size={26}/></span></div>{installing&&<div className="prelaunch-opening" aria-hidden="true"/>}
           </div>:children}
           <Toast message={state.toast} onDismiss={()=>dispatch({type:'CLEAR_TOAST'})}/>
         </main>
@@ -84,7 +87,7 @@ export function PhoneFrame({state,dispatch,captureMode,captureFull=false,sheetOp
         <p className="rear-caption">{!attached?'기기를 휴대폰 뒷면에 부착해 보세요':!opened?'나비 버튼을 눌러 앱을 열어 보세요':'나비 버튼 · 길 안내 / 돋보기 버튼 · 장소 탐색'}</p>
       </div>}
     </div>
-    {!captureMode&&!pair&&<div className="compact-demo-tools"><button type="button" {...topHold} aria-label="나비 버튼 · 길 안내">나비 버튼</button><button type="button" {...bottomHold} aria-label="돋보기 버튼 · 장소 탐색">돋보기 버튼</button><button type="button" onClick={()=>setCompactTools(v=>!v)} aria-expanded={compactTools}>화면 목록</button></div>}
+    {!captureMode&&!pair&&<div className="compact-demo-tools"><button type="button" {...topHold} aria-label="나비 버튼 · 길 안내">나비 버튼</button><button type="button" {...bottomHold} aria-label="돋보기 버튼 · 장소 탐색">돋보기 버튼</button><button type="button" onClick={showInstalledHome}>휴대폰 홈</button><button type="button" onClick={()=>setCompactTools(v=>!v)} aria-expanded={compactTools}>화면 목록</button></div>}
     {!captureMode&&(sheetOpen||compactTools)&&<DemoPanel state={state} dispatch={panelDispatch} variant="sheet" onClose={()=>{setCompactTools(false);onCloseSheet()}}/>}
   </div>;
 }
