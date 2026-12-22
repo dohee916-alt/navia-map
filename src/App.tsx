@@ -93,7 +93,7 @@ export function App() {
       case 'N1':
         return <N1 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'A1':
-        return <A1 dispatch={dispatch} onLongPressLogo={openSheet} />;
+        return <A1 state={state} dispatch={dispatch} onLongPressLogo={openSheet} />;
       case 'A2':
         return <A2 dispatch={dispatch} captureMode={captureMode} onLongPressLogo={openSheet} />;
       case 'A3':
