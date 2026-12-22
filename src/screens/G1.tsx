@@ -121,7 +121,7 @@ export function G1({ state, dispatch, captureMode, onLongPressLogo }: G1Props) {
   return (
     <div className={`screen g1-screen${typing?" is-typing":""}`}>
       <TopBar
-        onBack={state.history.length > 0 ? () => dispatch({ type: 'BACK' }) : undefined}
+        onBack={()=>dispatch({type:'BACK'})}
         onLongPressLogo={onLongPressLogo}
         soundOn={state.soundOn}
         soundBlocked={state.soundBlocked}
