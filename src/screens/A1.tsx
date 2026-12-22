@@ -1,45 +1,35 @@
-import type { FlowAction } from '../app/flow';
+import type { FlowAction, FlowState } from '../app/flow';
 import { COPY } from '../copy';
 import { CallLink } from '../components/CallLink';
-import { ChoiceRow } from '../components/ChoiceRow';
+import { Conversation } from '../components/Conversation';
 import { TopBar } from '../components/TopBar';
 
 export interface A1Props {
+  state: FlowState;
   dispatch: React.Dispatch<FlowAction>;
   onLongPressLogo: () => void;
 }
 
-export function A1({ dispatch, onLongPressLogo }: A1Props) {
+export function A1({ state, dispatch, onLongPressLogo }: A1Props) {
   return (
     <div className="screen">
-      <TopBar onBack={() => dispatch({ type: 'BACK' })} onLongPressLogo={onLongPressLogo} />
-
+      <TopBar
+        onBack={() => dispatch({ type: 'BACK' })}
+        onLongPressLogo={onLongPressLogo}
+        soundOn={state.soundOn}
+        soundBlocked={state.soundBlocked}
+        onToggleSound={() => dispatch({ type: 'TOGGLE_SOUND' })}
+      />
       <h1 className="screen-title">{COPY.a1.title}</h1>
-
-      <div className="screen-body">
-        <ChoiceRow
-          title={COPY.a1.noResponse}
-          onClick={() => {
-            dispatch({ type: 'SET_AS_REASON', reason: 'no_response' });
-            dispatch({ type: 'NAVIGATE', to: 'A2' });
-          }}
-        />
-        <ChoiceRow
-          title={COPY.a1.broken}
-          onClick={() => {
-            dispatch({ type: 'SET_AS_REASON', reason: 'broken' });
-            dispatch({ type: 'NAVIGATE', to: 'A4' });
-          }}
-        />
-        <ChoiceRow
-          title={COPY.a1.lost}
-          onClick={() => {
-            dispatch({ type: 'SET_AS_REASON', reason: 'lost' });
-            dispatch({ type: 'NAVIGATE', to: 'A4' });
-          }}
-        />
-      </div>
-
+      <Conversation
+        kind="support"
+        soundOn={state.soundOn}
+        initialGreeting="어떤 점이 불편하세요? 말씀하시거나 글로 적어 주시면 함께 확인해 드릴게요."
+        onSupportAction={(reason) => {
+          dispatch({ type: 'SET_AS_REASON', reason });
+          dispatch({ type: 'NAVIGATE', to: reason === 'no_response' ? 'A2' : 'A4' });
+        }}
+      />
       <div className="screen-actions">
         <CallLink onCall={() => dispatch({ type: 'SHOW_TOAST', message: COPY.common.callToast })} />
       </div>
