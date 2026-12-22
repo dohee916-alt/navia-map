@@ -1,0 +1,98 @@
+.conversation {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.conversation__history {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  overflow-y: auto;
+  padding: 4px 0 24px;
+}
+.conversation__line {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.48;
+  word-break: keep-all;
+  white-space: pre-wrap;
+}
+.conversation__line--assistant {
+  align-self: flex-start;
+  padding: 14px 16px;
+  background: var(--mint);
+  border-radius: 16px 16px 16px 4px;
+  max-width: 94%;
+}
+.conversation__line--user {
+  align-self: flex-end;
+  padding: 12px 16px;
+  background: var(--sunken);
+  border-radius: 16px 16px 4px 16px;
+  max-width: 92%;
+}
+.conversation__choices { display: flex; flex-direction: column; gap: 12px; }
+.conversation__choices button {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.conversation__choices strong { font-size: 20px; line-height: 1.4; }
+.conversation__choices span { font-size: 17px; line-height: 1.45; color: var(--text-2); }
+.conversation__next {
+  width: 100%;
+  min-height: 64px;
+  border: 0;
+  border-radius: 14px;
+  background: var(--orange-btn);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+}
+.conversation__entry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.conversation__entry input {
+  flex: 1;
+  min-width: 0;
+  height: 58px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  font-size: 18px;
+  background: var(--card);
+}
+.conversation__mic, .conversation__send {
+  display: grid;
+  place-items: center;
+  flex: 0 0 56px;
+  height: 56px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--mint);
+}
+.conversation__mic--on { background: var(--peach); }
+.conversation__send {
+  flex-basis: 52px;
+  background: var(--orange-btn);
+  color: white;
+  border: 0;
+}
+.conversation__send:disabled { opacity: 0.45; }
+.conversation__notice {
+  font-size: 14px;
+  color: var(--text-2);
+  margin: 7px 0 0;
+  line-height: 1.4;
+}
