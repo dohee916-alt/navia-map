@@ -1,10 +1,6 @@
-import { useEffect } from 'react';
 import type { FlowAction, FlowState } from '../app/flow';
-import { speak, stopSpeech } from '../app/speech';
-import { COPY } from '../copy';
 import { DEMO_NEARBY_PLACES } from '../demo';
-import { Button } from '../components/Button';
-import { ChoiceRow } from '../components/ChoiceRow';
+import { Conversation } from '../components/Conversation';
 import { TopBar } from '../components/TopBar';
 
 export interface N1Props {
@@ -14,16 +10,6 @@ export interface N1Props {
 }
 
 export function N1({ state, dispatch, onLongPressLogo }: N1Props) {
-  useEffect(() => {
-    if (state.soundOn) {
-      speak(
-        COPY.n1.speakPrompt(DEMO_NEARBY_PLACES.map((p) => p.name)),
-        { onBlocked: () => dispatch({ type: 'SET_SOUND_BLOCKED', blocked: true }) },
-      );
-    }
-    return () => stopSpeech();
-  }, [dispatch, state.soundOn]);
-
   return (
     <div className="screen">
       <TopBar
@@ -31,37 +17,19 @@ export function N1({ state, dispatch, onLongPressLogo }: N1Props) {
         onLongPressLogo={onLongPressLogo}
         soundOn={state.soundOn}
         soundBlocked={state.soundBlocked}
-        onToggleSound={() => {
-          stopSpeech();
-          dispatch({ type: 'TOGGLE_SOUND' });
-        }}
+        onToggleSound={() => dispatch({ type: 'TOGGLE_SOUND' })}
       />
-
-      <h1 className="screen-title">{COPY.n1.title}</h1>
-
-      <div className="screen-body">
-        {DEMO_NEARBY_PLACES.map((place) => (
-          <ChoiceRow
-            key={place.id}
-            title={place.name}
-            meta={place.walkLabel}
-            description={place.reason}
-            onClick={() => {
-              dispatch({ type: 'SELECT_DESTINATION', destinationId: place.id });
-              dispatch({ type: 'NAVIGATE', to: 'G2' });
-            }}
-          />
-        ))}
-      </div>
-
-      <div className="screen-actions">
-        <Button
-          variant="secondary"
-          onClick={() => dispatch({ type: 'SHOW_TOAST', message: COPY.n1.moreToast })}
-        >
-          {COPY.n1.moreBtn}
-        </Button>
-      </div>
+      <h1 className="screen-title">어떤 곳에 가 보고 싶으세요?</h1>
+      <Conversation
+        kind="nearby"
+        soundOn={state.soundOn}
+        initialGreeting="어떤 곳에 가 보고 싶으세요? 편하게 말씀하거나 글로 적어 주세요."
+        onPickPlace={(id) => {
+          dispatch({ type: 'SELECT_DESTINATION', destinationId: id });
+          dispatch({ type: 'NAVIGATE', to: 'G2' });
+        }}
+        places={DEMO_NEARBY_PLACES}
+      />
     </div>
   );
 }
