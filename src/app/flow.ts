@@ -277,7 +277,7 @@ export function flowReducer(state: FlowState, action: FlowAction): FlowState {
     case 'START_AS_CHECK':return {...state,asCheckStarted:true};
     case 'AS_PAYMENT':return {...state,asPayment:action.method,asPaymentStatus:action.status};
     case 'CONFIRM_PICKUP':return {...state,pickupAddress:action.address,pickupConfirmed:true,asActive:true};
-    case 'VOICE_HOLD':return {...state,voiceHeld:action.held&&state.screen==='G1'&&state.soundOn};
+    case 'VOICE_HOLD':return {...state,voiceHeld:action.held&&(state.screen==='G1'||state.screen==='N1')&&state.soundOn};
     case 'PRESS_PHYSICAL_BUTTON': {
       if (state.screen === 'S1' || state.screen === 'S3') return state;
       if (state.screen === 'S2') {
