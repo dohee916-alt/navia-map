@@ -124,7 +124,7 @@ export function G3({ state, dispatch, onLongPressLogo }: G3Props) {
   return (
     <div className={`screen g3-screen ${orienting?'is-orienting':'is-guiding'}`}>
       <TopBar
-        onLongPressLogo={onLongPressLogo}
+        onBack={()=>dispatch({type:'BACK'})} onLongPressLogo={onLongPressLogo}
         soundOn={state.soundOn}
         soundBlocked={state.soundBlocked}
         onToggleSound={() => {
