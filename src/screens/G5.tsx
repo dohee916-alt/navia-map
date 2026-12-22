@@ -30,7 +30,7 @@ export function G5({ state, dispatch, onLongPressLogo }: G5Props) {
   return (
     <div className="screen g5-screen">
       <TopBar
-        onLongPressLogo={onLongPressLogo}
+        onBack={()=>dispatch({type:'BACK'})} onLongPressLogo={onLongPressLogo}
         soundOn={state.soundOn}
         soundBlocked={state.soundBlocked}
         onToggleSound={() => {
