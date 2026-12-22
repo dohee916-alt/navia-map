@@ -45,7 +45,7 @@ export function A9({ state, dispatch, onLongPressLogo }: A9Props) {
   return (
     <div className="screen as-screen as-9 a9-screen">
       <ServiceTextLayout/>
-      <TopBar onLongPressLogo={onLongPressLogo} />
+      <TopBar onBack={()=>dispatch({type:'BACK'})} onLongPressLogo={onLongPressLogo} />
 
       <div className="a9-center">
         <div className="a9-badge" aria-hidden="true">
