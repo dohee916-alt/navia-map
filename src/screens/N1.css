@@ -55,7 +55,7 @@
 .n1-loading-body h1{font-family:var(--font-brand);font-weight:700}.g4-screen .n1-loading-body h1{font-family:var(--font-sans);font-weight:650}.n1-screen .n1-detail-body,.n1-results .screen-body{margin-right:-12px;padding-right:12px;scrollbar-width:thin;scrollbar-color:#8aa39b transparent;overflow-y:auto;overflow-x:hidden}.n1-detail-info dl div{align-items:baseline;word-break:keep-all}.n1-detail-info dd{text-align:right;flex:1;min-width:0}.n1-detail-info dt{flex-shrink:0;max-width:48%}.n1-save-detail{min-height:44px;line-height:28px;flex-shrink:0}.n1-detail-body>.n1-detail-hero{min-height:132px;height:132px}
 
 /* Chat bubbles hug their content; keep Korean words intact. */
-.n1-chat .n1-conversation{mask-image:none;-webkit-mask-image:none;padding:4px 0 8px;gap:10px}
+.n1-chat .n1-conversation{mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 12px),transparent 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 20px,#000 calc(100% - 12px),transparent 100%);padding:20px 0 14px;gap:10px}
 .n1-message-row{align-items:flex-start;gap:0;min-width:0}
 .n1-message-row .n1-message{box-sizing:border-box;flex:0 1 auto;width:fit-content;height:auto;min-height:0;max-width:calc(100% - 32px);padding:12px 16px;font-size:var(--fs-small);line-height:1.35;word-break:keep-all;overflow-wrap:break-word;white-space:normal;margin:0}
 
