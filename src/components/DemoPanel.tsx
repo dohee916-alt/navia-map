@@ -5,10 +5,12 @@ export interface DemoPanelProps {
   state: FlowState;
   dispatch: React.Dispatch<FlowAction>;
   variant: 'sidebar' | 'sheet';
+  onPhoneHome?: () => void;
+  phoneHome?: boolean;
   onClose?: () => void;
 }
 
-type PanelId=ScreenId|'M1'|'M2'|'M3'|'M4';
+type PanelId='PHONE_HOME'|ScreenId|'M1'|'M2'|'M3'|'M4';
 const FLOW: { title: string; screens: { id: PanelId; name: string; detail: string }[] }[] = [
   { title: '처음 사용', screens: [
     { id: 'S1', name: '시작', detail: '앱 실행과 브랜드 인트로' },
@@ -16,6 +18,7 @@ const FLOW: { title: string; screens: { id: PanelId; name: string; detail: strin
     { id: 'S3', name: '집 주소 등록', detail: '위치 권한과 귀가 주소 설정' },
     { id: 'S4', name: '등록 완료', detail: '기기 등록 및 무상 교체 안내' },
   ] },
+  { title: '설치 후 사용', screens: [{id:'PHONE_HOME',name:'휴대폰 홈',detail:'설치된 앱 · 후면 버튼으로 바로 실행'}] },
   { title: '길 안내', screens: [
     { id: 'H1', name: '홈', detail: '길 안내 · 장소 탐색 · 귀가' },
     { id: 'G1', name: '목적지 입력', detail: '음성 또는 텍스트로 목적지 지정' },
@@ -47,14 +50,15 @@ const FLOW: { title: string; screens: { id: PanelId; name: string; detail: strin
   ] },
 ];
 
-export function DemoPanel({ state, dispatch, variant, onClose }: DemoPanelProps) {
+export function DemoPanel({ state, dispatch, variant, onClose, onPhoneHome, phoneHome }: DemoPanelProps) {
   const jump = (id: PanelId) => {
-    if(id==='M1'||id==='M2'||id==='M3'||id==='M4')dispatch({type:'DEMO_PLACE_VIEW',view:id==='M1'?'saved':id==='M2'?'visited':id==='M3'?'review':'results'});
+    if(id==='PHONE_HOME')onPhoneHome?.();
+    else if(id==='M1'||id==='M2'||id==='M3'||id==='M4')dispatch({type:'DEMO_PLACE_VIEW',view:id==='M1'?'saved':id==='M2'?'visited':id==='M3'?'review':'results'});
     else dispatch({ type: 'JUMP_TO_SCREEN', to: id });
     if (variant === 'sheet') onClose?.();
   };
 
-  const active=state.demoPlaceView==='saved'?'M1':state.demoPlaceView==='visited'?'M2':state.demoPlaceView==='review'?'M3':state.demoPlaceView==='results'?'M4':state.screen;
+  const active=phoneHome?'PHONE_HOME':state.demoPlaceView==='saved'?'M1':state.demoPlaceView==='visited'?'M2':state.demoPlaceView==='review'?'M3':state.demoPlaceView==='results'?'M4':state.screen;
   return (
     <aside className={`demo-panel demo-panel--${variant}`} aria-label="나비아 화면 흐름">
       <div className="demo-panel__header">
